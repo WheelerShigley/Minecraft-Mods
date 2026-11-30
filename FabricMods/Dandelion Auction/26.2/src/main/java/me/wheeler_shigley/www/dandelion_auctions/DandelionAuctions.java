@@ -1,6 +1,7 @@
 package me.wheeler_shigley.www.dandelion_auctions;
 
 import me.wheeler_shigley.www.dandelion_auctions.command.AuctionHouseCommand;
+import me.wheeler_shigley.www.dandelion_auctions.events.ServerLifeCycleListeners;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
@@ -12,6 +13,7 @@ public class DandelionAuctions implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		ServerLifeCycleListeners.register();
 		AuctionHouseCommand.register();
 	}
 
