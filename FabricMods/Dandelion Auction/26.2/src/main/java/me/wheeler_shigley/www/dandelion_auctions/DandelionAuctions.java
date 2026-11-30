@@ -1,5 +1,6 @@
 package me.wheeler_shigley.www.dandelion_auctions;
 
+import me.wheeler_shigley.www.dandelion_auctions.command.AuctionHouseCommand;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
@@ -11,7 +12,7 @@ public class DandelionAuctions implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
-		//TODO
+		AuctionHouseCommand.register();
 	}
 
 	public static Identifier id(String path) {
