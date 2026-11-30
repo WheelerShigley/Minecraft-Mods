@@ -1,32 +1,59 @@
 package me.wheeler_shigley.www.dandelion_auctions.menu;
 
-import eu.pb4.sgui.api.gui.SimpleGui;
+import eu.pb4.sgui.api.elements.GuiElement;
+import eu.pb4.sgui.api.elements.GuiElementBuilder;
+import me.wheeler_shigley.www.dandelion_auctions.configuration.AuctionHouseItem;
+import me.wheeler_shigley.www.dandelion_auctions.configuration.AuctionHouseSave;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.LinkedList;
 import java.util.List;
 
-public class AuctionHouseMenu extends SimpleGui {
+public class AuctionHouseMenu extends PaginatedSimpleGui {
     public static final List<AuctionHouseMenu> INSTANCES = new LinkedList<>();
-    private int PAGE_INDEX = 0;
-    private List<ItemStack> items = new LinkedList<>();
 
     public AuctionHouseMenu(ServerPlayer player) {
-        super(MenuType.GENERIC_9x6, player, false);
+        super(player);
         INSTANCES.add(this);
     }
 
     public static void updateAll() {
         for(AuctionHouseMenu instance : INSTANCES) {
-            instance.updatePageContents();
+            instance.setBody();
         }
     }
-    private void updatePageContents() {
-        items.clear();
-        items.add( new ItemStack(Items.STICK) );
+
+    public void setBody() {
+        int starting_index = this.page_index * BODY_LENGTH;
+        int slot_index = ROW_LENGTH;
+
+        List<AuctionHouseItem> items = AuctionHouseSave.DATA.getActiveItems();
+        for(int index = starting_index; index < starting_index + BODY_LENGTH; index++) {
+            AuctionHouseItem item = null;
+            if( index < items.size() ) {
+                item = items.get(index);
+            }
+
+            setSlot( slot_index++, getElement(item) );
+        }
+    }
+    private GuiElement getElement(@Nullable AuctionHouseItem item) {
+        if(item == null) {
+            return FILLER;
+        }
+
+        return GuiElementBuilder
+            .from( item.getStack() )
+            .setCallback(
+                (_, _, _, _) -> {
+                    ItemStack result = AuctionHouseSave.DATA.popItem(item);
+                    player.getInventory().add(result);
+                }
+            )
+            .build()
+        ;
     }
 
     @Override

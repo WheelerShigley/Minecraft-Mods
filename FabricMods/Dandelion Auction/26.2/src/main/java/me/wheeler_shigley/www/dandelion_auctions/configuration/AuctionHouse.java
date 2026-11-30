@@ -18,13 +18,14 @@ public class AuctionHouse implements Savable<AuctionHouseData> {
     public ItemStack popItem(AuctionHouseItem desiredItem) {
         for(AuctionHouseItem item : data.ACTIVE_LISTINGS) {
             if( desiredItem.equals(item) ) {
-                //TODO: attempt payment
+                //TODO: attempt payment w/ error-handled + messaged
                 ItemStack copy = item.getStack().copy();
                 data.ACTIVE_LISTINGS.remove(item);
                 AuctionHouseMenu.updateAll();
                 return copy;
             }
         }
+        //TODO: not found (error message)
         return ItemStack.EMPTY;
     }
 

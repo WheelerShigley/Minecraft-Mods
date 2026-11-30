@@ -29,16 +29,18 @@ public class AuctionHouseCommand {
         }
 
         ItemStack stack = player.getActiveItem();
-        player.getInventory().removeItem(stack);
-
         //TODO: pricing
         Double price = DoubleArgumentType.getDouble(source, "price");
 
-        AuctionHouseSave.INSTANCE.getInstanceData().pushItem(
+        boolean wasAccepted = AuctionHouseSave.INSTANCE.getInstanceData().pushItem(
             player.getUUID(),
             stack
         );
-        //TODO: message player
+        if(wasAccepted) {
+            player.getInventory().removeItem(stack);
+            //TODO: message player (success)
+        }
+        //TODO: message player (failure)
         return 0;
     };
 

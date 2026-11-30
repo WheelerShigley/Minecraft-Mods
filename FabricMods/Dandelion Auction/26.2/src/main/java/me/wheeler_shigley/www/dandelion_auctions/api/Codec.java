@@ -94,7 +94,7 @@ public interface Codec< T extends Savable<D>, D > {
             try( BufferedWriter writer = Files.newBufferedWriter(path) ) {
                 getGson().toJson(DATA, getDataType(), writer);
             }
-            DandelionAuctions.LOGGER.info("Saved configuration: {}", path);
+            DandelionAuctions.LOGGER.info("Saved configuration: \"{}\"", path);
             return true;
         } catch(IOException exception) {
             throw new RuntimeException(

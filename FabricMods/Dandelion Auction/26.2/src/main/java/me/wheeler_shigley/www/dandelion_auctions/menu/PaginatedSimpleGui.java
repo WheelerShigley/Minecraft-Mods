@@ -1,0 +1,92 @@
+package me.wheeler_shigley.www.dandelion_auctions.menu;
+
+import eu.pb4.sgui.api.elements.GuiElement;
+import eu.pb4.sgui.api.elements.GuiElementBuilder;
+import eu.pb4.sgui.api.gui.SimpleGui;
+import me.wheeler_shigley.www.dandelion_auctions.DandelionAuctions;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.Style;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+
+public abstract class PaginatedSimpleGui extends SimpleGui {
+    public static final int ROW_LENGTH = 9;
+    public static final int BODY_LENGTH = 4*ROW_LENGTH;
+    public static final GuiElement FILLER;
+
+    int page_index = 0;
+
+    public PaginatedSimpleGui(ServerPlayer player) {
+        super(MenuType.GENERIC_9x6, player, false);
+
+        setHeader();
+        setBody();
+        setFooter();
+    }
+
+    public void setHeader() {
+        for(int index = 0; index < ROW_LENGTH; index++) {
+            this.setSlot(index, FILLER);
+        }
+        //TODO
+    }
+
+    public abstract void setBody();
+
+    public void setFooter() {
+        final int FOOTER_POSITION = 5*ROW_LENGTH;
+        for(int index = FOOTER_POSITION; index < FOOTER_POSITION + ROW_LENGTH; index++) {
+            this.setSlot(index, FILLER);
+        }
+
+        int page_count = AuctionHouseMenu.INSTANCES.size();
+        if(0 < page_index) {
+            setSlot(
+                FOOTER_POSITION,
+                arrow(false)
+            );
+        }
+        if(page_index < page_count) {
+            setSlot(
+                FOOTER_POSITION + ROW_LENGTH - 1,
+                arrow(true)
+            );
+        }
+    }
+    private GuiElement arrow(boolean isNext) {
+        ItemStack itemStack = new ItemStack(Items.ARROW);
+        itemStack.set(
+            DataComponents.CUSTOM_NAME,
+            Component.translatable(
+                DandelionAuctions.MOD_ID + (isNext ? ".next" : ".previous")
+            ).withStyle( Style.EMPTY.withItalic(false) )
+        );
+
+        GuiElement.ClickCallback callBack = (_, _, _, _) -> {
+            if(isNext) {
+                page_index++;
+            } else {
+                page_index--;
+            }
+            //TODO: refresh
+        };
+
+        return GuiElementBuilder
+            .from(itemStack)
+            .setCallback(callBack)
+            .build()
+        ;
+    }
+
+    static {
+        ItemStack _filler = new ItemStack( Items.STAINED_GLASS_PANE.lightGray() );
+        _filler.set(
+            DataComponents.CUSTOM_NAME,
+            Component.literal(" ")
+        );
+        FILLER = GuiElementBuilder.from(_filler).build();
+    }
+}
