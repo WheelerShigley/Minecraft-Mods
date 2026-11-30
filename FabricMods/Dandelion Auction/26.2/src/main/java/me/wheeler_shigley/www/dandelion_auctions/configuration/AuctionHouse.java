@@ -39,6 +39,7 @@ public class AuctionHouse implements Savable<AuctionHouseData> {
         data.ACTIVE_LISTINGS.add(
             new AuctionHouseItem(owner, stack)
         );
+        AuctionHouseMenu.updateAll();
         return true;
     }
 

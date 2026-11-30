@@ -1,15 +1,18 @@
 package me.wheeler_shigley.www.dandelion_auctions.command;
 
 import com.mojang.brigadier.Command;
+import com.mojang.brigadier.arguments.DoubleArgumentType;
+import me.wheeler_shigley.www.dandelion_auctions.configuration.AuctionHouseSave;
 import me.wheeler_shigley.www.dandelion_auctions.menu.AuctionHouseMenu;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
 
 public class AuctionHouseCommand {
     private static final String[] ROOT = new String[] {"ah", "auctionhouse", "action_house"};
-    private static final Command<CommandSourceStack> EXECUTE = (source) -> {
+    private static final Command<CommandSourceStack> OPEN = (source) -> {
         ServerPlayer player = source.getSource().getPlayer();
         if(player == null) {
             return 1;
@@ -17,6 +20,25 @@ public class AuctionHouseCommand {
 
         AuctionHouseMenu menu = new AuctionHouseMenu(player);
         menu.open();
+        return 0;
+    };
+    private static final Command<CommandSourceStack> LIST = (source) -> {
+        ServerPlayer player = source.getSource().getPlayer();
+        if(player == null) {
+            return 1;
+        }
+
+        ItemStack stack = player.getActiveItem();
+        player.getInventory().removeItem(stack);
+
+        //TODO: pricing
+        Double price = DoubleArgumentType.getDouble(source, "price");
+
+        AuctionHouseSave.INSTANCE.getInstanceData().pushItem(
+            player.getUUID(),
+            stack
+        );
+        //TODO: message player
         return 0;
     };
 
@@ -33,7 +55,16 @@ public class AuctionHouseCommand {
             dispatcher.register(
                 Commands
                     .literal(root)
-                    .executes(EXECUTE)
+                    .executes(OPEN)
+                    .then(
+                        Commands
+                            .literal("list")
+                            .then(
+                                Commands
+                                    .argument( "price", DoubleArgumentType.doubleArg() )
+                                    .executes(LIST)
+                            )
+                    )
             );
         };
     }
