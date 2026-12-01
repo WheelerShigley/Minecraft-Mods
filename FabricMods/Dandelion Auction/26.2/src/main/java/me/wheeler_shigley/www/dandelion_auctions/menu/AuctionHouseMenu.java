@@ -5,7 +5,6 @@ import eu.pb4.sgui.api.elements.GuiElementBuilder;
 import me.wheeler_shigley.www.dandelion_auctions.configuration.AuctionHouseItem;
 import me.wheeler_shigley.www.dandelion_auctions.configuration.AuctionHouseSave;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;

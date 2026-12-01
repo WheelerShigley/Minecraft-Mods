@@ -22,7 +22,7 @@ public class AuctionHouseCommand {
         menu.open();
         return 0;
     };
-    private static final Command<CommandSourceStack> LIST = (source) -> {
+    private static final Command<CommandSourceStack> SELL = (source) -> {
         ServerPlayer player = source.getSource().getPlayer();
         if(player == null) {
             return 1;
@@ -60,11 +60,11 @@ public class AuctionHouseCommand {
                     .executes(OPEN)
                     .then(
                         Commands
-                            .literal("list")
+                            .literal("sell")
                             .then(
                                 Commands
                                     .argument( "price", DoubleArgumentType.doubleArg() )
-                                    .executes(LIST)
+                                    .executes(SELL)
                             )
                     )
             );

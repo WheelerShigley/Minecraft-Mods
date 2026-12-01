@@ -12,6 +12,10 @@ public class DandelionAuctions implements ModInitializer {
 	public static final String MOD_ID = "dandelion_auctions";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
+	/* TODO
+	 * LuckPerms: Expiry Length
+	 * LuckPerms: Listings-Count
+	 */
 	//TODO: fix race-condition for purchases
 
 	@Override

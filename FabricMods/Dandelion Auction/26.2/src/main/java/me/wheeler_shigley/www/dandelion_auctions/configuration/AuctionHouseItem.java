@@ -11,22 +11,26 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ItemLore;
-import org.w3c.dom.css.RGBColor;
 
+import java.time.Duration;
 import java.time.Instant;
+import java.time.Period;
+import java.time.temporal.ChronoUnit;
+import java.time.temporal.TemporalAmount;
 import java.util.*;
 
 public class AuctionHouseItem {
-    //TODO: expiry
+    private static final TemporalAmount activePeriod = Period.of(0, 0, 7);
 
     private final ItemStack stack;
     private final UUID owner;
-    private final Instant creationTime;
+    private final Instant expiryTime;
 
     public AuctionHouseItem(UUID owner, ItemStack itemStack) {
         this.owner = owner;
         this.stack = itemStack;
-        this.creationTime = Instant.now();
+        //TODO: Luckperms expiry
+        this.expiryTime = Instant.now().plus(activePeriod);
     }
 
     public final ItemStack getStack() {
@@ -35,8 +39,8 @@ public class AuctionHouseItem {
     public final UUID getOwner() {
         return this.owner;
     }
-    public final Instant getCreationTime() {
-        return this.creationTime;
+    public final Instant getExpiryTime() {
+        return this.expiryTime;
     }
 
     private static final Style PRIMARY_STYLE   = Style.EMPTY.withColor(TextColor.WHITE).withItalic(false);
@@ -76,7 +80,16 @@ public class AuctionHouseItem {
             Component.translatable(
                 "dandelion_auctions.ah.price",
                 1 //TODO
-            ).withStyle( Style.EMPTY.withColor(0xFFFFB500).withItalic(false) )
+            ).withStyle( Style.EMPTY.withColor(0xFFF5BB00).withItalic(false) )
+        );
+        final String DURATION = durationToReadableString(
+            Duration.between( Instant.now(), this.expiryTime )
+        );
+        lore.add(
+            Component.translatable(
+                "dandelion_auctions.ah.expiry",
+                Component.literal(DURATION).withStyle(SECONDARY_STYLE)
+            ).withStyle(PRIMARY_STYLE)
         );
         lore.add(
             Component.translatable(
@@ -84,7 +97,6 @@ public class AuctionHouseItem {
                 getPlayerName(server)
             ).withStyle(PRIMARY_STYLE)
         );
-        //TODO: expiry count-down
 
         return new ItemLore(lore);
     }
@@ -111,6 +123,35 @@ public class AuctionHouseItem {
         } else {
             return unknownPlayer;
         }
+    }
+    private String durationToReadableString(Duration duration) {
+        long seconds = duration.get(ChronoUnit.SECONDS);
+        long days = seconds / (24*60*60);
+        seconds  -=    days * (24*60*60);
+        long hours = seconds / (60*60);
+        seconds   -=   hours * (60*60);
+        long minutes = seconds / (60);
+        seconds     -= minutes * (60);
+
+        StringBuilder durationBuilder = new StringBuilder();
+        if(days < 10L) {
+            durationBuilder.append("0");
+        }
+        durationBuilder.append(days).append(':');
+        if(hours < 10L) {
+            durationBuilder.append("0");
+        }
+        durationBuilder.append(hours).append(':');
+        if(minutes < 10L) {
+            durationBuilder.append("0");
+        }
+        durationBuilder.append(minutes).append(':');
+        if(seconds < 10L) {
+            durationBuilder.append("0");
+        }
+        durationBuilder.append(seconds);
+
+        return durationBuilder.toString();
     }
 
 }
