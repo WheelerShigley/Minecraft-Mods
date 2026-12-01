@@ -11,6 +11,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ItemLore;
+import org.w3c.dom.css.RGBColor;
 
 import java.time.Instant;
 import java.util.*;
@@ -40,7 +41,7 @@ public class AuctionHouseItem {
 
     private static final Style PRIMARY_STYLE   = Style.EMPTY.withColor(TextColor.WHITE).withItalic(false);
     private static final Style SECONDARY_STYLE = Style.EMPTY.withColor(TextColor.GRAY ).withItalic(false);
-    public final ItemStack toSanitizedItemStack(MinecraftServer server) {
+    public ItemStack toSanitizedItemStack(MinecraftServer server) {
         ItemStack result = new ItemStack(Items.PAPER);
 
         result.set(
@@ -63,7 +64,7 @@ public class AuctionHouseItem {
 
         return result;
     }
-    private final ItemLore getDescription(MinecraftServer server) {
+    private ItemLore getDescription(MinecraftServer server) {
         List<Component> lore = new LinkedList<>();
 
         lore.add(
@@ -75,14 +76,19 @@ public class AuctionHouseItem {
             Component.translatable(
                 "dandelion_auctions.ah.price",
                 1 //TODO
-            ).withStyle(SECONDARY_STYLE)
+            ).withStyle( Style.EMPTY.withColor(0xFFFFB500).withItalic(false) )
         );
-        lore.add( getPlayerName(server) );
+        lore.add(
+            Component.translatable(
+                "dandelion_auctions.ah.owner",
+                getPlayerName(server)
+            ).withStyle(PRIMARY_STYLE)
+        );
         //TODO: expiry count-down
 
         return new ItemLore(lore);
     }
-    private final Component getPlayerName(final MinecraftServer server) {
+    private Component getPlayerName(final MinecraftServer server) {
         Component unknownPlayer = Component
             .translatable("dandelion_auctions.ah.unknown_profile")
             .withStyle(SECONDARY_STYLE)
@@ -93,7 +99,7 @@ public class AuctionHouseItem {
 
         ServerPlayer player = server.getPlayerList().getPlayer( this.owner );
         if(player != null) {
-            return player.getName();
+            return player.getDisplayName().copy().withStyle(SECONDARY_STYLE);
         }
 
         Optional<GameProfile> profile = server.services().profileResolver().fetchById( this.owner );

@@ -4,6 +4,7 @@ import eu.pb4.sgui.api.elements.GuiElement;
 import eu.pb4.sgui.api.elements.GuiElementBuilder;
 import eu.pb4.sgui.api.gui.SimpleGui;
 import me.wheeler_shigley.www.dandelion_auctions.DandelionAuctions;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
@@ -19,11 +20,13 @@ public abstract class PaginatedSimpleGui extends SimpleGui {
 
     int page_index = 0;
 
-    public PaginatedSimpleGui(ServerPlayer player) {
+    public PaginatedSimpleGui(ServerPlayer player, boolean setsBody) {
         super(MenuType.GENERIC_9x6, player, false);
 
         setHeader();
-        setBody();
+        if(setsBody) {
+            setBody();
+        }
         setFooter();
     }
 

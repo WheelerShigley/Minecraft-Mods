@@ -3,5 +3,6 @@
   "dandelion_auctions.next":     "Next Page",
   "dandelion_auctions.ah.price": "$%1$s",
   "dandelion_auctions.ah.unknown_profile": "Unknown Player",
-  "dandelion_auctions.ah.seperator": "---------------"
+  "dandelion_auctions.ah.seperator": "---------------",
+  "dandelion_auctions.ah.owner": "By \"%1$s\""
 }

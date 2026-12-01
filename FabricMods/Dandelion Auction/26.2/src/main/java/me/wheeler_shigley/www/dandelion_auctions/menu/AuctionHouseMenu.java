@@ -19,7 +19,7 @@ public class AuctionHouseMenu extends PaginatedSimpleGui {
     public MinecraftServer server = null;
 
     public AuctionHouseMenu(ServerPlayer player) {
-        super(player);
+        super(player, false);
         INSTANCES.add(this);
 
         if(player == null) {
@@ -27,6 +27,7 @@ public class AuctionHouseMenu extends PaginatedSimpleGui {
             return;
         }
         this.server = player.level().getServer();
+        setBody();
     }
 
     public static void updateAll() {

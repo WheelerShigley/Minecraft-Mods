@@ -1,5 +1,6 @@
 package me.wheeler_shigley.www.dandelion_auctions;
 
+import eu.pb4.polymer.resourcepack.api.PolymerResourcePackUtils;
 import me.wheeler_shigley.www.dandelion_auctions.command.AuctionHouseCommand;
 import me.wheeler_shigley.www.dandelion_auctions.events.ServerLifeCycleListeners;
 import net.fabricmc.api.ModInitializer;
@@ -11,10 +12,15 @@ public class DandelionAuctions implements ModInitializer {
 	public static final String MOD_ID = "dandelion_auctions";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
+	//TODO: fix race-condition for purchases
+
 	@Override
 	public void onInitialize() {
 		ServerLifeCycleListeners.register();
 		AuctionHouseCommand.register();
+
+		PolymerResourcePackUtils.addModAssets(MOD_ID);
+		PolymerResourcePackUtils.markAsRequired();
 	}
 
 	public static Identifier id(String path) {
