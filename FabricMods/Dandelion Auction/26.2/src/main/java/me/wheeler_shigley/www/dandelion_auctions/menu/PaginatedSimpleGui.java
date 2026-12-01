@@ -71,7 +71,7 @@ public abstract class PaginatedSimpleGui extends SimpleGui {
             } else {
                 page_index--;
             }
-            //TODO: refresh
+            setBody();
         };
 
         return GuiElementBuilder

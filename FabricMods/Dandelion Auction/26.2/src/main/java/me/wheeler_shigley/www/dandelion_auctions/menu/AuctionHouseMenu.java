@@ -4,6 +4,8 @@ import eu.pb4.sgui.api.elements.GuiElement;
 import eu.pb4.sgui.api.elements.GuiElementBuilder;
 import me.wheeler_shigley.www.dandelion_auctions.configuration.AuctionHouseItem;
 import me.wheeler_shigley.www.dandelion_auctions.configuration.AuctionHouseSave;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
@@ -14,9 +16,17 @@ import java.util.List;
 public class AuctionHouseMenu extends PaginatedSimpleGui {
     public static final List<AuctionHouseMenu> INSTANCES = new LinkedList<>();
 
+    public MinecraftServer server = null;
+
     public AuctionHouseMenu(ServerPlayer player) {
         super(player);
         INSTANCES.add(this);
+
+        if(player == null) {
+            this.server = null;
+            return;
+        }
+        this.server = player.level().getServer();
     }
 
     public static void updateAll() {
@@ -44,8 +54,9 @@ public class AuctionHouseMenu extends PaginatedSimpleGui {
             return FILLER;
         }
 
+        ItemStack sanitizedStack = item.toSanitizedItemStack(server);
         return GuiElementBuilder
-            .from( item.getStack() )
+            .from(sanitizedStack)
             .setCallback(
                 (_, _, _, _) -> {
                     ItemStack result = AuctionHouseSave.DATA.popItem(item);

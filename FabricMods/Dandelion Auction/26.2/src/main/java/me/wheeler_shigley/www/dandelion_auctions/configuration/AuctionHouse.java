@@ -19,6 +19,7 @@ public class AuctionHouse implements Savable<AuctionHouseData> {
         for(AuctionHouseItem item : data.ACTIVE_LISTINGS) {
             if( desiredItem.equals(item) ) {
                 //TODO: attempt payment w/ error-handled + messaged
+                //TODO: prevent self-purchase-ing
                 ItemStack copy = item.getStack().copy();
                 data.ACTIVE_LISTINGS.remove(item);
                 AuctionHouseMenu.updateAll();
