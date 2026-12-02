@@ -20,12 +20,14 @@ import java.util.List;
 
 public class AuctionHouseMenu extends PaginatedSimpleGui {
     private static final Style OCCUPANCY_STYLE;
-    public static final List<AuctionHouseMenu> INSTANCES = new LinkedList<>();
+    private static final Component TITLE;
 
+    public static final List<AuctionHouseMenu> INSTANCES = new LinkedList<>();
     public MinecraftServer server = null;
 
     public AuctionHouseMenu(ServerPlayer player) {
         super(player, false);
+        setTitle(TITLE);
         INSTANCES.add(this);
 
         if(player == null) {
@@ -105,6 +107,13 @@ public class AuctionHouseMenu extends PaginatedSimpleGui {
         ;
     }
 
+    public int getMaxPage() {
+        return (int)Math.ceil(
+            ( (double)AuctionHouseSave.INSTANCE.getInstanceData().getActiveItems().size() )
+            / ( (double)BODY_LENGTH )
+        );
+    }
+
     //TODO: fix
     @Override
     public void onManualClose() {
@@ -117,5 +126,7 @@ public class AuctionHouseMenu extends PaginatedSimpleGui {
             .withItalic(false)
             .withBold(true)
         ;
+
+        TITLE = Component.translatable("dandelion_auctions.ah.title");
     }
 }

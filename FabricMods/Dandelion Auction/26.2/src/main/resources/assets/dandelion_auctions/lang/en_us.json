@@ -1,14 +1,16 @@
 {
+  "dandelion_auctions.menu.previous": "Previous Page",
+  "dandelion_auctions.menu.next":     "Next Page",
+
+  "dandelion_auctions.ah.title": "Auction House",
+
   "dandelion_actions.ah.listings": "Listings",
   "dandelion_actions.ah.occupancy": "%1$s / %2$s",
   "dandelion_actions.ah.listings.view_description": "Click to view your listings.",
 
-  "dandelion_auctions.separator": "---------------",
-  "dandelion_auctions.previous": "Previous Page",
-  "dandelion_auctions.next":     "Next Page",
-
+  "dandelion_auctions.ah.separator": "---------------",
   "dandelion_auctions.ah.price": "$%1$s",
-  "dandelion_auctions.ah.unknown_profile": "Unknown Player",
+  "dandelion_auctions.ah.expiry": "Expires in %1$s.",
   "dandelion_auctions.ah.owner": "By %1$s.",
-  "dandelion_auctions.ah.expiry": "Expires in %1$s."
+  "dandelion_auctions.ah.unknown_profile": "Unknown Player"
 }

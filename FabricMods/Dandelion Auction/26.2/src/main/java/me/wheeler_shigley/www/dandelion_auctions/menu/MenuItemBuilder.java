@@ -79,7 +79,7 @@ public class MenuItemBuilder {
         if(withSeparator) {
             lore.add(
                 Component
-                    .translatable("dandelion_auctions.separator")
+                    .translatable("dandelion_auctions.ah.separator")
                     .withStyle(SEPERATOR_STYLE)
             );
         }

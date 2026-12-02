@@ -21,7 +21,6 @@ public class DandelionAuctions implements ModInitializer {
 	 * arrows appear when they shouldn't (bug)
 	 *
 	 * Expiration-Duration Coloration (green/yellow/red)
-	 * menu name
 	 *
 	 * CommonEconomy: currency configuration
 	 * Currency taking
@@ -48,9 +47,5 @@ public class DandelionAuctions implements ModInitializer {
 
 		PolymerResourcePackUtils.addModAssets(MOD_ID);
 		PolymerResourcePackUtils.markAsRequired();
-	}
-
-	public static Identifier id(String path) {
-		return Identifier.fromNamespaceAndPath(MOD_ID, path);
 	}
 }

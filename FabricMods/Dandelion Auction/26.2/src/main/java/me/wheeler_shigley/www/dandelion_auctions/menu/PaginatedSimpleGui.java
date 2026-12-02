@@ -40,8 +40,9 @@ public abstract class PaginatedSimpleGui extends SimpleGui {
             .from(PREVIOUS_ARROW)
             .setCallback(
                 (_, _, _, _) -> {
-                    page_index--;
+                    page_index = Math.max(0, page_index-1);
                     setBody();
+                    setFooter();
                 }
             )
             .build()
@@ -50,8 +51,9 @@ public abstract class PaginatedSimpleGui extends SimpleGui {
             .from(NEXT_ARROW)
             .setCallback(
                 (_, _, _, _) -> {
-                    page_index++;
+                    page_index = Math.max(getMaxPage(), page_index+1);
                     setBody();
+                    setFooter();
                 }
             )
             .build()
@@ -90,6 +92,8 @@ public abstract class PaginatedSimpleGui extends SimpleGui {
         }
     }
 
+    public abstract int getMaxPage();
+
     static {
         ItemStack _filler = new ItemStack( Items.STAINED_GLASS_PANE.lightGray() );
         _filler.set(
@@ -99,11 +103,11 @@ public abstract class PaginatedSimpleGui extends SimpleGui {
         FILLER = GuiElementBuilder.from(_filler).build();
 
         PREVIOUS_ARROW = ( new MenuItemBuilder(Items.ARROW) )
-            .name( new Translation("dandelion_auction.previous") )
+            .name( new Translation("dandelion_auctions.menu.previous") )
             .build()
         ;
         NEXT_ARROW = ( new MenuItemBuilder(Items.ARROW) )
-            .name( new Translation("dandelion_auction.next") )
+            .name( new Translation("dandelion_auctions.menu.next") )
             .build()
         ;
     }
