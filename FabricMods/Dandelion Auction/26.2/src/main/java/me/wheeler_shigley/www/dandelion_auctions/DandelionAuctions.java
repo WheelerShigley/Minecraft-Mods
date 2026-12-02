@@ -20,8 +20,6 @@ public class DandelionAuctions implements ModInitializer {
 	 * metadata item (top left)
 	 * arrows appear when they shouldn't (bug)
 	 *
-	 * Expiration-Duration Coloration (green/yellow/red)
-	 *
 	 * CommonEconomy: currency configuration
 	 * Currency taking
 	 * taking-error translations/messaging

@@ -13,12 +13,13 @@ import net.minecraft.world.item.ItemStack;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.Period;
-import java.time.temporal.TemporalAmount;
+import java.time.temporal.ChronoUnit;
 import java.util.*;
+import java.util.List;
 
 public class AuctionHouseItem {
     private static final Style PRICE_STYLE, NAME_STYLE;
-    private static final TemporalAmount ACTIVE_PERIOD;
+    private static final Duration ACTIVE_DURATION;
 
     private final ItemStack stack;
     private final UUID owner;
@@ -28,7 +29,7 @@ public class AuctionHouseItem {
         this.owner = owner;
         this.stack = itemStack;
         //TODO: Luckperms expiry
-        this.expiryTime = Instant.now().plus(ACTIVE_PERIOD);
+        this.expiryTime = Instant.now().plus(ACTIVE_DURATION);
     }
 
     public final ItemStack getStack() {
@@ -43,7 +44,7 @@ public class AuctionHouseItem {
 
     public ItemStack toSanitizedItemStack(final MinecraftServer server) {
         final List<Translation> description; {
-            final String DURATION = durationToReadableString(
+            final Component DURATION = durationToReadableComponent(
                 Duration.between( Instant.now(), this.expiryTime )
             );
 
@@ -57,7 +58,7 @@ public class AuctionHouseItem {
             description.add(
                 new Translation(
                     "dandelion_auctions.ah.expiry",
-                    Component.literal(DURATION)
+                    DURATION
                 )
             );
             description.add(
@@ -92,19 +93,50 @@ public class AuctionHouseItem {
             return unknownPlayer;
         }
     }
-    private String durationToReadableString(Duration duration) {
-        return String.format(
+    private Component durationToReadableComponent(Duration duration) {
+        String value = String.format(
             "%02d:%02d:%02d:%02d",
             duration.toDaysPart(),
             duration.toHoursPart(),
             duration.toMinutesPart(),
             duration.toSecondsPart()
         );
+
+        // linearly-interpolate between red/yellow/green as the time goes down
+        double percentage = (
+            ( (double)duration.toSeconds() )
+            / ( (double) ACTIVE_DURATION.toSeconds() )
+        );
+        int color = interpolateColors(TextColor.GREEN.getValue(), TextColor.RED.getValue(), percentage);
+
+        return Component.literal(value).withColor(color);
+    }
+    private int interpolateColors(int first_color, int second_color, double percentage) {
+        percentage = Math.clamp(percentage, 0.0, 1.0);
+
+        int alpha = (int) (
+                     percentage  * ( (first_color  >> 24) & 0xFF )
+            + (1.0 - percentage) * ( (second_color >> 24) & 0xFF )
+        );
+        int red = (int) (
+                     percentage  * ( (first_color  >> 16) & 0xFF )
+            + (1.0 - percentage) * ( (second_color >> 16) & 0xFF )
+        );
+        int green = (int) (
+                     percentage  * ( (first_color  >> 8) & 0xFF )
+            + (1.0 - percentage) * ( (second_color >> 8) & 0xFF )
+        );
+        int blue = (int) (
+                     percentage  * (first_color  & 0xFF)
+            + (1.0 - percentage) * (second_color & 0xFF)
+        );
+
+        return (alpha << 24) | (red << 16) | (green << 8) | (blue);
     }
 
     static {
         PRICE_STYLE = Style.EMPTY.withColor(0xFFF5BB00).withItalic(false);
         NAME_STYLE  = Style.EMPTY.withColor(TextColor.WHITE).withItalic(true);
-        ACTIVE_PERIOD = Period.of(0, 0, 7);
+        ACTIVE_DURATION = Duration.of(7, ChronoUnit.DAYS);
     }
 }
