@@ -2,17 +2,23 @@ package me.wheeler_shigley.www.dandelion_auctions.menu;
 
 import eu.pb4.sgui.api.elements.GuiElement;
 import eu.pb4.sgui.api.elements.GuiElementBuilder;
+import me.wheeler_shigley.www.dandelion_auctions.api.Translation;
 import me.wheeler_shigley.www.dandelion_auctions.configuration.AuctionHouseItem;
 import me.wheeler_shigley.www.dandelion_auctions.configuration.AuctionHouseSave;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.TextColor;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.LinkedList;
 import java.util.List;
 
 public class AuctionHouseMenu extends PaginatedSimpleGui {
+    private static final Style OCCUPANCY_STYLE;
     public static final List<AuctionHouseMenu> INSTANCES = new LinkedList<>();
 
     public MinecraftServer server = null;
@@ -33,6 +39,25 @@ public class AuctionHouseMenu extends PaginatedSimpleGui {
         for(AuctionHouseMenu instance : INSTANCES) {
             instance.setBody();
         }
+    }
+
+    public void setHeader() {
+        ItemStack capacityStack; {
+            int playersOccupancy = AuctionHouseSave.INSTANCE.getInstanceData().getListingsOf( player.getUUID() ).size();
+            Translation lore = new Translation(
+                "dandelion_actions.ah.occupancy",
+                Component.literal( Integer.toString(playersOccupancy) ).withStyle(OCCUPANCY_STYLE),
+                Component.literal( "10" ).withStyle(OCCUPANCY_STYLE) //TODO
+            );
+
+            capacityStack = new MenuItemBuilder(Items.CAULDRON)
+                .name( new Translation("dandelion_actions.ah.capacity") )
+                .lore(lore)
+                .build()
+            ;
+        }
+
+        setSlot(ROW_LENGTH-1, capacityStack);
     }
 
     public void setBody() {
@@ -70,5 +95,13 @@ public class AuctionHouseMenu extends PaginatedSimpleGui {
     @Override
     public void onManualClose() {
         INSTANCES.remove(this);
+    }
+
+    static {
+        OCCUPANCY_STYLE = Style.EMPTY
+            .withColor(TextColor.WHITE)
+            .withItalic(false)
+            .withBold(true)
+        ;
     }
 }

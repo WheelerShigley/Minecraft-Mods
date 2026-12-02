@@ -23,28 +23,30 @@ public abstract class PaginatedSimpleGui extends SimpleGui {
     public PaginatedSimpleGui(ServerPlayer player, boolean setsBody) {
         super(MenuType.GENERIC_9x6, player, false);
 
-        setHeader();
+        _setHeader();
         if(setsBody) {
             setBody();
+        }
+        _setFooter();
+    }
+
+    private void _setHeader() {
+        for(int index = 0; index < ROW_LENGTH; index++) {
+            this.setSlot(index, FILLER);
+        }
+        setHeader();
+    }
+    private void _setFooter() {
+        for(int index = 5*ROW_LENGTH; index < 6*ROW_LENGTH; index++) {
+            this.setSlot(index, FILLER);
         }
         setFooter();
     }
 
-    public void setHeader() {
-        for(int index = 0; index < ROW_LENGTH; index++) {
-            this.setSlot(index, FILLER);
-        }
-        //TODO
-    }
-
+    public abstract void setHeader();
     public abstract void setBody();
-
     public void setFooter() {
         final int FOOTER_POSITION = 5*ROW_LENGTH;
-        for(int index = FOOTER_POSITION; index < FOOTER_POSITION + ROW_LENGTH; index++) {
-            this.setSlot(index, FILLER);
-        }
-
         int page_count = AuctionHouseMenu.INSTANCES.size();
         if(0 < page_index) {
             setSlot(

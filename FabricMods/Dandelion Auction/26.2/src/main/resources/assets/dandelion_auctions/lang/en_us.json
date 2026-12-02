@@ -1,6 +1,10 @@
 {
+  "dandelion_actions.ah.capacity": "Capacity",
+  "dandelion_actions.ah.occupancy": "%1$s / %2$s",
+
   "dandelion_auctions.previous": "Previous Page",
   "dandelion_auctions.next":     "Next Page",
+
   "dandelion_auctions.ah.price": "$%1$s",
   "dandelion_auctions.ah.unknown_profile": "Unknown Player",
   "dandelion_auctions.ah.seperator": "---------------",

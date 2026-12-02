@@ -13,8 +13,26 @@ public class DandelionAuctions implements ModInitializer {
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
 	/* TODO
+	 * metadata item (top left) of listing-count (with limit)
+	 * Means of taking expired items and/or looking at all of one's listings (top right)
+	 *
+	 * Expiration-Duration Coloration (green/yellow/red)
+	 * separator revision (lang)
+	 * menu name
+	 * race-condition testing (queue purchase-requests?, delay by 1tick)
+	 *
+	 * CommonEconomy: currency configuration
+	 * Currency taking
+	 * taking-error translations/messaging
+	 * sounds
+	 *
 	 * LuckPerms: Expiry Length
 	 * LuckPerms: Listings-Count
+	 *
+	 * Listing-Modes:
+	 *     + sell
+	 *     + auction
+	 * 	   + buy (separate buy-order limits)
 	 */
 	//TODO: fix race-condition for purchases
 
