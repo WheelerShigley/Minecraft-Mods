@@ -1,9 +1,10 @@
-package me.wheeler_shigley.www.dandelion_auctions.configuration;
+package me.wheeler_shigley.www.dandelion_auctions.auction_house;
 
 import me.wheeler_shigley.www.dandelion_auctions.api.Savable;
 import me.wheeler_shigley.www.dandelion_auctions.menu.AuctionHouseMenu;
 import net.minecraft.world.item.ItemStack;
 
+import java.time.Instant;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.UUID;
@@ -15,14 +16,49 @@ public class AuctionHouse implements Savable<AuctionHouseData> {
         return data.ACTIVE_LISTINGS;
     }
 
-    public ItemStack popItem(AuctionHouseItem desiredItem) {
+    public void tick() {
+        //resolve interactions
+        while( !data.isResolved() ) {
+            AuctionInteraction interaction = data.pop();
+            if( !interaction.getType().equals(AuctionInteraction.Type.POP) ) {
+                continue;
+            }
+
+            if(interaction.getActor() != null) {
+                ItemStack resolution = popItem( interaction.getListing() );
+                interaction.getActor().addItem(resolution);
+            }
+        }
+
+        //expire items
+        List<AuctionHouseItem> expiredItems = new LinkedList<>();
+        for(AuctionHouseItem listing : data.ACTIVE_LISTINGS) {
+            if( Instant.now().isAfter( listing.getExpiryTime() ) ) {
+                expiredItems.add(listing);
+            }
+        }
+        for(AuctionHouseItem expiredItem : expiredItems) {
+            data.ACTIVE_LISTINGS.remove(expiredItem);
+            data.EXPIRED_LISTINGS.add(expiredItem);
+        }
+
+        //transition inactive listings to active
+        for(AuctionHouseItem item : data.INACTIVE_LISTINGS) {
+            pushItem( item.getOwner(), item.getStack() );
+        }
+        data.INACTIVE_LISTINGS.clear();
+
+        //update all instances
+        AuctionHouseMenu.updateAll();
+    }
+
+    private ItemStack popItem(final AuctionHouseItem desiredItem) {
         for(AuctionHouseItem item : data.ACTIVE_LISTINGS) {
             if( desiredItem.equals(item) ) {
                 //TODO: attempt payment w/ error-handled + messaged
                 //TODO: prevent self-purchase-ing
                 ItemStack copy = item.getStack().copy();
                 data.ACTIVE_LISTINGS.remove(item);
-                AuctionHouseMenu.updateAll();
                 return copy;
             }
         }
@@ -30,22 +66,19 @@ public class AuctionHouse implements Savable<AuctionHouseData> {
         return ItemStack.EMPTY;
     }
 
-    public boolean pushItem(UUID owner, ItemStack stack) {
-        //TODO: dynamic-limits
+    private void pushItem(final UUID owner, final ItemStack stack) {
         int owners_listings = getListingsOf(owner).size();
-        if(10 <= owners_listings) {
+        if(10 /*TODO: dynamic limits*/ <= owners_listings) {
             //TODO: rejection-reason(s)
-            return false;
+            return;
         }
 
         data.ACTIVE_LISTINGS.add(
             new AuctionHouseItem(owner, stack)
         );
-        AuctionHouseMenu.updateAll();
-        return true;
     }
 
-    public List<AuctionHouseItem> getListingsOf(UUID user) {
+    public final List<AuctionHouseItem> getListingsOf(final UUID user) {
         List<AuctionHouseItem> list = new LinkedList<>();
         for(AuctionHouseItem item : data.ACTIVE_LISTINGS) {
             if( item.getOwner().equals(user) ) {

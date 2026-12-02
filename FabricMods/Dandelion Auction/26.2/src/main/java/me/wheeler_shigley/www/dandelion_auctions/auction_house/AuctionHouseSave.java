@@ -1,4 +1,4 @@
-package me.wheeler_shigley.www.dandelion_auctions.configuration;
+package me.wheeler_shigley.www.dandelion_auctions.auction_house;
 
 import com.google.common.reflect.TypeToken;
 import me.wheeler_shigley.www.dandelion_auctions.api.Codec;

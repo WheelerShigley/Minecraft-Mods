@@ -1,4 +1,4 @@
-package me.wheeler_shigley.www.dandelion_auctions.configuration;
+package me.wheeler_shigley.www.dandelion_auctions.auction_house;
 
 import com.mojang.authlib.GameProfile;
 import me.wheeler_shigley.www.dandelion_auctions.api.Translation;

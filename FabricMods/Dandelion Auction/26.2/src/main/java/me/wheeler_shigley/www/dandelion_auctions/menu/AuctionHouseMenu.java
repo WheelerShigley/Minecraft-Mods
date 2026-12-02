@@ -3,8 +3,9 @@ package me.wheeler_shigley.www.dandelion_auctions.menu;
 import eu.pb4.sgui.api.elements.GuiElement;
 import eu.pb4.sgui.api.elements.GuiElementBuilder;
 import me.wheeler_shigley.www.dandelion_auctions.api.Translation;
-import me.wheeler_shigley.www.dandelion_auctions.configuration.AuctionHouseItem;
-import me.wheeler_shigley.www.dandelion_auctions.configuration.AuctionHouseSave;
+import me.wheeler_shigley.www.dandelion_auctions.auction_house.AuctionHouseItem;
+import me.wheeler_shigley.www.dandelion_auctions.auction_house.AuctionHouseSave;
+import me.wheeler_shigley.www.dandelion_auctions.auction_house.AuctionInteraction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
@@ -74,6 +75,7 @@ public class AuctionHouseMenu extends PaginatedSimpleGui {
         int starting_index = this.page_index * BODY_LENGTH;
         int slot_index = ROW_LENGTH;
 
+
         List<AuctionHouseItem> items = AuctionHouseSave.DATA.getActiveItems();
         for(int index = starting_index; index < starting_index + BODY_LENGTH; index++) {
             AuctionHouseItem item = null;
@@ -94,14 +96,16 @@ public class AuctionHouseMenu extends PaginatedSimpleGui {
             .from(sanitizedStack)
             .setCallback(
                 (_, _, _, _) -> {
-                    ItemStack result = AuctionHouseSave.DATA.popItem(item);
-                    player.getInventory().add(result);
+                    AuctionHouseSave.INSTANCE.getInstanceData().getData().addInteraction(
+                        new AuctionInteraction(player, item, AuctionInteraction.Type.POP)
+                    );
                 }
             )
             .build()
         ;
     }
 
+    //TODO: fix
     @Override
     public void onManualClose() {
         INSTANCES.remove(this);

@@ -13,20 +13,23 @@ public class DandelionAuctions implements ModInitializer {
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
 	/* TODO
-	 * metadata item (top left)
 	 * view personal listings menu
 	 * Means of taking expired items and/or looking at all of one's listings (top right)
+	 * "purchasing" ones personal listing just de-lists it (no new charge)
+	 *
+	 * metadata item (top left)
 	 * arrows appear when they shouldn't (bug)
 	 *
 	 * Expiration-Duration Coloration (green/yellow/red)
-	 * separator revision (lang)
 	 * menu name
-	 * race-condition testing (queue purchase-requests?, delay by 1tick)
 	 *
 	 * CommonEconomy: currency configuration
 	 * Currency taking
 	 * taking-error translations/messaging
 	 * sounds
+	 *
+	 * purchase confirmation
+	 * shift-clicking should bypass confirmation
 	 *
 	 * LuckPerms: Expiry Length
 	 * LuckPerms: Listings-Count
