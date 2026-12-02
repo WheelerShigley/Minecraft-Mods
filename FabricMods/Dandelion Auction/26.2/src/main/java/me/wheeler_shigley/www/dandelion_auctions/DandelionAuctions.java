@@ -13,8 +13,10 @@ public class DandelionAuctions implements ModInitializer {
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
 	/* TODO
-	 * metadata item (top left) of listing-count (with limit)
+	 * metadata item (top left)
+	 * view personal listings menu
 	 * Means of taking expired items and/or looking at all of one's listings (top right)
+	 * arrows appear when they shouldn't (bug)
 	 *
 	 * Expiration-Duration Coloration (green/yellow/red)
 	 * separator revision (lang)

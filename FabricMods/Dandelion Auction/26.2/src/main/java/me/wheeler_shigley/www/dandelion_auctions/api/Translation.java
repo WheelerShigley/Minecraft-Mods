@@ -25,12 +25,11 @@ public class Translation {
         this.stringArguments = null;
     }
 
-    public boolean withStyle(Style style) {
+    public Translation withStyle(Style style) {
         if( this.style.equals(Style.EMPTY) ) {
             this.style = style;
-            return true;
         }
-        return false;
+        return this;
     }
 
     public Component toComponent() {

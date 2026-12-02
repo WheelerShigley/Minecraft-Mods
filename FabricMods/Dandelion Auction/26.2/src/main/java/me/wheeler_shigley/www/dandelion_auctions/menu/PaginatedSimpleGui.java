@@ -4,6 +4,7 @@ import eu.pb4.sgui.api.elements.GuiElement;
 import eu.pb4.sgui.api.elements.GuiElementBuilder;
 import eu.pb4.sgui.api.gui.SimpleGui;
 import me.wheeler_shigley.www.dandelion_auctions.DandelionAuctions;
+import me.wheeler_shigley.www.dandelion_auctions.api.Translation;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -18,16 +19,43 @@ public abstract class PaginatedSimpleGui extends SimpleGui {
     public static final int BODY_LENGTH = 4*ROW_LENGTH;
     public static final GuiElement FILLER;
 
+    private static final ItemStack PREVIOUS_ARROW, NEXT_ARROW;
+    private GuiElement PREVIOUS, NEXT;
+
     int page_index = 0;
 
     public PaginatedSimpleGui(ServerPlayer player, boolean setsBody) {
         super(MenuType.GENERIC_9x6, player, false);
+        initialize();
 
         _setHeader();
         if(setsBody) {
             setBody();
         }
         _setFooter();
+    }
+
+    private void initialize() {
+        PREVIOUS = GuiElementBuilder
+            .from(PREVIOUS_ARROW)
+            .setCallback(
+                (_, _, _, _) -> {
+                    page_index--;
+                    setBody();
+                }
+            )
+            .build()
+        ;
+        NEXT = GuiElementBuilder
+            .from(NEXT_ARROW)
+            .setCallback(
+                (_, _, _, _) -> {
+                    page_index++;
+                    setBody();
+                }
+            )
+            .build()
+        ;
     }
 
     private void _setHeader() {
@@ -51,39 +79,15 @@ public abstract class PaginatedSimpleGui extends SimpleGui {
         if(0 < page_index) {
             setSlot(
                 FOOTER_POSITION,
-                arrow(false)
+                PREVIOUS
             );
         }
         if(page_index < page_count) {
             setSlot(
                 FOOTER_POSITION + ROW_LENGTH - 1,
-                arrow(true)
+                NEXT
             );
         }
-    }
-    private GuiElement arrow(boolean isNext) {
-        ItemStack itemStack = new ItemStack(Items.ARROW);
-        itemStack.set(
-            DataComponents.CUSTOM_NAME,
-            Component.translatable(
-                DandelionAuctions.MOD_ID + (isNext ? ".next" : ".previous")
-            ).withStyle( Style.EMPTY.withItalic(false) )
-        );
-
-        GuiElement.ClickCallback callBack = (_, _, _, _) -> {
-            if(isNext) {
-                page_index++;
-            } else {
-                page_index--;
-            }
-            setBody();
-        };
-
-        return GuiElementBuilder
-            .from(itemStack)
-            .setCallback(callBack)
-            .build()
-        ;
     }
 
     static {
@@ -93,5 +97,14 @@ public abstract class PaginatedSimpleGui extends SimpleGui {
             Component.literal(" ")
         );
         FILLER = GuiElementBuilder.from(_filler).build();
+
+        PREVIOUS_ARROW = ( new MenuItemBuilder(Items.ARROW) )
+            .name( new Translation("dandelion_auction.previous") )
+            .build()
+        ;
+        NEXT_ARROW = ( new MenuItemBuilder(Items.ARROW) )
+            .name( new Translation("dandelion_auction.next") )
+            .build()
+        ;
     }
 }

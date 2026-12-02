@@ -37,27 +37,37 @@ public class AuctionHouseMenu extends PaginatedSimpleGui {
 
     public static void updateAll() {
         for(AuctionHouseMenu instance : INSTANCES) {
+            instance.setHeader();
             instance.setBody();
+            instance.setFooter();
         }
     }
 
     public void setHeader() {
-        ItemStack capacityStack; {
+        ItemStack listingsStack; {
             int playersOccupancy = AuctionHouseSave.INSTANCE.getInstanceData().getListingsOf( player.getUUID() ).size();
-            Translation lore = new Translation(
-                "dandelion_actions.ah.occupancy",
-                Component.literal( Integer.toString(playersOccupancy) ).withStyle(OCCUPANCY_STYLE),
-                Component.literal( "10" ).withStyle(OCCUPANCY_STYLE) //TODO
-            );
 
-            capacityStack = new MenuItemBuilder(Items.CAULDRON)
-                .name( new Translation("dandelion_actions.ah.capacity") )
+            List<Translation> lore = new LinkedList<>();
+            lore.add(
+                new Translation(
+                    "dandelion_actions.ah.occupancy",
+                    Component.literal( Integer.toString(playersOccupancy) ).withStyle(OCCUPANCY_STYLE),
+                    Component.literal( "10" ).withStyle(OCCUPANCY_STYLE) //TODO
+                )
+            );
+            /* TODO
+            lore.add(
+                new Translation("dandelion_actions.ah.listings.view_description")
+            );*/
+
+            listingsStack = new MenuItemBuilder(Items.CAULDRON)
+                .name( new Translation("dandelion_actions.ah.listings") )
                 .lore(lore)
                 .build()
             ;
         }
 
-        setSlot(ROW_LENGTH-1, capacityStack);
+        setSlot(ROW_LENGTH-1, listingsStack);
     }
 
     public void setBody() {

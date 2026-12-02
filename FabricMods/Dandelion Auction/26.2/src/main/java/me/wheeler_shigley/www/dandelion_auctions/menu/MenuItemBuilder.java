@@ -16,8 +16,7 @@ import java.util.List;
 import java.util.Objects;
 
 public class MenuItemBuilder {
-    private static final Style NAME_STYLE;
-    private static final Style LORE_STYLE;
+    private static final Style NAME_STYLE, LORE_STYLE, SEPERATOR_STYLE;
 
     private ItemStack menuItem;
 
@@ -46,6 +45,13 @@ public class MenuItemBuilder {
         );
         sanitized.set(DataComponents.ITEM_MODEL, MODEL);
 
+        if( !menuItem.has(DataComponents.CUSTOM_NAME) ) {
+            sanitized.set(
+                DataComponents.CUSTOM_NAME,
+                Component.translatable( menuItem.getItem().getDescriptionId() ).withStyle(NAME_STYLE)
+            );
+        }
+
         menuItem = sanitized;
         return this;
     }
@@ -60,10 +66,23 @@ public class MenuItemBuilder {
     }
 
     public MenuItemBuilder lore(Translation translation) {
-        return lore( List.of(translation) );
+        return lore( List.of(translation), false );
+    }
+    public MenuItemBuilder lore(Translation translation, boolean withSeparator) {
+        return lore( List.of(translation), withSeparator );
     }
     public MenuItemBuilder lore(List<Translation> translations) {
+        return lore(translations, false);
+    }
+    public MenuItemBuilder lore(List<Translation> translations, boolean withSeparator) {
         LinkedList<Component> lore = new LinkedList<>();
+        if(withSeparator) {
+            lore.add(
+                Component
+                    .translatable("dandelion_auctions.separator")
+                    .withStyle(SEPERATOR_STYLE)
+            );
+        }
         for(Translation translation : translations) {
             translation.withStyle(LORE_STYLE);
             lore.add( translation.toComponent() );
@@ -79,5 +98,6 @@ public class MenuItemBuilder {
     static {
         NAME_STYLE = Style.EMPTY.withColor(TextColor.WHITE).withItalic(false);
         LORE_STYLE = Style.EMPTY.withColor(TextColor.GRAY ).withItalic(false);
+        SEPERATOR_STYLE = Style.EMPTY.withColor(TextColor.GRAY).withItalic(false).withStrikethrough(true);
     }
 }
