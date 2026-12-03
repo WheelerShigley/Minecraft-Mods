@@ -2,6 +2,7 @@ package me.wheeler_shigley.www.dandelion_auctions.auction_house;
 
 import me.wheeler_shigley.www.dandelion_auctions.api.Savable;
 import me.wheeler_shigley.www.dandelion_auctions.menu.AuctionHouseMenu;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.item.ItemStack;
 
 import java.time.Instant;
@@ -10,7 +11,11 @@ import java.util.List;
 import java.util.UUID;
 
 public class AuctionHouse implements Savable<AuctionHouseData> {
-    private AuctionHouseData data = new AuctionHouseData();
+    private AuctionHouseData data;
+
+    public AuctionHouse(final MinecraftServer server) {
+        data = new AuctionHouseData(server);
+    }
 
     public List<AuctionHouseItem> getActiveItems() {
         return data.ACTIVE_LISTINGS;
@@ -67,7 +72,7 @@ public class AuctionHouse implements Savable<AuctionHouseData> {
     }
 
     private void pushItem(final UUID owner, final ItemStack stack) {
-        int owners_listings = getListingsOf(owner).size();
+        int owners_listings = AuctionHouseSave.getListingCountOf(owner);
         if(10 /*TODO: dynamic limits*/ <= owners_listings) {
             //TODO: rejection-reason(s)
             return;

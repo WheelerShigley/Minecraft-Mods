@@ -12,5 +12,8 @@
   "dandelion_auctions.ah.price": "$%1$s",
   "dandelion_auctions.ah.expiry": "Expires in %1$s.",
   "dandelion_auctions.ah.owner": "By %1$s.",
-  "dandelion_auctions.ah.unknown_profile": "Unknown Player"
+  "dandelion_auctions.ah.unknown_profile": "Unknown Player",
+
+  "dandelion_actions.listing_limit": "Listing-Limit Reached.",
+  "dandelion_actions.rate_limit":    "Rate-limit Reached (once per tick); try again."
 }

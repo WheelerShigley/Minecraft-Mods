@@ -48,7 +48,7 @@ public class AuctionHouseMenu extends PaginatedSimpleGui {
 
     public void setHeader() {
         ItemStack listingsStack; {
-            int playersOccupancy = AuctionHouseSave.INSTANCE.getInstanceData().getListingsOf( player.getUUID() ).size();
+            int playersOccupancy = AuctionHouseSave.getListingCountOf( player.getUUID() );
 
             List<Translation> lore = new LinkedList<>();
             lore.add(

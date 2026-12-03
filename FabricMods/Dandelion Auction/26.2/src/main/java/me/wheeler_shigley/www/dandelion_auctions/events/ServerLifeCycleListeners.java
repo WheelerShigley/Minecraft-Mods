@@ -7,11 +7,7 @@ import net.minecraft.server.MinecraftServer;
 
 public class ServerLifeCycleListeners {
     public static void register() {
-        ServerLifecycleEvents.SERVER_STARTED.register(
-            (server) -> {
-                AuctionHouseSave.initialize( server.registryAccess() );
-            }
-        );
+        ServerLifecycleEvents.SERVER_STARTED.register(AuctionHouseSave::initialize);
 
         ServerLifecycleEvents.AFTER_SAVE.register(ServerLifeCycleListeners::save);
         ServerLifecycleEvents.SERVER_STOPPING.register(ServerLifeCycleListeners::save);

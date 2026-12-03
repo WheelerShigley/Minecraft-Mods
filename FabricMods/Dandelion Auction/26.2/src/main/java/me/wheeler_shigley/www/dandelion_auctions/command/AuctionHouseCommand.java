@@ -44,7 +44,7 @@ public class AuctionHouseCommand {
         }
         if( stack.isEmpty() && !takenItem.isEmpty() ) {
             //once the correct item is verified, then add its interaction
-            data.addInteraction(interaction);
+            data.addInteraction(interaction, false);
             //TODO: message player (success)
         }
         //TODO: message player (failure)

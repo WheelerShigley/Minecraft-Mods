@@ -3,15 +3,24 @@ package me.wheeler_shigley.www.dandelion_auctions.auction_house;
 import com.google.common.reflect.TypeToken;
 import me.wheeler_shigley.www.dandelion_auctions.api.Codec;
 import net.minecraft.core.RegistryAccess;
+import net.minecraft.server.MinecraftServer;
 
 import java.lang.reflect.Type;
+import java.util.UUID;
 
 public class AuctionHouseSave implements Codec<AuctionHouse, AuctionHouseData> {
     public static final AuctionHouseSave INSTANCE = new AuctionHouseSave();
     public static AuctionHouse DATA;
 
-    public static void initialize(RegistryAccess registryAccess) {
-        DATA = INSTANCE.load(registryAccess);
+    private static MinecraftServer server;
+
+    public static void initialize(MinecraftServer server) {
+        AuctionHouseSave.server = server;
+        DATA = INSTANCE.load( server.registryAccess() );
+    }
+
+    public static int getListingCountOf(UUID owner) {
+        return INSTANCE.getInstanceData().getListingsOf(owner).size();
     }
 
     @Override
@@ -21,7 +30,7 @@ public class AuctionHouseSave implements Codec<AuctionHouse, AuctionHouseData> {
 
     @Override
     public AuctionHouse getEmptyData() {
-        return new AuctionHouse();
+        return new AuctionHouse(server);
     }
 
     @Override

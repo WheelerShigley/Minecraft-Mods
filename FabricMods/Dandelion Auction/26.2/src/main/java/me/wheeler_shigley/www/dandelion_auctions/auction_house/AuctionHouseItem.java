@@ -2,6 +2,7 @@ package me.wheeler_shigley.www.dandelion_auctions.auction_house;
 
 import com.mojang.authlib.GameProfile;
 import me.wheeler_shigley.www.dandelion_auctions.api.Translation;
+import me.wheeler_shigley.www.dandelion_auctions.api.helper.PlayerHelper;
 import me.wheeler_shigley.www.dandelion_auctions.menu.MenuItemBuilder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
@@ -12,7 +13,6 @@ import net.minecraft.world.item.ItemStack;
 
 import java.time.Duration;
 import java.time.Instant;
-import java.time.Period;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
 import java.util.List;
@@ -64,34 +64,12 @@ public class AuctionHouseItem {
             description.add(
                 new Translation(
                     "dandelion_auctions.ah.owner",
-                    getPlayerName(server)
+                    PlayerHelper.getPlayerName(this.owner, server, NAME_STYLE)
                 )
             );
         }
 
         return new MenuItemBuilder(this.stack).lore(description, true).build();
-    }
-
-    private Component getPlayerName(final MinecraftServer server) {
-        Component unknownPlayer = Component
-            .translatable("dandelion_auctions.ah.unknown_profile")
-            .withStyle(NAME_STYLE)
-        ;
-        if(server == null) {
-            return unknownPlayer;
-        }
-
-        ServerPlayer player = server.getPlayerList().getPlayer( this.owner );
-        if(player != null) {
-            return player.getDisplayName().copy().withStyle(NAME_STYLE);
-        }
-
-        Optional<GameProfile> profile = server.services().profileResolver().fetchById( this.owner );
-        if( profile.isPresent() ) {
-            return Component.literal( profile.get().name() ).withStyle(NAME_STYLE);
-        } else {
-            return unknownPlayer;
-        }
     }
     private Component durationToReadableComponent(Duration duration) {
         String value = String.format(
