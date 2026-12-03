@@ -13,6 +13,7 @@ public class DandelionAuctions implements ModInitializer {
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
 	/* TODO
+	 * when at the limit, it still takes the item, but does not list it (bug)
 	 * view personal listings menu
 	 * Means of taking expired items and/or looking at all of one's listings (top right)
 	 * "purchasing" ones personal listing just de-lists it (no new charge)
@@ -30,6 +31,8 @@ public class DandelionAuctions implements ModInitializer {
 	 *
 	 * LuckPerms: Expiry Length
 	 * LuckPerms: Listings-Count
+	 *
+	 * test data-component-ed items (may cause deserialization errors?)
 	 *
 	 * Listing-Modes:
 	 *     + sell

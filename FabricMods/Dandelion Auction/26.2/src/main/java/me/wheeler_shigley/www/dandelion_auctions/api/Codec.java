@@ -4,6 +4,8 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import me.wheeler_shigley.www.dandelion_auctions.DandelionAuctions;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.world.item.ItemStack;
 
 import java.io.BufferedWriter;
 import java.io.IOException;
@@ -30,21 +32,25 @@ public interface Codec< T extends Savable<D>, D > {
         ;
     }
 
-    default Gson getGson() {
+    default Gson getGson(RegistryAccess registryAccess) {
         return new GsonBuilder()
             .setPrettyPrinting()
-            .registerTypeAdapterFactory(
-                    new OptionalTypeAdapterFactory()
-            )
             .registerTypeAdapter(
                 Instant.class,
                 new InstantAdapter()
+            )
+            .registerTypeAdapter(
+                ItemStack.class,
+                new ItemStackAdapter(registryAccess)
+            )
+            .registerTypeAdapterFactory(
+                new OptionalTypeAdapterFactory()
             )
             .create()
         ;
     }
 
-    default T load() {
+    default T load(RegistryAccess registryAccess) {
         Path path = getDataPath();
         if( !Files.exists(path) ) {
             return getDefaultCodec();
@@ -52,7 +58,7 @@ public interface Codec< T extends Savable<D>, D > {
 
         try( Reader reader = Files.newBufferedReader(path) ) {
             String json = reader.readAllAsString();
-            D data = getGson().fromJson(
+            D data = getGson(registryAccess).fromJson(
                 json,
                 getDataType()
             );
@@ -73,7 +79,7 @@ public interface Codec< T extends Savable<D>, D > {
             );
         }
     }
-    default boolean save() {
+    default boolean save(RegistryAccess registryAccess) {
         Path path = getDataPath();
 
         final T DATA_SOURCE = getInstanceData();
@@ -92,7 +98,7 @@ public interface Codec< T extends Savable<D>, D > {
             Files.createDirectories( path.getParent() );
 
             try( BufferedWriter writer = Files.newBufferedWriter(path) ) {
-                getGson().toJson(DATA, getDataType(), writer);
+                getGson(registryAccess).toJson(DATA, getDataType(), writer);
             }
             DandelionAuctions.LOGGER.info("Saved configuration: \"{}\"", path);
             return true;

@@ -2,12 +2,17 @@ package me.wheeler_shigley.www.dandelion_auctions.auction_house;
 
 import com.google.common.reflect.TypeToken;
 import me.wheeler_shigley.www.dandelion_auctions.api.Codec;
+import net.minecraft.core.RegistryAccess;
 
 import java.lang.reflect.Type;
 
 public class AuctionHouseSave implements Codec<AuctionHouse, AuctionHouseData> {
     public static final AuctionHouseSave INSTANCE = new AuctionHouseSave();
-    public static final AuctionHouse DATA = INSTANCE.load();
+    public static AuctionHouse DATA;
+
+    public static void initialize(RegistryAccess registryAccess) {
+        DATA = INSTANCE.load(registryAccess);
+    }
 
     @Override
     public AuctionHouse getDefaultCodec() {
