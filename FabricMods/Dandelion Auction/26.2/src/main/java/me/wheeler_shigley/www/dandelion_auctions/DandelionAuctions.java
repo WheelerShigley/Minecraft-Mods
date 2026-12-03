@@ -23,7 +23,6 @@ public class DandelionAuctions implements ModInitializer {
 	 * LuckPerms: Listings-Count
 	 *
 	 * metadata item (top left)
-	 * arrows appear when they shouldn't (bug)
 	 *
 	 * CommonEconomy: currency configuration
 	 * Currency taking

@@ -77,7 +77,7 @@ public abstract class PaginatedSimpleGui extends SimpleGui {
     public abstract void setBody();
     public void setFooter() {
         final int FOOTER_POSITION = 5*ROW_LENGTH;
-        int page_count = AuctionHouseMenu.INSTANCES.size();
+        int page_count = AuctionHouseMenu.INSTANCES.size()-1;
         if(0 < page_index) {
             setSlot(
                 FOOTER_POSITION,
