@@ -1,6 +1,5 @@
 package me.wheeler_shigley.www.dandelion_auctions.auction_house;
 
-import com.mojang.authlib.GameProfile;
 import me.wheeler_shigley.www.dandelion_auctions.api.Translation;
 import me.wheeler_shigley.www.dandelion_auctions.api.helper.PlayerHelper;
 import me.wheeler_shigley.www.dandelion_auctions.menu.MenuItemBuilder;
@@ -8,7 +7,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 
 import java.time.Duration;

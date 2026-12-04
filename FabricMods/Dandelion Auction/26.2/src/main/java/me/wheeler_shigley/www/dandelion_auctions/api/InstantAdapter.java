@@ -4,23 +4,16 @@ import com.google.gson.*;
 
 import java.lang.reflect.Type;
 import java.time.Instant;
-import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 
 public class InstantAdapter implements JsonSerializer<Instant>, JsonDeserializer<Instant> {
-    private static final String FORMAT = "yyyy-MM-dd'T'HH:mm:ss";
-
     @Override
     public JsonElement serialize(
         Instant src,
         Type typeOfSrc,
         JsonSerializationContext context
     ) {
-        DateTimeFormatter formatter = DateTimeFormatter
-            .ofPattern(FORMAT)
-            .withZone( ZoneId.systemDefault() )
-        ;
-        return new JsonPrimitive( formatter.format(src) );
+        return new JsonPrimitive( DateTimeFormatter.ISO_INSTANT.format(src) );
     }
 
     @Override
