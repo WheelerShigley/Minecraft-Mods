@@ -14,11 +14,7 @@ import java.util.List;
 import java.util.UUID;
 
 public class AuctionHouse implements Savable<AuctionHouseData> {
-    private AuctionHouseData data;
-
-    public AuctionHouse(final MinecraftServer server) {
-        data = new AuctionHouseData(server);
-    }
+    private AuctionHouseData data = new AuctionHouseData();
 
     public List<AuctionHouseItem> getActiveItems() {
         return data.ACTIVE_LISTINGS;

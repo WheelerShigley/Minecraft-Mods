@@ -1,9 +1,11 @@
 package me.wheeler_shigley.www.dandelion_auctions.auction_house;
 
+import me.wheeler_shigley.www.dandelion_auctions.DandelionAuctions;
 import me.wheeler_shigley.www.dandelion_auctions.api.helper.PlayerHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 
@@ -14,12 +16,14 @@ public class AuctionHouseData {
     public final LinkedList<AuctionHouseItem> ACTIVE_LISTINGS   = new LinkedList<>();
     public final LinkedList<AuctionHouseItem> EXPIRED_LISTINGS  = new LinkedList<>();
 
-    private transient final ArrayDeque<AuctionInteraction> INTERACTION_QUEUE = new ArrayDeque<>();
-    private transient final Set<UUID> LOCKED_ACCOUNTS = new HashSet<>();
-    private transient final MinecraftServer server;
+    private static ArrayDeque<AuctionInteraction> INTERACTION_QUEUE;
+    private static Set<UUID> LOCKED_ACCOUNTS;
+    private static MinecraftServer server;
 
-    public AuctionHouseData(final MinecraftServer server) {
-        this.server = server;
+    public static void initialize(MinecraftServer server) {
+        INTERACTION_QUEUE = new ArrayDeque<>();
+        LOCKED_ACCOUNTS = new HashSet<>();
+        AuctionHouseData.server = server;
     }
 
     public boolean wouldAccept(AuctionInteraction interaction) {
@@ -33,7 +37,8 @@ public class AuctionHouseData {
 
         //limit players to one interaction per tick
         if(
-            LOCKED_ACCOUNTS.contains( interaction.getActor().getUUID() )
+            LOCKED_ACCOUNTS != null
+            && LOCKED_ACCOUNTS.contains( interaction.getActor().getUUID() )
         ) {
             player.sendSystemMessage(
                 Component.translatable("dandelion_actions.rate_limit").withStyle(ERROR_MESSAGE_STYLE)
@@ -57,6 +62,11 @@ public class AuctionHouseData {
         return addInteraction(interaction, false);
     }
     public boolean addInteraction(AuctionInteraction interaction, boolean verify) {
+        if(INTERACTION_QUEUE == null || LOCKED_ACCOUNTS == null) {
+            DandelionAuctions.LOGGER.error("AuctionHouseData was not initialized for addition.");
+            return false;
+        }
+
         //limit players to one interaction per tick
         if( verify && !wouldAccept(interaction) ) {
             return false;
@@ -72,9 +82,17 @@ public class AuctionHouseData {
     }
 
     public boolean isResolved() {
+        if(INTERACTION_QUEUE == null) {
+            return true;
+        }
         return INTERACTION_QUEUE.isEmpty();
     }
-    public AuctionInteraction pop() {
+    public @Nullable AuctionInteraction pop() {
+        if(INTERACTION_QUEUE == null || LOCKED_ACCOUNTS == null) {
+            DandelionAuctions.LOGGER.error("AuctionHouseData was not initialized for pop.");
+            return null;
+        }
+
         AuctionInteraction interaction = INTERACTION_QUEUE.pop();
         LOCKED_ACCOUNTS.remove( interaction.getActor().getUUID() );
         return interaction;

@@ -12,10 +12,7 @@ public class AuctionHouseSave implements Codec<AuctionHouse, AuctionHouseData> {
     public static final AuctionHouseSave INSTANCE = new AuctionHouseSave();
     public static AuctionHouse DATA;
 
-    private static MinecraftServer server;
-
     public static void initialize(MinecraftServer server) {
-        AuctionHouseSave.server = server;
         DATA = INSTANCE.load( server.registryAccess() );
     }
 
@@ -30,7 +27,7 @@ public class AuctionHouseSave implements Codec<AuctionHouse, AuctionHouseData> {
 
     @Override
     public AuctionHouse getEmptyData() {
-        return new AuctionHouse(server);
+        return new AuctionHouse();
     }
 
     @Override

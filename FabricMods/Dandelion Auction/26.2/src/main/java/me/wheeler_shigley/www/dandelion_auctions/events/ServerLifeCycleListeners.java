@@ -1,5 +1,6 @@
 package me.wheeler_shigley.www.dandelion_auctions.events;
 
+import me.wheeler_shigley.www.dandelion_auctions.auction_house.AuctionHouseData;
 import me.wheeler_shigley.www.dandelion_auctions.auction_house.AuctionHouseSave;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -8,6 +9,7 @@ import net.minecraft.server.MinecraftServer;
 public class ServerLifeCycleListeners {
     public static void register() {
         ServerLifecycleEvents.SERVER_STARTED.register(AuctionHouseSave::initialize);
+        ServerLifecycleEvents.SERVER_STARTED.register(AuctionHouseData::initialize);
 
         ServerLifecycleEvents.AFTER_SAVE.register(ServerLifeCycleListeners::save);
         ServerLifecycleEvents.SERVER_STOPPING.register(ServerLifeCycleListeners::save);
