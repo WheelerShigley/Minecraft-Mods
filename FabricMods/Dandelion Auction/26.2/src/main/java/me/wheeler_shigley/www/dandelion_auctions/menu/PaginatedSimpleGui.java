@@ -3,6 +3,7 @@ package me.wheeler_shigley.www.dandelion_auctions.menu;
 import eu.pb4.sgui.api.elements.GuiElement;
 import eu.pb4.sgui.api.elements.GuiElementBuilder;
 import eu.pb4.sgui.api.gui.SimpleGui;
+import eu.pb4.sgui.api.gui.SlotBasedGui;
 import me.wheeler_shigley.www.dandelion_auctions.DandelionAuctions;
 import me.wheeler_shigley.www.dandelion_auctions.api.Translation;
 import net.minecraft.client.Minecraft;
@@ -14,25 +15,40 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
+import java.util.LinkedList;
+import java.util.List;
+
 public abstract class PaginatedSimpleGui extends SimpleGui {
     public static final int ROW_LENGTH = 9;
     public static final int BODY_LENGTH = 4*ROW_LENGTH;
     public static final GuiElement FILLER;
 
+    private static final List<PaginatedSimpleGui> INSTANCES = new LinkedList<>();
     private static final ItemStack PREVIOUS_ARROW, NEXT_ARROW;
     private GuiElement PREVIOUS, NEXT;
+    final SlotBasedGui PARENT;
 
     int page_index = 0;
 
-    public PaginatedSimpleGui(ServerPlayer player, boolean setsBody) {
+    public PaginatedSimpleGui(ServerPlayer player, boolean setsBody, SlotBasedGui parent) {
         super(MenuType.GENERIC_9x6, player, false);
+        this.PARENT = parent;
         initialize();
+        INSTANCES.add(this);
 
         _setHeader();
         if(setsBody) {
             setBody();
         }
         _setFooter();
+    }
+
+    @Override
+    public void onManualClose() {
+        INSTANCES.remove(this);
+        if(PARENT != null) {
+            PARENT.open();
+        }
     }
 
     private void initialize() {
@@ -60,6 +76,14 @@ public abstract class PaginatedSimpleGui extends SimpleGui {
         ;
     }
 
+    public static void updateAll() {
+        for(PaginatedSimpleGui instance : INSTANCES) {
+            instance.setHeader();
+            instance.setBody();
+            instance.setFooter();
+        }
+    }
+
     private void _setHeader() {
         for(int index = 0; index < ROW_LENGTH; index++) {
             this.setSlot(index, FILLER);
@@ -77,14 +101,13 @@ public abstract class PaginatedSimpleGui extends SimpleGui {
     public abstract void setBody();
     public void setFooter() {
         final int FOOTER_POSITION = 5*ROW_LENGTH;
-        int page_count = AuctionHouseMenu.INSTANCES.size()-1;
         if(0 < page_index) {
             setSlot(
                 FOOTER_POSITION,
                 PREVIOUS
             );
         }
-        if(page_index < page_count) {
+        if( page_index < getMaxPage() ) {
             setSlot(
                 FOOTER_POSITION + ROW_LENGTH - 1,
                 NEXT

@@ -22,13 +22,11 @@ public class AuctionHouseMenu extends PaginatedSimpleGui {
     private static final Style OCCUPANCY_STYLE;
     private static final Component TITLE;
 
-    public static final List<AuctionHouseMenu> INSTANCES = new LinkedList<>();
     public MinecraftServer server = null;
 
     public AuctionHouseMenu(ServerPlayer player) {
-        super(player, false);
+        super(player, false, null);
         setTitle(TITLE);
-        INSTANCES.add(this);
 
         if(player == null) {
             this.server = null;
@@ -36,14 +34,6 @@ public class AuctionHouseMenu extends PaginatedSimpleGui {
         }
         this.server = player.level().getServer();
         setBody();
-    }
-
-    public static void updateAll() {
-        for(AuctionHouseMenu instance : INSTANCES) {
-            instance.setHeader();
-            instance.setBody();
-            instance.setFooter();
-        }
     }
 
     public void setHeader() {
@@ -58,10 +48,9 @@ public class AuctionHouseMenu extends PaginatedSimpleGui {
                     Component.literal( "10" ).withStyle(OCCUPANCY_STYLE) //TODO
                 )
             );
-            /* TODO
             lore.add(
                 new Translation("dandelion_actions.ah.listings.view_description")
-            );*/
+            );
 
             listingsStack = new MenuItemBuilder(Items.CAULDRON)
                 .name( new Translation("dandelion_actions.ah.listings") )
@@ -69,8 +58,11 @@ public class AuctionHouseMenu extends PaginatedSimpleGui {
                 .build()
             ;
         }
-
-        setSlot(ROW_LENGTH-1, listingsStack);
+        GuiElement.ClickCallback listingsCallback = (_, _, _, _) -> {
+            OwnedListingsMenu menu = new OwnedListingsMenu(player, true, this);
+            menu.open();
+        };
+        setSlot(ROW_LENGTH-1, listingsStack, listingsCallback);
     }
 
     public void setBody() {
@@ -99,7 +91,7 @@ public class AuctionHouseMenu extends PaginatedSimpleGui {
             .setCallback(
                 (_, _, _, _) -> {
                     AuctionHouseSave.INSTANCE.getInstanceData().getData().addInteraction(
-                        new AuctionInteraction(player, item, AuctionInteraction.Type.POP)
+                        new AuctionInteraction(player, item, AuctionInteraction.Type.PURCHASE)
                     );
                 }
             )
@@ -112,12 +104,6 @@ public class AuctionHouseMenu extends PaginatedSimpleGui {
             ( (double)AuctionHouseSave.INSTANCE.getInstanceData().getActiveItems().size() )
             / ( (double)BODY_LENGTH )
         );
-    }
-
-    //TODO: fix
-    @Override
-    public void onManualClose() {
-        INSTANCES.remove(this);
     }
 
     static {

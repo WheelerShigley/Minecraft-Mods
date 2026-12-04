@@ -25,13 +25,30 @@ public class AuctionHouse implements Savable<AuctionHouseData> {
         //resolve interactions
         while( !data.isResolved() ) {
             AuctionInteraction interaction = data.pop();
-            if( !interaction.getType().equals(AuctionInteraction.Type.POP) ) {
+
+            if( interaction.getType().equals(AuctionInteraction.Type.LIST) ) {
+                //handled later in the tick
                 continue;
             }
-
-            if(interaction.getActor() != null) {
+            if( interaction.getType().equals(AuctionInteraction.Type.DELIST) ) {
+                if( !interaction.getActor().getUUID().equals(
+                        interaction.getListing().getOwner()
+                    )
+                ) {
+                    //TODO: error message
+                    continue;
+                }
                 ItemStack resolution = popItem( interaction.getListing() );
                 interaction.getActor().addItem(resolution);
+            }
+            if( interaction.getType().equals(AuctionInteraction.Type.PURCHASE) ) {
+                if(interaction.getActor() != null) {
+                    //TODO: attempt purchase (take currency)
+                    ItemStack resolution = popItem( interaction.getListing() );
+                    interaction.getActor().addItem(resolution);
+                } else {
+                    //TODO: error message
+                }
             }
         }
 

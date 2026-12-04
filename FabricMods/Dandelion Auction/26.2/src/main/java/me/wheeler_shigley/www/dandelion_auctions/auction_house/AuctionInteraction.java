@@ -16,7 +16,7 @@ public class AuctionInteraction {
     public AuctionInteraction(final ServerPlayer actor, final ItemStack listing) {
         this.actor = actor;
         this.listing = new AuctionHouseItem(actor.getUUID(), listing);
-        this.type = Type.PUSH;
+        this.type = Type.LIST;
     }
 
     public ServerPlayer getActor() {
@@ -30,7 +30,8 @@ public class AuctionInteraction {
     }
 
     public enum Type {
-        PUSH,
-        POP
+        LIST,
+        PURCHASE,
+        DELIST
     }
 }

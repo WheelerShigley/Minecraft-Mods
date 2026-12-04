@@ -41,7 +41,7 @@ public class AuctionHouseData {
             return false;
         }
         if(
-            interaction.getType().equals(AuctionInteraction.Type.PUSH)
+            interaction.getType().equals(AuctionInteraction.Type.LIST)
             && 10 <= AuctionHouseSave.getListingCountOf( interaction.getActor().getUUID() ) //TODO
         ) {
             player.sendSystemMessage(
@@ -62,7 +62,7 @@ public class AuctionHouseData {
             return false;
         }
 
-        if( interaction.getType().equals(AuctionInteraction.Type.PUSH) ) {
+        if( interaction.getType().equals(AuctionInteraction.Type.LIST) ) {
             INACTIVE_LISTINGS.add( interaction.getListing() );
         }
 

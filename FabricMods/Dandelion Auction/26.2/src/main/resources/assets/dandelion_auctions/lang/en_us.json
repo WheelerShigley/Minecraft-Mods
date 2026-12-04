@@ -15,5 +15,9 @@
   "dandelion_auctions.ah.unknown_profile": "Unknown Player",
 
   "dandelion_actions.listing_limit": "Listing-Limit Reached.",
-  "dandelion_actions.rate_limit":    "Rate-limit Reached (once per tick); try again."
+  "dandelion_actions.rate_limit":    "Rate-limit Reached (once per tick); try again.",
+
+  "dandelion_auctions.own.title": "My Listings",
+  "dandelion_auctions.own.back": "Back",
+  "dandelion_auctions.own.removed": "Took %1$s back."
 }

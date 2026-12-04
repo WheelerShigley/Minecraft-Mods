@@ -15,9 +15,7 @@ public class DandelionAuctions implements ModInitializer {
 	public static final Style ERROR_MESSAGE_STYLE;
 
 	/* TODO
-	 * view personal listings menu
-	 * Means of taking expired items and/or looking at all of one's listings (top right)
-	 * "purchasing" ones personal listing just de-lists it (no new charge)
+	 * footer page-arrows appear when they shouldn't (bug)
 	 *
 	 * LuckPerms: Expiry Length
 	 * LuckPerms: Listings-Count
@@ -39,7 +37,6 @@ public class DandelionAuctions implements ModInitializer {
 	 *     + auction
 	 * 	   + buy (separate buy-order limits)
 	 */
-	//TODO: fix race-condition for purchases
 
 	@Override
 	public void onInitialize() {
