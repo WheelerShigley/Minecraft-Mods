@@ -15,22 +15,18 @@ public class DandelionAuctions implements ModInitializer {
 	public static final Style ERROR_MESSAGE_STYLE;
 
 	/* TODO
-	 * footer page-arrows appear when they shouldn't (bug)
+	 * purchase confirmation
+	 * shift-clicking should bypass confirmation
+	 *
+	 * metadata item (top left)
 	 *
 	 * LuckPerms: Expiry Length
 	 * LuckPerms: Listings-Count
-	 *
-	 * metadata item (top left)
 	 *
 	 * CommonEconomy: currency configuration
 	 * Currency taking
 	 * taking-error translations/messaging
 	 * sounds
-	 *
-	 * purchase confirmation
-	 * shift-clicking should bypass confirmation
-	 *
-	 * test data-component-ed items (may cause deserialization errors?)
 	 *
 	 * Listing-Modes:
 	 *     + sell

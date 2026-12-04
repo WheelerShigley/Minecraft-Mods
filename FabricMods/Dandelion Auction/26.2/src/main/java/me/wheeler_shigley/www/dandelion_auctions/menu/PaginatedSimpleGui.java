@@ -107,7 +107,7 @@ public abstract class PaginatedSimpleGui extends SimpleGui {
                 PREVIOUS
             );
         }
-        if( page_index < getMaxPage() ) {
+        if( page_index < getMaxPage()-1 ) {
             setSlot(
                 FOOTER_POSITION + ROW_LENGTH - 1,
                 NEXT
