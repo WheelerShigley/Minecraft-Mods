@@ -1,12 +1,13 @@
 {
   "dandelion_auctions.menu.previous": "Previous Page",
   "dandelion_auctions.menu.next":     "Next Page",
+  "dandelion_auctions.delist":        "Took %1$s back.",
 
   "dandelion_auctions.ah.title": "Auction House",
 
-  "dandelion_actions.ah.listings": "Listings",
-  "dandelion_actions.ah.occupancy": "%1$s / %2$s",
-  "dandelion_actions.ah.listings.view_description": "Click to view your listings.",
+  "dandelion_auctions.ah.listings": "Listings",
+  "dandelion_auctions.ah.occupancy": "%1$s / %2$s",
+  "dandelion_auctions.ah.listings.view_description": "Click to view your listings.",
 
   "dandelion_auctions.ah.separator": "---------------",
   "dandelion_auctions.ah.price": "$%1$s",
@@ -18,6 +19,5 @@
   "dandelion_actions.rate_limit":    "Rate-limit Reached (once per tick); try again.",
 
   "dandelion_auctions.own.title": "My Listings",
-  "dandelion_auctions.own.back": "Back",
-  "dandelion_auctions.own.removed": "Took %1$s back."
+  "dandelion_auctions.own.back": "Back"
 }

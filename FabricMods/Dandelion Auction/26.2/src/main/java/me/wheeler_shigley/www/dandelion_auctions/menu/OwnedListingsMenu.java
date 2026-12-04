@@ -6,7 +6,6 @@ import me.wheeler_shigley.www.dandelion_auctions.api.Translation;
 import me.wheeler_shigley.www.dandelion_auctions.auction_house.AuctionHouseItem;
 import me.wheeler_shigley.www.dandelion_auctions.auction_house.AuctionHouseSave;
 import me.wheeler_shigley.www.dandelion_auctions.auction_house.AuctionInteraction;
-import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
@@ -57,9 +56,6 @@ public class OwnedListingsMenu extends PaginatedSimpleGui {
             GuiElement.ClickCallback itemCallback = (_, _, _, _) -> {
                 AuctionHouseSave.INSTANCE.getInstanceData().getData().addInteraction(
                     new AuctionInteraction(player, item, AuctionInteraction.Type.DELIST)
-                );
-                player.sendSystemMessage(
-                    Component.translatable("dandelion_auctions.own.removed").withStyle(ChatFormatting.YELLOW)
                 );
             };
             setSlot(

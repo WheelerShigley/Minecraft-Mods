@@ -2,6 +2,9 @@ package me.wheeler_shigley.www.dandelion_auctions.auction_house;
 
 import me.wheeler_shigley.www.dandelion_auctions.api.Savable;
 import me.wheeler_shigley.www.dandelion_auctions.menu.AuctionHouseMenu;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TextColor;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.item.ItemStack;
 
@@ -31,23 +34,23 @@ public class AuctionHouse implements Savable<AuctionHouseData> {
                 continue;
             }
             if( interaction.getType().equals(AuctionInteraction.Type.DELIST) ) {
-                if( !interaction.getActor().getUUID().equals(
-                        interaction.getListing().getOwner()
-                    )
-                ) {
+                delist(interaction);
+            }
+            if( interaction.getType().equals(AuctionInteraction.Type.PURCHASE) ) {
+                if(interaction.getActor() == null) {
                     //TODO: error message
                     continue;
                 }
-                ItemStack resolution = popItem( interaction.getListing() );
-                interaction.getActor().addItem(resolution);
-            }
-            if( interaction.getType().equals(AuctionInteraction.Type.PURCHASE) ) {
-                if(interaction.getActor() != null) {
+
+                boolean attemptPurchase = !interaction.getActor().getUUID().equals(
+                    interaction.getListing().getOwner()
+                );
+                if(attemptPurchase) {
                     //TODO: attempt purchase (take currency)
                     ItemStack resolution = popItem( interaction.getListing() );
                     interaction.getActor().addItem(resolution);
                 } else {
-                    //TODO: error message
+                    delist(interaction);
                 }
             }
         }
@@ -72,6 +75,25 @@ public class AuctionHouse implements Savable<AuctionHouseData> {
 
         //update all instances
         AuctionHouseMenu.updateAll();
+    }
+
+    private void delist(AuctionInteraction interaction) {
+        if( !interaction.getActor().getUUID().equals(
+                interaction.getListing().getOwner()
+        )
+        ) {
+            //TODO: error message
+            return;
+        }
+
+        ItemStack resolution = popItem( interaction.getListing() );
+        interaction.getActor().sendSystemMessage(
+            Component.translatable(
+                "dandelion_auctions.delist",
+                resolution.getDisplayName()
+            ).withColor(TextColor.YELLOW)
+        );
+        interaction.getActor().addItem(resolution);
     }
 
     private ItemStack popItem(final AuctionHouseItem desiredItem) {

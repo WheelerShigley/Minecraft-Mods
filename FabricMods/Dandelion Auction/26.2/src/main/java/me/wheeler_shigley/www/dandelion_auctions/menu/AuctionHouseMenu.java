@@ -43,17 +43,17 @@ public class AuctionHouseMenu extends PaginatedSimpleGui {
             List<Translation> lore = new LinkedList<>();
             lore.add(
                 new Translation(
-                    "dandelion_actions.ah.occupancy",
+                    "dandelion_auctions.ah.occupancy",
                     Component.literal( Integer.toString(playersOccupancy) ).withStyle(OCCUPANCY_STYLE),
                     Component.literal( "10" ).withStyle(OCCUPANCY_STYLE) //TODO
                 )
             );
             lore.add(
-                new Translation("dandelion_actions.ah.listings.view_description")
+                new Translation("dandelion_auctions.ah.listings.view_description")
             );
 
             listingsStack = new MenuItemBuilder(Items.CAULDRON)
-                .name( new Translation("dandelion_actions.ah.listings") )
+                .name( new Translation("dandelion_auctions.ah.listings") )
                 .lore(lore)
                 .build()
             ;
