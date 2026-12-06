@@ -4,6 +4,7 @@ import eu.pb4.sgui.api.elements.GuiElement;
 import eu.pb4.sgui.api.elements.GuiElementBuilder;
 import me.wheeler_shigley.www.dandelion_auctions.api.Translation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
@@ -19,7 +20,7 @@ public abstract class PaginatedSimpleGui extends DandelionAuctionMenu {
         boolean setsBody,
         DandelionAuctionMenu parent
     ) {
-        super(translationKey, player, parent);
+        super(translationKey, MenuType.GENERIC_9x6, player, parent);
         initialize();
 
         _setHeader();

@@ -15,7 +15,6 @@ public class DandelionAuctions implements ModInitializer {
 	public static final Style ERROR_MESSAGE_STYLE;
 
 	/* TODO
-	 * purchase confirmation
 	 * shift-clicking should bypass confirmation
 	 *
 	 * metadata item (top left)

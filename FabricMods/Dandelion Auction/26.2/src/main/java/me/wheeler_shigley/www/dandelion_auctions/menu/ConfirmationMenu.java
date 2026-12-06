@@ -9,6 +9,7 @@ import me.wheeler_shigley.www.dandelion_auctions.auction_house.AuctionInteractio
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
@@ -24,6 +25,7 @@ public class ConfirmationMenu extends DandelionAuctionMenu {
     ) {
         super(
             "dandelion_auctions.confirmation.title",
+            MenuType.GENERIC_9x3,
             player,
             parent
         );
@@ -77,7 +79,7 @@ public class ConfirmationMenu extends DandelionAuctionMenu {
     }
 
     private void setRejection() {
-        for(int y = 0; y < HEIGHT; y++) {
+        for(int y = 0; y < getHeight(); y++) {
             for(int x = 0; x < WIDTH/3; x++) {
                 final int position = x + y*WIDTH;
                 setSlot(position, REJECTION_ELEMENT);
@@ -85,7 +87,7 @@ public class ConfirmationMenu extends DandelionAuctionMenu {
         }
     }
     private void setConfirmation() {
-        for(int y = 0; y < HEIGHT; y++) {
+        for(int y = 0; y < getHeight(); y++) {
             for(int x = WIDTH; WIDTH * 2/3 < x; x--) {
                 final int position = x + y*WIDTH - 1;
                 setSlot(position, CONFIRMATION_ELEMENT);
@@ -95,10 +97,7 @@ public class ConfirmationMenu extends DandelionAuctionMenu {
     }
 
     private void setItem() {
-        int position = (HEIGHT/2) * WIDTH;
-        if(HEIGHT%2 == 0) {
-            position += WIDTH/2;
-        }
+        int position = getHeight()*WIDTH / 2;
         setSlot(
             position,
             auctionHouseItem.toSanitizedItemStack( player.level().getServer() )
