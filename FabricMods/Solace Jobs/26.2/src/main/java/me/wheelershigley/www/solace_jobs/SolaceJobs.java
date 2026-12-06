@@ -16,6 +16,8 @@ public class SolaceJobs implements ModInitializer {
      * level passive-abilities
      * Tool-Abilities (active abilities)
      * Jobs-Menu Items-Lore for {Level | experience} and {ability}
+     *
+     * Fishing Treasures
      */
 
     @Override

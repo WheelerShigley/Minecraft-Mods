@@ -361,7 +361,7 @@ public class DefaultJobs {
                     Items.NAUTILUS_SHELL
                 ),
                 ActionType.FISH,
-                0, 2.4, 0.023
+                0, 36, 0.345
             )
         );
         FISHER.addReward(
@@ -373,7 +373,7 @@ public class DefaultJobs {
                     EntityTypes.NAUTILUS, EntityTypes.ZOMBIE_NAUTILUS
                 ),
                 ActionType.KILL,
-                0, 6, 0.088
+                0, 1, 0.088
             )
         );
         FISHER.addReward(
