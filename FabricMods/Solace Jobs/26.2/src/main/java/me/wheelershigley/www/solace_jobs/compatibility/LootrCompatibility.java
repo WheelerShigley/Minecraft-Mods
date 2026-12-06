@@ -6,20 +6,19 @@ import noobanidus.mods.lootr.fabric.init.ModBlocks;
 
 import java.util.Set;
 
-import static me.wheelershigley.www.solace_jobs.data.jobs.DefaultJobs.ARCHEOLOGIST;
-import static me.wheelershigley.www.solace_jobs.data.jobs.DefaultJobs.getIdentifiedReward;
+import static me.wheelershigley.www.solace_jobs.data.jobs.DefaultJobs.*;
 
 public class LootrCompatibility implements Compatibility {
     public boolean isLoaded() {
         return FabricLoader.getInstance().isModLoaded("lootr");
     }
 
-    public void addArcheologyReward() {
+    public void addBrushablesReward() {
         if( !isLoaded() ) {
             return;
         }
 
-        ARCHEOLOGIST.addReward(
+        EXPLORER.addReward(
             getIdentifiedReward(
                 "lootr_brushables",
                 Set.of(

@@ -389,15 +389,17 @@ public class DefaultJobs {
         );
     }
 
-    public static final JobDefinition ARCHEOLOGIST; static {
-        ARCHEOLOGIST = new JobDefinition(
-            solaceJobsIdentifier("archeologist"),
+    public static final JobDefinition EXPLORER; static {
+        EXPLORER = new JobDefinition(
+            solaceJobsIdentifier("explorer"),
             identifierOf( DANDELION_COMPATIBILITY.getOrDefault(DandelionIcon.BRUSH, true, Items.BONE  ) ),
             identifierOf( DANDELION_COMPATIBILITY.getOrDefault(DandelionIcon.BRUSH, false, Items.STICK) ),
             new LinkedHashSet<>()
         );
 
-        ARCHEOLOGIST.addReward(
+        // Overworld
+
+        EXPLORER.addReward(
             getIdentifiedReward(
                 "brushables",
                 Set.of(
@@ -407,7 +409,172 @@ public class DefaultJobs {
                 1.2, 6, 0.07
             )
         );
-        LOOTR_COMPATIBILITY.addArcheologyReward();
+        LOOTR_COMPATIBILITY.addBrushablesReward();
+
+        EXPLORER.addReward(
+            getIdentifiedReward(
+                "dungeon",
+                Set.of(Blocks.MOSSY_COBBLESTONE, Blocks.SPAWNER),
+                ActionType.BREAK,
+                0.2, 5, 0.03
+            )
+        );
+        EXPLORER.addReward(
+            getIdentifiedReward(
+                "mineshaft",
+                Set.of(
+                    Blocks.OAK_PLANKS, Blocks.OAK_FENCE,
+                    Blocks.DARK_OAK_PLANKS, Blocks.DARK_OAK_FENCE
+                ),
+                ActionType.BREAK,
+                0.1, 2, 0.01
+            )
+        );
+        EXPLORER.addReward(
+            getIdentifiedReward(
+                "trail_ruins",
+                Set.of(
+                    Blocks.MUD_BRICKS, Blocks.MUD_BRICK_STAIRS, Blocks.MUD_BRICK_SLAB,
+                    Blocks.BRICKS, Blocks.BRICK_STAIRS, Blocks.BRICK_SLAB,
+                    Blocks.GLAZED_TERRACOTTA.yellow(), Blocks.GLAZED_TERRACOTTA.lightGray(),
+                    Blocks.GLAZED_TERRACOTTA.orange(), Blocks.GLAZED_TERRACOTTA.lightBlue(), Blocks.GLAZED_TERRACOTTA.black()
+                ),
+                ActionType.BREAK,
+                0.2, 2.4, 0.24
+            )
+        );
+        EXPLORER.addReward(
+            getIdentifiedReward(
+                "stronghold",
+                Set.of(
+                    Blocks.STONE_BRICKS, Blocks.MOSSY_STONE_BRICKS, Blocks.CRACKED_STONE_BRICKS,
+                    Blocks.INFESTED_STONE_BRICKS, Blocks.INFESTED_CHISELED_STONE_BRICKS, Blocks.INFESTED_CRACKED_STONE_BRICKS,
+                    Blocks.SMOOTH_STONE_SLAB, Blocks.COBBLESTONE_STAIRS, Blocks.IRON_DOOR, Blocks.IRON_BARS,
+                    Blocks.BOOKSHELF
+                ),
+                ActionType.BREAK,
+                0.06, 1, 0.01
+            )
+        );
+        EXPLORER.addReward(
+            getIdentifiedReward(
+                "trial_chamber",
+                Set.of(
+                    Blocks.COPPER_BLOCK.waxed().unaffected(), Blocks.COPPER_BLOCK.waxed().oxidized(),
+                    Blocks.CHISELED_COPPER.waxed().unaffected(), Blocks.CHISELED_COPPER.waxed().oxidized(),
+                    Blocks.CUT_COPPER_STAIRS.waxed().unaffected(), Blocks.CUT_COPPER_STAIRS.waxed().oxidized(),
+                    Blocks.CUT_COPPER_SLAB.waxed().unaffected(),
+                    Blocks.COPPER_GRATE.waxed().unaffected(), Blocks.COPPER_GRATE.waxed().oxidized(),
+                    Blocks.CUT_COPPER.waxed().oxidized(),
+                    Blocks.COPPER_BULB.waxed().unaffected(), Blocks.COPPER_BULB.waxed().oxidized(),
+                    Blocks.COPPER_DOOR.waxed().unaffected(), Blocks.COPPER_TRAPDOOR.waxed().oxidized(),
+                    Blocks.TUFF_BRICKS, Blocks.POLISHED_TUFF, Blocks.CHISELED_TUFF, Blocks.CHISELED_TUFF_BRICKS,
+                    Blocks.VAULT, Blocks.TRIAL_SPAWNER
+                ),
+                ActionType.BREAK,
+                0.1, 1, 0.005
+            )
+        );
+        //TODO?: Woodland mansion
+        EXPLORER.addReward(
+            getIdentifiedReward(
+                "ancient_city_blocks",
+                Set.of(
+                    Blocks.CHISELED_DEEPSLATE, Blocks.CRACKED_DEEPSLATE_BRICKS, Blocks.CRACKED_DEEPSLATE_TILES,
+                    Blocks.COBBLED_DEEPSLATE, Blocks.COBBLED_DEEPSLATE_SLAB, Blocks.COBBLED_DEEPSLATE_STAIRS, Blocks.COBBLED_DEEPSLATE_WALL,
+                    Blocks.POLISHED_DEEPSLATE, Blocks.POLISHED_DEEPSLATE_SLAB, Blocks.POLISHED_DEEPSLATE_STAIRS, Blocks.POLISHED_DEEPSLATE_WALL,
+                    Blocks.DEEPSLATE_BRICKS, Blocks.DEEPSLATE_BRICK_SLAB, Blocks.DEEPSLATE_BRICK_STAIRS, Blocks.DEEPSLATE_BRICK_WALL,
+                    Blocks.DEEPSLATE_TILES, Blocks.DEEPSLATE_TILE_SLAB, Blocks.DEEPSLATE_TILE_STAIRS, Blocks.DEEPSLATE_TILE_WALL,
+                    Blocks.REINFORCED_DEEPSLATE
+                ),
+                ActionType.BREAK,
+                0.4, 0.2, 0.01
+            )
+        );
+        EXPLORER.addReward(
+            getIdentifiedReward(
+                "ancient_city_infection",
+                Set.of(
+                    Blocks.SCULK,
+                    Blocks.SCULK_CATALYST,
+                    Blocks.SCULK_SENSOR,
+                    Blocks.SCULK_SHRIEKER,
+                    Blocks.SCULK_VEIN
+                ),
+                ActionType.BREAK,
+                0, 0.1, 0.001
+            )
+        );
+        EXPLORER.addReward(
+            getIdentifiedReward(
+                "ocean_monument",
+                Set.of(
+                    Blocks.PRISMARINE, Blocks.PRISMARINE_BRICKS, Blocks.DARK_PRISMARINE, Blocks.SEA_LANTERN,
+                    Blocks.SPONGE, Blocks.WET_SPONGE
+                ),
+                ActionType.BREAK,
+                0.05, 0.05, 0.005
+            )
+        );
+        //TODO?: Ocean Ruins
+        //TODO?: Shipwrecks
+
+        // Nether
+
+        EXPLORER.addReward(
+            getIdentifiedReward(
+                "bastion",
+                Set.of(
+                    Blocks.POLISHED_BLACKSTONE_BRICKS, Blocks.POLISHED_BLACKSTONE_STAIRS,
+                    Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS,
+                    Blocks.CHISELED_POLISHED_BLACKSTONE, Blocks.BLACKSTONE_STAIRS, Blocks.BLACKSTONE_SLAB,
+                    Blocks.GILDED_BLACKSTONE
+                ),
+                ActionType.BREAK,
+                0.02, 0.02, 0.002
+            )
+        );
+        EXPLORER.addReward(
+            getIdentifiedReward(
+                "nether_fortress",
+                Set.of(
+                    Blocks.NETHER_BRICKS, Blocks.NETHER_BRICK_FENCE
+                ),
+                ActionType.BREAK,
+                0.005, 0.005, 0.001
+            )
+        );
+
+        //TODO?: Ruined Portal
+
+        // End
+
+        EXPLORER.addReward(
+            getIdentifiedReward(
+                "end_city",
+                Set.of(
+                    Blocks.PURPUR_BLOCK, Blocks.PURPUR_PILLAR, Blocks.PURPUR_STAIRS, Blocks.PURPUR_SLAB,
+                    Blocks.END_STONE_BRICKS,
+                    Blocks.END_ROD
+                ),
+                ActionType.BREAK,
+                0.04, 0.04, 0.01
+            )
+        );
+
+        // Features
+
+        EXPLORER.addReward(
+            getIdentifiedReward(
+                "fossil",
+                Set.of(Blocks.BONE_BLOCK),
+                ActionType.BREAK,
+                2.4, 8, 0.05
+            )
+        );
+        //TODO?: Geode
+        //TODO?: End Spike
+
     }
 
     private static IdentifiableReward getIdentifiedBreakReward(
