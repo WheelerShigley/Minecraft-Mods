@@ -1,5 +1,6 @@
 package me.wheeler_shigley.www.dandelion_auctions.menu;
 
+import eu.pb4.sgui.api.ClickType;
 import eu.pb4.sgui.api.elements.GuiElement;
 import eu.pb4.sgui.api.elements.GuiElementBuilder;
 import me.wheeler_shigley.www.dandelion_auctions.api.Translation;
@@ -92,8 +93,8 @@ public class AuctionHouseMenu extends PaginatedSimpleGui {
         return GuiElementBuilder
             .from(sanitizedStack)
             .setCallback(
-                (_, _, _, _) -> {
-                    boolean bypassConfirmation = false; //TODO: shift-click by-pass
+                (_, clickType, _, _) -> {
+                    boolean bypassConfirmation = clickType.equals(ClickType.MOUSE_LEFT_SHIFT);
                     if(bypassConfirmation) {
                         AuctionHouseSave.INSTANCE.getInstanceData().getData().addInteraction(
                             new AuctionInteraction(player, item, AuctionInteraction.Type.PURCHASE)
