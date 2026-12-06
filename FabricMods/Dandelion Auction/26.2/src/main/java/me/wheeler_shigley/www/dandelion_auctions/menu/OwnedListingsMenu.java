@@ -1,7 +1,6 @@
 package me.wheeler_shigley.www.dandelion_auctions.menu;
 
 import eu.pb4.sgui.api.elements.GuiElement;
-import eu.pb4.sgui.api.gui.SlotBasedGui;
 import me.wheeler_shigley.www.dandelion_auctions.api.Translation;
 import me.wheeler_shigley.www.dandelion_auctions.auction_house.AuctionHouseItem;
 import me.wheeler_shigley.www.dandelion_auctions.auction_house.AuctionHouseSave;
@@ -14,11 +13,12 @@ import net.minecraft.world.item.Items;
 import java.util.List;
 
 public class OwnedListingsMenu extends PaginatedSimpleGui {
-    public OwnedListingsMenu(ServerPlayer player, boolean setsBody, SlotBasedGui parent) {
-        super(player, setsBody, parent);
-
-        this.setTitle(
-            Component.translatable("dandelion_auctions.own.title")
+    public OwnedListingsMenu(ServerPlayer player, boolean setsBody, DandelionAuctionMenu parent) {
+        super(
+            "dandelion_auctions.own.title",
+            player,
+            setsBody,
+            parent
         );
     }
 
@@ -46,12 +46,12 @@ public class OwnedListingsMenu extends PaginatedSimpleGui {
     @Override
     public void setBody() {
         //empty
-        for(int index = ROW_LENGTH; index < BODY_LENGTH; index++) {
+        for(int index = WIDTH; index < BODY_LENGTH; index++) {
             setSlot(index, FILLER);
         }
 
         List<AuctionHouseItem> items = AuctionHouseSave.INSTANCE.getInstanceData().getListingsOf( player.getUUID() );
-        int index = ROW_LENGTH;
+        int index = WIDTH;
         for(AuctionHouseItem item : items) {
             GuiElement.ClickCallback itemCallback = (_, _, _, _) -> {
                 AuctionHouseSave.INSTANCE.getInstanceData().getData().addInteraction(

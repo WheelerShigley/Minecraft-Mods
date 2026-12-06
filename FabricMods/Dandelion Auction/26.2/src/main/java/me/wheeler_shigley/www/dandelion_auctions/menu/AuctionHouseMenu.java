@@ -20,13 +20,16 @@ import java.util.List;
 
 public class AuctionHouseMenu extends PaginatedSimpleGui {
     private static final Style OCCUPANCY_STYLE;
-    private static final Component TITLE;
 
     public MinecraftServer server = null;
 
     public AuctionHouseMenu(ServerPlayer player) {
-        super(player, false, null);
-        setTitle(TITLE);
+        super(
+            "dandelion_auctions.ah.title",
+            player,
+            false,
+            null
+        );
 
         if(player == null) {
             this.server = null;
@@ -62,12 +65,12 @@ public class AuctionHouseMenu extends PaginatedSimpleGui {
             OwnedListingsMenu menu = new OwnedListingsMenu(player, true, this);
             menu.open();
         };
-        setSlot(ROW_LENGTH-1, listingsStack, listingsCallback);
+        setSlot(WIDTH -1, listingsStack, listingsCallback);
     }
 
     public void setBody() {
         int starting_index = this.page_index * BODY_LENGTH;
-        int slot_index = ROW_LENGTH;
+        int slot_index = WIDTH;
 
 
         List<AuctionHouseItem> items = AuctionHouseSave.DATA.getActiveItems();
@@ -90,9 +93,15 @@ public class AuctionHouseMenu extends PaginatedSimpleGui {
             .from(sanitizedStack)
             .setCallback(
                 (_, _, _, _) -> {
-                    AuctionHouseSave.INSTANCE.getInstanceData().getData().addInteraction(
-                        new AuctionInteraction(player, item, AuctionInteraction.Type.PURCHASE)
-                    );
+                    boolean bypassConfirmation = false; //TODO: shift-click by-pass
+                    if(bypassConfirmation) {
+                        AuctionHouseSave.INSTANCE.getInstanceData().getData().addInteraction(
+                            new AuctionInteraction(player, item, AuctionInteraction.Type.PURCHASE)
+                        );
+                    } else {
+                        ConfirmationMenu confirmationMenu = new ConfirmationMenu(player, item, this);
+                        confirmationMenu.open();
+                    }
                 }
             )
             .build()
@@ -112,7 +121,5 @@ public class AuctionHouseMenu extends PaginatedSimpleGui {
             .withItalic(false)
             .withBold(true)
         ;
-
-        TITLE = Component.translatable("dandelion_auctions.ah.title");
     }
 }

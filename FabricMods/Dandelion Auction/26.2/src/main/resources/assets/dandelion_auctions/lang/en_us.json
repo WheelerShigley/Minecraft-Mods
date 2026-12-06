@@ -18,6 +18,10 @@
   "dandelion_actions.listing_limit": "Listing-Limit Reached.",
   "dandelion_actions.rate_limit":    "Rate-limit Reached (once per tick); try again.",
 
+  "dandelion_auctions.confirmation.title": "Purchase Confirmation",
+  "dandelion_auctions.confirmation.confirm": "Confirm",
+  "dandelion_auctions.confirmation.reject": "Reject",
+
   "dandelion_auctions.own.title": "My Listings",
   "dandelion_auctions.own.back": "Back"
 }

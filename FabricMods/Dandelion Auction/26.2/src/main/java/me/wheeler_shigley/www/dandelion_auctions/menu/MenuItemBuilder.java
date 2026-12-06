@@ -19,6 +19,7 @@ public class MenuItemBuilder {
     private static final Style NAME_STYLE, LORE_STYLE, SEPERATOR_STYLE;
 
     private ItemStack menuItem;
+    private Style forcedStyle = null;
 
     public MenuItemBuilder(ItemStack itemStack) {
         menuItem = Objects.requireNonNullElse(itemStack, ItemStack.EMPTY);
@@ -57,7 +58,10 @@ public class MenuItemBuilder {
     }
 
     public MenuItemBuilder name(Translation translation) {
-        translation.withStyle(NAME_STYLE);
+        return name(translation, NAME_STYLE);
+    }
+    public MenuItemBuilder name(Translation translation, Style style) {
+        translation.withStyle(style);
         menuItem.set(
             DataComponents.CUSTOM_NAME,
             translation.toComponent()
