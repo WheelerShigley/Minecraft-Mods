@@ -2,8 +2,11 @@ package me.wheeler_shigley.www.dandelion_auctions.api;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.TextColor;
 
 public class Translation {
+    private static final Style ERROR_STYLE;
+
     private final String translationKey;
     private final String[] stringArguments;
     private final Component[] componentArguments;
@@ -31,6 +34,9 @@ public class Translation {
         }
         return this;
     }
+    public Translation withErrorStyle() {
+        return withStyle(ERROR_STYLE);
+    }
 
     public Component toComponent() {
         Object[] arguments;
@@ -45,5 +51,9 @@ public class Translation {
         } else {
             return Component.translatable(this.translationKey, arguments).withStyle(this.style);
         }
+    }
+
+    static {
+        ERROR_STYLE = Style.EMPTY.withColor(TextColor.RED).withItalic(false);
     }
 }

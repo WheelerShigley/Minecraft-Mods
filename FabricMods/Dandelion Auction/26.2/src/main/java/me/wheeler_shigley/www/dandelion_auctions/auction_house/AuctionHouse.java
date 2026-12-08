@@ -1,19 +1,24 @@
 package me.wheeler_shigley.www.dandelion_auctions.auction_house;
 
+import eu.pb4.common.economy.api.CommonEconomy;
+import eu.pb4.common.economy.api.EconomyAccount;
+import eu.pb4.common.economy.api.EconomyTransaction;
 import me.wheeler_shigley.www.dandelion_auctions.api.EconomyValue;
 import me.wheeler_shigley.www.dandelion_auctions.api.configuration.Savable;
-import me.wheeler_shigley.www.dandelion_auctions.api.helper.LuckPermsHelper;
 import me.wheeler_shigley.www.dandelion_auctions.api.helper.PermissionHelper;
 import me.wheeler_shigley.www.dandelion_auctions.menu.AuctionHouseMenu;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextColor;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 
+import java.math.BigInteger;
 import java.time.Instant;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.UUID;
+
+import static me.wheeler_shigley.www.dandelion_auctions.DandelionAuctions.*;
 
 public class AuctionHouse implements Savable<AuctionHouseData> {
     private AuctionHouseData data = new AuctionHouseData();
@@ -36,17 +41,30 @@ public class AuctionHouse implements Savable<AuctionHouseData> {
                 delist(interaction);
             }
             if( interaction.getType().equals(AuctionInteraction.Type.PURCHASE) ) {
-                if(interaction.getActor() == null) {
-                    //TODO: error message
+                ServerPlayer player = interaction.getActor();
+                if(player == null) {
+                    LOGGER.error("Player not found for purchase-interaction! {}", interaction);
                     continue;
                 }
 
-                boolean attemptPurchase = !interaction.getActor().getUUID().equals(
+                boolean attemptPurchase = !player.getUUID().equals(
                     interaction.getListing().getOwner()
                 );
                 if(attemptPurchase) {
-
-                    //eu.pb4.common.economy.api.CommonEconomy.getAccount()
+                    BigInteger value = interaction.getListing().getValue().getAmount();
+                    EconomyAccount account = CommonEconomy.getAccount(
+                        player,
+                        interaction.getListing().getValue().getCurrencyIdentifier()
+                    );
+                    if(account == null) {
+                        sendErrorMessage(player, "dandelion_auctions.no_account");
+                        return;
+                    }
+                    EconomyTransaction transaction = account.decreaseBalance(value);
+                    if( transaction.isFailure() ) {
+                        sendErrorMessage(player, "dandelion_auctions.insufficient_funds");
+                        return;
+                    }
 
                     ItemStack resolution = popItem( interaction.getListing() );
                     interaction.getActor().addItem(resolution);

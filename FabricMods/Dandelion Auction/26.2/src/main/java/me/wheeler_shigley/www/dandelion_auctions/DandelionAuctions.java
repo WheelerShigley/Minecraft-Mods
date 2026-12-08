@@ -1,12 +1,12 @@
 package me.wheeler_shigley.www.dandelion_auctions;
 
 import eu.pb4.polymer.resourcepack.api.PolymerResourcePackUtils;
+import me.wheeler_shigley.www.dandelion_auctions.api.Translation;
 import me.wheeler_shigley.www.dandelion_auctions.command.AuctionHouseCommand;
 import me.wheeler_shigley.www.dandelion_auctions.compatibilities.*;
 import me.wheeler_shigley.www.dandelion_auctions.events.ServerLifeCycleListeners;
 import net.fabricmc.api.ModInitializer;
-import net.minecraft.network.chat.Style;
-import net.minecraft.network.chat.TextColor;
+import net.minecraft.server.level.ServerPlayer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -14,16 +14,10 @@ public class DandelionAuctions implements ModInitializer {
 	public static final String MOD_ID;
 	public static final Logger LOGGER;
 
-	public static final Style ERROR_MESSAGE_STYLE;
 	public static final Compatibility LUCK_PERMS_COMPATIBILITY;
 	public static final Compatibility COMMON_ECONOMY_API_COMPATIBILITY;
 
 	/* TODO
-	 ** CommonEconomy: currency configuration
-	 ** Currency taking
-	 ** taking-error translations/messaging
-	 * sounds
-	 *
 	 ** Over-all Configurations
 	 ** DEFAULT-EXPIRY-DURATION
 	 ** DEFAULT-LISTING-LIMIT
@@ -31,9 +25,10 @@ public class DandelionAuctions implements ModInitializer {
 	 *
 	 ** metadata item (top left)
 	 *
-	 * message when listing item (back-channeling)
+	 ** message when listing item (back-channeling)
 	 * bypass confirmation when it's your own listing
 	 * info-logging listing interaction resolutions
+	 * sounds
 	 *
 	 * Listing-Modes:
 	 *     + sell
@@ -54,11 +49,16 @@ public class DandelionAuctions implements ModInitializer {
 		PolymerResourcePackUtils.markAsRequired();
 	}
 
+	public static void sendErrorMessage(ServerPlayer player, String translationKey) {
+		player.sendSystemMessage(
+			( new Translation(translationKey) ).withErrorStyle().toComponent()
+		);
+	}
+
 	static {
 		MOD_ID = "dandelion_auctions";
 		LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-		ERROR_MESSAGE_STYLE = Style.EMPTY.withColor(TextColor.RED);
 		LUCK_PERMS_COMPATIBILITY = new LuckPermsCompatibility();
 		COMMON_ECONOMY_API_COMPATIBILITY = new CommonEconomyCompatibility();
 	}

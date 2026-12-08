@@ -3,14 +3,13 @@ package me.wheeler_shigley.www.dandelion_auctions.auction_house;
 import me.wheeler_shigley.www.dandelion_auctions.DandelionAuctions;
 import me.wheeler_shigley.www.dandelion_auctions.api.helper.PermissionHelper;
 import me.wheeler_shigley.www.dandelion_auctions.api.helper.PlayerHelper;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 
-import static me.wheeler_shigley.www.dandelion_auctions.DandelionAuctions.ERROR_MESSAGE_STYLE;
+import static me.wheeler_shigley.www.dandelion_auctions.DandelionAuctions.sendErrorMessage;
 
 public class AuctionHouseData {
     public final LinkedList<AuctionHouseItem> INACTIVE_LISTINGS = new LinkedList<>();
@@ -39,9 +38,7 @@ public class AuctionHouseData {
             LOCKED_ACCOUNTS != null
             && LOCKED_ACCOUNTS.contains(interactionOwnerIdentifier)
         ) {
-            player.sendSystemMessage(
-                Component.translatable("dandelion_actions.rate_limit").withStyle(ERROR_MESSAGE_STYLE)
-            );
+            sendErrorMessage(player, "dandelion_auctions.rate_limit");
             return false;
         }
 
@@ -51,9 +48,7 @@ public class AuctionHouseData {
             interaction.getType().equals(AuctionInteraction.Type.LIST)
             && maximum_listing_count <= current_listing_count
         ) {
-            player.sendSystemMessage(
-                Component.translatable("dandelion_actions.listing_limit").withStyle(ERROR_MESSAGE_STYLE)
-            );
+            sendErrorMessage(player, "dandelion_auctions.listing_limit");
             return false;
         }
 

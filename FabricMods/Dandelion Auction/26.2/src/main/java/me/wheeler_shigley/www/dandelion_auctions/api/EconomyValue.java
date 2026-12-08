@@ -36,7 +36,10 @@ public class EconomyValue {
         this.amount = value;
     }
 
-    public final EconomyCurrency getCurrency(MinecraftServer server) {
+    public final Identifier getCurrencyIdentifier() {
+        return currencyIdentifier;
+    }
+    public final @Nullable EconomyCurrency getCurrency(MinecraftServer server) {
         return CommonEconomy.getCurrency(server, currencyIdentifier);
     }
     public final BigInteger getAmount() {
@@ -44,10 +47,14 @@ public class EconomyValue {
     }
 
     public String toString(MinecraftServer server) {
-        return getCurrency(server).formatValue(amount, true);
+        EconomyCurrency currency = getCurrency(server);
+        if(currency == null) {
+            return "null";
+        }
+        return currency.formatValue(amount, true);
     }
 
     static {
-        DEFAULT_CURRENCY_IDENTIFIER = Identifier.fromNamespaceAndPath("savs_common_economy", "dollar"); //TODO: configurable
+        DEFAULT_CURRENCY_IDENTIFIER = Identifier.fromNamespaceAndPath("fuji", "gold"); //TODO: configurable
     }
 }

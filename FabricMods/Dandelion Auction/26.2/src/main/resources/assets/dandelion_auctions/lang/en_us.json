@@ -15,8 +15,10 @@
   "dandelion_auctions.ah.owner": "By %1$s.",
   "dandelion_auctions.ah.unknown_profile": "Unknown Player",
 
-  "dandelion_actions.listing_limit": "Listing-Limit Reached.",
-  "dandelion_actions.rate_limit":    "Rate-limit Reached (once per tick); try again.",
+  "dandelion_auctions.listing_limit":      "Listing-Limit Reached.",
+  "dandelion_auctions.rate_limit":         "Rate-limit Reached (once per tick); try again.",
+  "dandelion_auctions.no_account":         "Account not found.",
+  "dandelion_auctions.insufficient_funds": "Insufficient Funds.",
 
   "dandelion_auctions.confirmation.title": "Purchase Confirmation",
   "dandelion_auctions.confirmation.confirm": "Confirm",
