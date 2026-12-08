@@ -2,6 +2,7 @@ package me.wheeler_shigley.www.dandelion_auctions;
 
 import eu.pb4.polymer.resourcepack.api.PolymerResourcePackUtils;
 import me.wheeler_shigley.www.dandelion_auctions.command.AuctionHouseCommand;
+import me.wheeler_shigley.www.dandelion_auctions.compatibilities.*;
 import me.wheeler_shigley.www.dandelion_auctions.events.ServerLifeCycleListeners;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.network.chat.Style;
@@ -12,23 +13,30 @@ import org.slf4j.LoggerFactory;
 public class DandelionAuctions implements ModInitializer {
 	public static final String MOD_ID;
 	public static final Logger LOGGER;
+
 	public static final Style ERROR_MESSAGE_STYLE;
+	public static final Compatibility LUCK_PERMS_COMPATIBILITY;
 
 	/* TODO
+	 ** CommonEconomy: currency configuration
+	 ** pricing
+	 ** Currency taking
+	 ** taking-error translations/messaging
+	 * sounds
+	 *
 	 * metadata item (top left)
 	 *
-	 * LuckPerms: Expiry Length
-	 * LuckPerms: Listings-Count
-	 *
-	 * CommonEconomy: currency configuration
-	 * Currency taking
-	 * taking-error translations/messaging
-	 * sounds
+	 * message when listing item (back-channeling)
+	 * bypass confirmation when it's your own listing
 	 *
 	 * Listing-Modes:
 	 *     + sell
 	 *     + auction
-	 * 	   + buy (separate buy-order limits)
+	 *     + order
+	 * mode-colorations (name-color + lore-message):
+	 *    + buy-it-now:  blue   (2)
+	 *    + auction-bid: yellow (e)
+	 *    + contribute:  green  (a)
 	 */
 
 	@Override
@@ -43,6 +51,8 @@ public class DandelionAuctions implements ModInitializer {
 	static {
 		MOD_ID = "dandelion_auctions";
 		LOGGER = LoggerFactory.getLogger(MOD_ID);
+
 		ERROR_MESSAGE_STYLE = Style.EMPTY.withColor(TextColor.RED);
+		LUCK_PERMS_COMPATIBILITY = new LuckPermsCompatibility();
 	}
 }

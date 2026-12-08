@@ -1,6 +1,7 @@
 package me.wheeler_shigley.www.dandelion_auctions.auction_house;
 
 import me.wheeler_shigley.www.dandelion_auctions.DandelionAuctions;
+import me.wheeler_shigley.www.dandelion_auctions.api.helper.PermissionHelper;
 import me.wheeler_shigley.www.dandelion_auctions.api.helper.PlayerHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -27,10 +28,8 @@ public class AuctionHouseData {
     }
 
     public boolean wouldAccept(AuctionInteraction interaction) {
-        ServerPlayer player = PlayerHelper.getServerPlayer(
-            interaction.getActor().getUUID(),
-            server
-        );
+        UUID interactionOwnerIdentifier = interaction.getActor().getUUID();
+        ServerPlayer player = PlayerHelper.getServerPlayer(interactionOwnerIdentifier, server);
         if(player == null) {
             return false;
         }
@@ -38,16 +37,19 @@ public class AuctionHouseData {
         //limit players to one interaction per tick
         if(
             LOCKED_ACCOUNTS != null
-            && LOCKED_ACCOUNTS.contains( interaction.getActor().getUUID() )
+            && LOCKED_ACCOUNTS.contains(interactionOwnerIdentifier)
         ) {
             player.sendSystemMessage(
                 Component.translatable("dandelion_actions.rate_limit").withStyle(ERROR_MESSAGE_STYLE)
             );
             return false;
         }
+
+        int maximum_listing_count = PermissionHelper.getMaximumListingCount(interactionOwnerIdentifier);
+        int current_listing_count = AuctionHouseSave.getListingCountOf(interactionOwnerIdentifier);
         if(
             interaction.getType().equals(AuctionInteraction.Type.LIST)
-            && 10 <= AuctionHouseSave.getListingCountOf( interaction.getActor().getUUID() ) //TODO
+            && maximum_listing_count <= current_listing_count
         ) {
             player.sendSystemMessage(
                 Component.translatable("dandelion_actions.listing_limit").withStyle(ERROR_MESSAGE_STYLE)

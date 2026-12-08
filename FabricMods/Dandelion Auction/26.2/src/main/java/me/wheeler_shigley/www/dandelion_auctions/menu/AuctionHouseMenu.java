@@ -4,6 +4,7 @@ import eu.pb4.sgui.api.ClickType;
 import eu.pb4.sgui.api.elements.GuiElement;
 import eu.pb4.sgui.api.elements.GuiElementBuilder;
 import me.wheeler_shigley.www.dandelion_auctions.api.Translation;
+import me.wheeler_shigley.www.dandelion_auctions.api.helper.PermissionHelper;
 import me.wheeler_shigley.www.dandelion_auctions.auction_house.AuctionHouseItem;
 import me.wheeler_shigley.www.dandelion_auctions.auction_house.AuctionHouseSave;
 import me.wheeler_shigley.www.dandelion_auctions.auction_house.AuctionInteraction;
@@ -45,11 +46,12 @@ public class AuctionHouseMenu extends PaginatedSimpleGui {
             int playersOccupancy = AuctionHouseSave.getListingCountOf( player.getUUID() );
 
             List<Translation> lore = new LinkedList<>();
+            String maximum = Integer.toString(  PermissionHelper.getMaximumListingCount( player.getUUID() )  );
             lore.add(
                 new Translation(
                     "dandelion_auctions.ah.occupancy",
                     Component.literal( Integer.toString(playersOccupancy) ).withStyle(OCCUPANCY_STYLE),
-                    Component.literal( "10" ).withStyle(OCCUPANCY_STYLE) //TODO
+                    Component.literal(maximum).withStyle(OCCUPANCY_STYLE)
                 )
             );
             lore.add(

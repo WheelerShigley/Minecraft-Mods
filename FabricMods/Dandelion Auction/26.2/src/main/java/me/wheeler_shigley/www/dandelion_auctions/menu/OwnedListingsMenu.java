@@ -5,7 +5,6 @@ import me.wheeler_shigley.www.dandelion_auctions.api.Translation;
 import me.wheeler_shigley.www.dandelion_auctions.auction_house.AuctionHouseItem;
 import me.wheeler_shigley.www.dandelion_auctions.auction_house.AuctionHouseSave;
 import me.wheeler_shigley.www.dandelion_auctions.auction_house.AuctionInteraction;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;

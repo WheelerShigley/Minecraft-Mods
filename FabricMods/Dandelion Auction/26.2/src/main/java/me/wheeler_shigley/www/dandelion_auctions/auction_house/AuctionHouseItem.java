@@ -1,6 +1,7 @@
 package me.wheeler_shigley.www.dandelion_auctions.auction_house;
 
 import me.wheeler_shigley.www.dandelion_auctions.api.Translation;
+import me.wheeler_shigley.www.dandelion_auctions.api.helper.PermissionHelper;
 import me.wheeler_shigley.www.dandelion_auctions.api.helper.PlayerHelper;
 import me.wheeler_shigley.www.dandelion_auctions.menu.MenuItemBuilder;
 import net.minecraft.network.chat.Component;
@@ -17,7 +18,6 @@ import java.util.List;
 
 public class AuctionHouseItem {
     private static final Style PRICE_STYLE, NAME_STYLE;
-    private static final Duration ACTIVE_DURATION;
 
     private final ItemStack stack;
     private final UUID owner;
@@ -26,8 +26,9 @@ public class AuctionHouseItem {
     public AuctionHouseItem(UUID owner, ItemStack itemStack) {
         this.owner = owner;
         this.stack = itemStack;
-        //TODO: Luckperms expiry
-        this.expiryTime = Instant.now().plus(ACTIVE_DURATION);
+        this.expiryTime = Instant.now().plus(
+            PermissionHelper.getExpiryDuration(owner)
+        );
     }
 
     public final ItemStack getStack() {
@@ -42,9 +43,7 @@ public class AuctionHouseItem {
 
     public ItemStack toSanitizedItemStack(final MinecraftServer server) {
         final List<Translation> description; {
-            final Component DURATION = durationToReadableComponent(
-                Duration.between( Instant.now(), this.expiryTime )
-            );
+            final Component DURATION = durationToReadableComponent();
 
             description = new LinkedList<>();
             description.add(
@@ -69,7 +68,8 @@ public class AuctionHouseItem {
 
         return new MenuItemBuilder(this.stack).lore(description, true).build();
     }
-    private Component durationToReadableComponent(Duration duration) {
+    private Component durationToReadableComponent() {
+        Duration duration = Duration.between(Instant.now(), this.expiryTime);
         String value = String.format(
             "%02d:%02d:%02d:%02d",
             duration.toDaysPart(),
@@ -79,9 +79,10 @@ public class AuctionHouseItem {
         );
 
         // linearly-interpolate between red/yellow/green as the time goes down
+        Duration expiryLength = PermissionHelper.getExpiryDuration(this.owner);
         double percentage = (
-            ( (double)duration.toSeconds() )
-            / ( (double) ACTIVE_DURATION.toSeconds() )
+              ( (double)duration.toSeconds()     )
+            / ( (double)expiryLength.toSeconds() )
         );
         int color = interpolateColors(TextColor.GREEN.getValue(), TextColor.RED.getValue(), percentage);
 
@@ -113,6 +114,5 @@ public class AuctionHouseItem {
     static {
         PRICE_STYLE = Style.EMPTY.withColor(0xFFF5BB00).withItalic(false);
         NAME_STYLE  = Style.EMPTY.withColor(TextColor.WHITE).withItalic(true);
-        ACTIVE_DURATION = Duration.of(7, ChronoUnit.DAYS);
     }
 }
