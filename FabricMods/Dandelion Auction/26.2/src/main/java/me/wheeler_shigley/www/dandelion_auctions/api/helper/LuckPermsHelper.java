@@ -1,7 +1,6 @@
 package me.wheeler_shigley.www.dandelion_auctions.api.helper;
 
 import me.wheeler_shigley.www.dandelion_auctions.DandelionAuctions;
-import me.wheeler_shigley.www.dandelion_auctions.compatibilities.LuckPermsCompatibility;
 import net.luckperms.api.LuckPerms;
 import net.luckperms.api.LuckPermsProvider;
 import net.luckperms.api.model.user.User;

@@ -1,4 +1,4 @@
-package me.wheeler_shigley.www.dandelion_auctions.api;
+package me.wheeler_shigley.www.dandelion_auctions.api.configuration;
 
 public interface Savable<T> {
     T getData();

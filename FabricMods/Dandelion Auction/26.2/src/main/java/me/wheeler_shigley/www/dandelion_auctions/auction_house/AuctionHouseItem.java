@@ -1,5 +1,6 @@
 package me.wheeler_shigley.www.dandelion_auctions.auction_house;
 
+import me.wheeler_shigley.www.dandelion_auctions.api.EconomyValue;
 import me.wheeler_shigley.www.dandelion_auctions.api.Translation;
 import me.wheeler_shigley.www.dandelion_auctions.api.helper.PermissionHelper;
 import me.wheeler_shigley.www.dandelion_auctions.api.helper.PlayerHelper;
@@ -9,10 +10,10 @@ import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.NotNull;
 
 import java.time.Duration;
 import java.time.Instant;
-import java.time.temporal.ChronoUnit;
 import java.util.*;
 import java.util.List;
 
@@ -23,9 +24,17 @@ public class AuctionHouseItem {
     private final UUID owner;
     private final Instant expiryTime;
 
-    public AuctionHouseItem(UUID owner, ItemStack itemStack) {
+    private final EconomyValue value;
+
+    public AuctionHouseItem(
+        @NotNull UUID owner,
+        @NotNull ItemStack itemStack,
+        @NotNull EconomyValue value
+    ) {
         this.owner = owner;
         this.stack = itemStack;
+        this.value = value;
+
         this.expiryTime = Instant.now().plus(
             PermissionHelper.getExpiryDuration(owner)
         );
@@ -37,36 +46,36 @@ public class AuctionHouseItem {
     public final UUID getOwner() {
         return this.owner;
     }
+    public final EconomyValue getValue() {
+        return this.value;
+    }
     public final Instant getExpiryTime() {
         return this.expiryTime;
     }
 
     public ItemStack toSanitizedItemStack(final MinecraftServer server) {
-        final List<Translation> description; {
+        final List<Component> description; {
             final Component DURATION = durationToReadableComponent();
 
             description = new LinkedList<>();
             description.add(
-                new Translation(
-                    "dandelion_auctions.ah.price",
-                    "1" //TODO
-                ).withStyle(PRICE_STYLE)
+                Component.literal( this.value.toString(server) ).withStyle(PRICE_STYLE)
             );
             description.add(
                 new Translation(
                     "dandelion_auctions.ah.expiry",
                     DURATION
-                )
+                ).toComponent()
             );
             description.add(
                 new Translation(
                     "dandelion_auctions.ah.owner",
                     PlayerHelper.getPlayerName(this.owner, server, NAME_STYLE)
-                )
+                ).toComponent()
             );
         }
 
-        return new MenuItemBuilder(this.stack).lore(description, true).build();
+        return new MenuItemBuilder(this.stack).componentsLore(description, true).build();
     }
     private Component durationToReadableComponent() {
         Duration duration = Duration.between(Instant.now(), this.expiryTime);

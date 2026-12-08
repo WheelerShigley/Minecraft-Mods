@@ -1,11 +1,12 @@
 package me.wheeler_shigley.www.dandelion_auctions.auction_house;
 
-import me.wheeler_shigley.www.dandelion_auctions.api.Savable;
+import me.wheeler_shigley.www.dandelion_auctions.api.EconomyValue;
+import me.wheeler_shigley.www.dandelion_auctions.api.configuration.Savable;
+import me.wheeler_shigley.www.dandelion_auctions.api.helper.LuckPermsHelper;
+import me.wheeler_shigley.www.dandelion_auctions.api.helper.PermissionHelper;
 import me.wheeler_shigley.www.dandelion_auctions.menu.AuctionHouseMenu;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextColor;
-import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.item.ItemStack;
 
 import java.time.Instant;
@@ -24,6 +25,7 @@ public class AuctionHouse implements Savable<AuctionHouseData> {
         //resolve interactions
         while( !data.isResolved() ) {
             AuctionInteraction interaction = data.pop();
+            assert interaction != null;
 
             if( interaction.getType().equals(AuctionInteraction.Type.LIST) ) {
                 //handled later in the tick
@@ -42,7 +44,9 @@ public class AuctionHouse implements Savable<AuctionHouseData> {
                     interaction.getListing().getOwner()
                 );
                 if(attemptPurchase) {
-                    //TODO: attempt purchase (take currency)
+
+                    //eu.pb4.common.economy.api.CommonEconomy.getAccount()
+
                     ItemStack resolution = popItem( interaction.getListing() );
                     interaction.getActor().addItem(resolution);
                 } else {
@@ -65,7 +69,8 @@ public class AuctionHouse implements Savable<AuctionHouseData> {
 
         //transition inactive listings to active
         for(AuctionHouseItem item : data.INACTIVE_LISTINGS) {
-            pushItem( item.getOwner(), item.getStack() );
+            //TODO: cleanup
+            pushItem( item.getOwner(), item.getStack(), item.getValue() );
         }
         data.INACTIVE_LISTINGS.clear();
 
@@ -106,15 +111,16 @@ public class AuctionHouse implements Savable<AuctionHouseData> {
         return ItemStack.EMPTY;
     }
 
-    private void pushItem(final UUID owner, final ItemStack stack) {
+    private void pushItem(final UUID owner, final ItemStack stack, final EconomyValue value) {
         int owners_listings = AuctionHouseSave.getListingCountOf(owner);
-        if(10 /*TODO: dynamic limits*/ <= owners_listings) {
+        int owners_limit    = PermissionHelper.getMaximumListingCount(owner);
+        if(owners_limit <= owners_listings) {
             //TODO: rejection-reason(s)
             return;
         }
 
         data.ACTIVE_LISTINGS.add(
-            new AuctionHouseItem(owner, stack)
+            new AuctionHouseItem(owner, stack, value)
         );
     }
 

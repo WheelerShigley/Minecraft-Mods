@@ -1,4 +1,4 @@
-package me.wheeler_shigley.www.dandelion_auctions.api;
+package me.wheeler_shigley.www.dandelion_auctions.api.configuration;
 
 import com.google.gson.*;
 import com.mojang.serialization.JsonOps;

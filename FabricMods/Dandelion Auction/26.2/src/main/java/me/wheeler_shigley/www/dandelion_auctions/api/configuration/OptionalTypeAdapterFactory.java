@@ -1,4 +1,4 @@
-package me.wheeler_shigley.www.dandelion_auctions.api;
+package me.wheeler_shigley.www.dandelion_auctions.api.configuration;
 
 import com.google.gson.Gson;
 import com.google.gson.TypeAdapter;

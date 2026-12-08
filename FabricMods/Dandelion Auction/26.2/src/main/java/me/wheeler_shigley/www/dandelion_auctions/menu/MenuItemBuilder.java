@@ -69,32 +69,53 @@ public class MenuItemBuilder {
         return this;
     }
 
-    public MenuItemBuilder lore(Translation translation) {
-        return lore( List.of(translation), false );
+    public MenuItemBuilder translationLore(Translation translation) {
+        return translationsLore( List.of(translation), false );
     }
-    public MenuItemBuilder lore(Translation translation, boolean withSeparator) {
-        return lore( List.of(translation), withSeparator );
+    public MenuItemBuilder translationLore(Translation translation, boolean withSeparator) {
+        return translationsLore( List.of(translation), withSeparator );
     }
-    public MenuItemBuilder lore(List<Translation> translations) {
-        return lore(translations, false);
+    public MenuItemBuilder translationsLore(List<Translation> translations) {
+        return translationsLore(translations, false);
     }
-    public MenuItemBuilder lore(List<Translation> translations, boolean withSeparator) {
+    public MenuItemBuilder translationsLore(List<Translation> translations, boolean withSeparator) {
         LinkedList<Component> lore = new LinkedList<>();
+        for(Translation translation : translations) {
+            lore.add( translation.toComponent() );
+        }
+
+        return componentsLore(lore, withSeparator);
+    }
+
+    public MenuItemBuilder componentLore(Component component) {
+        return componentsLore( List.of(component), false );
+    }
+    public MenuItemBuilder componentLore(Component component, boolean withSeparator) {
+        return componentsLore( List.of(component), withSeparator );
+    }
+    public MenuItemBuilder componentsLore(List<Component> components) {
+        return componentsLore(components, false);
+    }
+    public MenuItemBuilder componentsLore(List<Component> components, boolean withSeparator) {
+        LinkedList<Component> newComponents = new LinkedList<>();
         if(withSeparator) {
-            lore.add(
+            newComponents.add(
                 Component
                     .translatable("dandelion_auctions.ah.separator")
                     .withStyle(SEPERATOR_STYLE)
             );
         }
-        for(Translation translation : translations) {
-            translation.withStyle(LORE_STYLE);
-            lore.add( translation.toComponent() );
+        for(Component component : components) {
+            if( component.getStyle().equals(Style.EMPTY) ) {
+                newComponents.add( component.copy().withStyle(LORE_STYLE) );
+            } else {
+                newComponents.add(component);
+            }
         }
 
         menuItem.set(
             DataComponents.LORE,
-            new ItemLore(lore)
+            new ItemLore(newComponents)
         );
         return this;
     }

@@ -60,7 +60,7 @@ public class AuctionHouseMenu extends PaginatedSimpleGui {
 
             listingsStack = new MenuItemBuilder(Items.CAULDRON)
                 .name( new Translation("dandelion_auctions.ah.listings") )
-                .lore(lore)
+                .translationsLore(lore)
                 .build()
             ;
         }

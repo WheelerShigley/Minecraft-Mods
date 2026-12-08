@@ -16,10 +16,10 @@ public class DandelionAuctions implements ModInitializer {
 
 	public static final Style ERROR_MESSAGE_STYLE;
 	public static final Compatibility LUCK_PERMS_COMPATIBILITY;
+	public static final Compatibility COMMON_ECONOMY_API_COMPATIBILITY;
 
 	/* TODO
 	 ** CommonEconomy: currency configuration
-	 ** pricing
 	 ** Currency taking
 	 ** taking-error translations/messaging
 	 * sounds
@@ -54,5 +54,6 @@ public class DandelionAuctions implements ModInitializer {
 
 		ERROR_MESSAGE_STYLE = Style.EMPTY.withColor(TextColor.RED);
 		LUCK_PERMS_COMPATIBILITY = new LuckPermsCompatibility();
+		COMMON_ECONOMY_API_COMPATIBILITY = new CommonEconomyCompatibility();
 	}
 }

@@ -1,8 +1,7 @@
 package me.wheeler_shigley.www.dandelion_auctions.auction_house;
 
 import com.google.common.reflect.TypeToken;
-import me.wheeler_shigley.www.dandelion_auctions.api.Codec;
-import net.minecraft.core.RegistryAccess;
+import me.wheeler_shigley.www.dandelion_auctions.api.configuration.Codec;
 import net.minecraft.server.MinecraftServer;
 
 import java.lang.reflect.Type;

@@ -2,6 +2,9 @@ package me.wheeler_shigley.www.dandelion_auctions.command;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.DoubleArgumentType;
+import eu.pb4.common.economy.api.CommonEconomy;
+import eu.pb4.common.economy.api.EconomyCurrency;
+import me.wheeler_shigley.www.dandelion_auctions.api.EconomyValue;
 import me.wheeler_shigley.www.dandelion_auctions.auction_house.AuctionHouseData;
 import me.wheeler_shigley.www.dandelion_auctions.auction_house.AuctionHouseSave;
 import me.wheeler_shigley.www.dandelion_auctions.auction_house.AuctionInteraction;
@@ -9,8 +12,13 @@ import me.wheeler_shigley.www.dandelion_auctions.menu.AuctionHouseMenu;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.IdentifierArgument;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
+
+import java.math.BigInteger;
+import java.util.Collection;
 
 public class AuctionHouseCommand {
     private static final String[] ROOT = new String[] {"ah", "auctionhouse", "action_house"};
@@ -31,11 +39,26 @@ public class AuctionHouseCommand {
         }
         ItemStack stack = player.getActiveItem();
 
-        AuctionInteraction interaction = new AuctionInteraction( player, stack.copy() );
-        AuctionHouseData data = AuctionHouseSave.INSTANCE.getInstanceData().getData();
+        EconomyCurrency currency; {
+            currency = CommonEconomy.getCurrency(
+                source.getSource().getServer(),
+                IdentifierArgument.getId(source, "currency")
+            );
+            if(currency == null) {
+                //TODO: error message
+                return 1;
+            }
+        }
 
-        //TODO: pricing
-        Double price = DoubleArgumentType.getDouble(source, "price");
+        EconomyValue value; {
+            BigInteger price = BigInteger.valueOf(
+                (long)( 100.0 * DoubleArgumentType.getDouble(source, "price") )
+            );
+            value = new EconomyValue(currency, price);
+        }
+
+        AuctionInteraction interaction = new AuctionInteraction( player, stack.copy(), value );
+        AuctionHouseData data = AuctionHouseSave.INSTANCE.getInstanceData().getData();
 
         ItemStack takenItem = ItemStack.EMPTY;
         if( data.wouldAccept(interaction) ) {
@@ -71,7 +94,14 @@ public class AuctionHouseCommand {
                             .then(
                                 Commands
                                     .argument( "price", DoubleArgumentType.doubleArg() )
-                                    .executes(SELL)
+                                    .then(
+                                        Commands
+                                            .argument("currency", IdentifierArgument.id() )
+                                            .suggests(
+                                                new CurrencyIdentifierSuggester()
+                                            )
+                                            .executes(SELL)
+                                    )
                             )
                     )
             );
