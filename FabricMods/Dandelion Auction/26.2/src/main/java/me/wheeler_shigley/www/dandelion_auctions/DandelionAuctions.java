@@ -24,10 +24,16 @@ public class DandelionAuctions implements ModInitializer {
 	 ** taking-error translations/messaging
 	 * sounds
 	 *
-	 * metadata item (top left)
+	 ** Over-all Configurations
+	 ** DEFAULT-EXPIRY-DURATION
+	 ** DEFAULT-LISTING-LIMIT
+	 ** DEFAULT CURRENCY
+	 *
+	 ** metadata item (top left)
 	 *
 	 * message when listing item (back-channeling)
 	 * bypass confirmation when it's your own listing
+	 * info-logging listing interaction resolutions
 	 *
 	 * Listing-Modes:
 	 *     + sell

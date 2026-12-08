@@ -5,18 +5,27 @@ import eu.pb4.common.economy.api.EconomyCurrency;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.math.BigInteger;
 
 public class EconomyValue {
+    private static final Identifier DEFAULT_CURRENCY_IDENTIFIER;
+
     private final Identifier currencyIdentifier;
     private final BigInteger amount;
 
     public EconomyValue(
-        @NotNull Identifier currencyIdentifier,
         @NotNull BigInteger value
     ) {
-        this.currencyIdentifier = currencyIdentifier;
+        this.currencyIdentifier = DEFAULT_CURRENCY_IDENTIFIER;
+        this.amount = value;
+    }
+    public EconomyValue(
+        @Nullable Identifier currencyIdentifier,
+        @NotNull BigInteger value
+    ) {
+        this.currencyIdentifier = (currencyIdentifier == null ? DEFAULT_CURRENCY_IDENTIFIER : currencyIdentifier);
         this.amount = value;
     }
     public EconomyValue(
@@ -36,5 +45,9 @@ public class EconomyValue {
 
     public String toString(MinecraftServer server) {
         return getCurrency(server).formatValue(amount, true);
+    }
+
+    static {
+        DEFAULT_CURRENCY_IDENTIFIER = Identifier.fromNamespaceAndPath("savs_common_economy", "dollar"); //TODO: configurable
     }
 }

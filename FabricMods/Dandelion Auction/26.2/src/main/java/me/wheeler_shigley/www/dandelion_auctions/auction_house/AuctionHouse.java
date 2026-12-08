@@ -8,6 +8,7 @@ import me.wheeler_shigley.www.dandelion_auctions.menu.AuctionHouseMenu;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
 import java.time.Instant;
 import java.util.LinkedList;
@@ -69,6 +70,10 @@ public class AuctionHouse implements Savable<AuctionHouseData> {
 
         //transition inactive listings to active
         for(AuctionHouseItem item : data.INACTIVE_LISTINGS) {
+            if( item.getStack().isEmpty() ) {
+                //TODO: error-state message
+                continue;
+            }
             //TODO: cleanup
             pushItem( item.getOwner(), item.getStack(), item.getValue() );
         }

@@ -16,9 +16,10 @@ import net.minecraft.commands.arguments.IdentifierArgument;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.math.BigInteger;
-import java.util.Collection;
 
 public class AuctionHouseCommand {
     private static final String[] ROOT = new String[] {"ah", "auctionhouse", "action_house"};
@@ -32,46 +33,29 @@ public class AuctionHouseCommand {
         menu.open();
         return 0;
     };
-    private static final Command<CommandSourceStack> SELL = (source) -> {
+    private static final Command<CommandSourceStack> SELL_UNIDENTIFIED = (source) -> {
         ServerPlayer player = source.getSource().getPlayer();
         if(player == null) {
             return 1;
         }
-        ItemStack stack = player.getActiveItem();
 
-        EconomyCurrency currency; {
-            currency = CommonEconomy.getCurrency(
-                source.getSource().getServer(),
-                IdentifierArgument.getId(source, "currency")
-            );
-            if(currency == null) {
-                //TODO: error message
-                return 1;
-            }
+        return sell(
+            player,
+            null,
+            DoubleArgumentType.getDouble(source, "price")
+        );
+    };
+    private static final Command<CommandSourceStack> SELL_IDENTIFIED = (source) -> {
+        ServerPlayer player = source.getSource().getPlayer();
+        if(player == null) {
+            return 1;
         }
 
-        EconomyValue value; {
-            BigInteger price = BigInteger.valueOf(
-                (long)( 100.0 * DoubleArgumentType.getDouble(source, "price") )
-            );
-            value = new EconomyValue(currency, price);
-        }
-
-        AuctionInteraction interaction = new AuctionInteraction( player, stack.copy(), value );
-        AuctionHouseData data = AuctionHouseSave.INSTANCE.getInstanceData().getData();
-
-        ItemStack takenItem = ItemStack.EMPTY;
-        if( data.wouldAccept(interaction) ) {
-            //take item from player
-            takenItem = stack.split( stack.count() );
-        }
-        if( stack.isEmpty() && !takenItem.isEmpty() ) {
-            //once the correct item is verified, then add its interaction
-            data.addInteraction(interaction, false);
-            //TODO: message player (success)
-        }
-        //TODO: message player (failure)
-        return 0;
+        return sell(
+            player,
+            IdentifierArgument.getId(source, "currency"),
+            DoubleArgumentType.getDouble(source, "price")
+        );
     };
 
     public static void register() {
@@ -94,13 +78,14 @@ public class AuctionHouseCommand {
                             .then(
                                 Commands
                                     .argument( "price", DoubleArgumentType.doubleArg() )
+                                    .executes(SELL_UNIDENTIFIED)
                                     .then(
                                         Commands
                                             .argument("currency", IdentifierArgument.id() )
                                             .suggests(
                                                 new CurrencyIdentifierSuggester()
                                             )
-                                            .executes(SELL)
+                                            .executes(SELL_IDENTIFIED)
                                     )
                             )
                     )
@@ -108,4 +93,54 @@ public class AuctionHouseCommand {
         };
     }
 
+    private static int sell(
+        final @NotNull  ServerPlayer serverPlayer,
+        final @Nullable Identifier currencyIdentifier,
+        final           double price
+    ) {
+        if(price <= 0.0) {
+            //TODO: positive-value error-message
+            return 1;
+        }
+
+        EconomyCurrency currency; {
+            currency = null;
+
+            if(currencyIdentifier != null) {
+                currency = CommonEconomy.getCurrency(
+                    serverPlayer.level().getServer(),
+                    currencyIdentifier
+                );
+            }
+        }
+
+        EconomyValue value; {
+            BigInteger _price = BigInteger.valueOf(
+                (long)(100.0*price)
+            );
+            if(currency != null) {
+                value = new EconomyValue(currency, _price);
+            } else {
+                value = new EconomyValue(_price);
+            }
+        }
+
+        AuctionHouseData data = AuctionHouseSave.INSTANCE.getInstanceData().getData();
+
+        ItemStack itemStack = serverPlayer.getActiveItem();
+        AuctionInteraction interaction = new AuctionInteraction( serverPlayer, itemStack.copy(), value );
+
+        ItemStack takenItem = ItemStack.EMPTY;
+        if( data.wouldAccept(interaction) ) {
+            //take item from player
+            takenItem = itemStack.split( itemStack.count() );
+        }
+        if( itemStack.isEmpty() && !takenItem.isEmpty() ) {
+            //once the correct item is verified, then add its interaction
+            data.addInteraction(interaction, false);
+            //TODO: message player (success)
+        }
+        //TODO: message player (failure)
+        return 0;
+    }
 }
