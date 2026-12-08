@@ -23,9 +23,8 @@ public class DandelionAuctions implements ModInitializer {
 	 *
 	 ** metadata item (top left)
 	 *
-	 * bypass confirmation when it's your own listing
-	 * info-logging listing interaction resolutions
-	 * sounds
+	 * info-logging listing interaction resolutions (LOGGER.info)
+	 * sounds (?)
 	 *
 	 * Listing-Modes:
 	 *     + sell

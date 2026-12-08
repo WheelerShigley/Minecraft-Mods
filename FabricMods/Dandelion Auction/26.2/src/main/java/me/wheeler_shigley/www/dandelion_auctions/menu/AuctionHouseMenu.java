@@ -23,7 +23,7 @@ import java.util.List;
 public class AuctionHouseMenu extends PaginatedSimpleGui {
     private static final Style OCCUPANCY_STYLE;
 
-    public MinecraftServer server = null;
+    public MinecraftServer server;
 
     public AuctionHouseMenu(ServerPlayer player) {
         super(
@@ -96,7 +96,10 @@ public class AuctionHouseMenu extends PaginatedSimpleGui {
             .from(sanitizedStack)
             .setCallback(
                 (_, clickType, _, _) -> {
-                    boolean bypassConfirmation = clickType.equals(ClickType.MOUSE_LEFT_SHIFT);
+                    boolean bypassConfirmation = (
+                        clickType.equals(ClickType.MOUSE_LEFT_SHIFT)
+                        || item.getOwner().equals( player.getUUID() )
+                    );
                     if(bypassConfirmation) {
                         AuctionHouseSave.INSTANCE.getInstanceData().getData().addInteraction(
                             new AuctionInteraction(player, item, AuctionInteraction.Type.PURCHASE)
