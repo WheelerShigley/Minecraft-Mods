@@ -1,4 +1,7 @@
 {
+  "dandelion_auctions.listing_success":    "Successfully listed item.",
+  "dandelion_auctions.listing_failure":    "Failed to list item.",
+
   "dandelion_auctions.menu.previous": "Previous Page",
   "dandelion_auctions.menu.next":     "Next Page",
   "dandelion_auctions.delist":        "Took %1$s back.",
@@ -15,15 +18,20 @@
   "dandelion_auctions.ah.owner": "By %1$s.",
   "dandelion_auctions.ah.unknown_profile": "Unknown Player",
 
+  "dandelion_auctions.confirmation.title": "Purchase Confirmation",
+  "dandelion_auctions.confirmation.confirm": "Confirm",
+  "dandelion_auctions.confirmation.reject": "Reject",
+  "dandelion_auctions.purchase": "Purchased item.",
+
+  "dandelion_auctions.own.title": "My Listings",
+  "dandelion_auctions.own.back": "Back",
+
   "dandelion_auctions.listing_limit":      "Listing-Limit Reached.",
   "dandelion_auctions.rate_limit":         "Rate-limit Reached (once per tick); try again.",
   "dandelion_auctions.no_account":         "Account not found.",
   "dandelion_auctions.insufficient_funds": "Insufficient Funds.",
-
-  "dandelion_auctions.confirmation.title": "Purchase Confirmation",
-  "dandelion_auctions.confirmation.confirm": "Confirm",
-  "dandelion_auctions.confirmation.reject": "Reject",
-
-  "dandelion_auctions.own.title": "My Listings",
-  "dandelion_auctions.own.back": "Back"
+  "dandelion_auctions.no_item":            "No Item.",
+  "dandelion_auctions.foreign_delist":     "Cannot de-list someone else's listing.",
+  "dandelion_auctions.unknown_listing":    "Listing not found.",
+  "dandelion_auctions.non_positive_price": "Price must be a positive value."
 }

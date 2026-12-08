@@ -3,12 +3,12 @@ package me.wheeler_shigley.www.dandelion_auctions.auction_house;
 import eu.pb4.common.economy.api.CommonEconomy;
 import eu.pb4.common.economy.api.EconomyAccount;
 import eu.pb4.common.economy.api.EconomyTransaction;
-import me.wheeler_shigley.www.dandelion_auctions.api.EconomyValue;
+import me.wheeler_shigley.www.dandelion_auctions.DandelionAuctions;
 import me.wheeler_shigley.www.dandelion_auctions.api.configuration.Savable;
 import me.wheeler_shigley.www.dandelion_auctions.api.helper.PermissionHelper;
+import me.wheeler_shigley.www.dandelion_auctions.api.helper.PlayerHelper;
 import me.wheeler_shigley.www.dandelion_auctions.menu.AuctionHouseMenu;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.TextColor;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 
@@ -19,6 +19,7 @@ import java.util.List;
 import java.util.UUID;
 
 import static me.wheeler_shigley.www.dandelion_auctions.DandelionAuctions.*;
+import static me.wheeler_shigley.www.dandelion_auctions.api.MessageHelper.*;
 
 public class AuctionHouse implements Savable<AuctionHouseData> {
     private AuctionHouseData data = new AuctionHouseData();
@@ -27,7 +28,7 @@ public class AuctionHouse implements Savable<AuctionHouseData> {
         return data.ACTIVE_LISTINGS;
     }
 
-    public void tick() {
+    public void tick(MinecraftServer server) {
         //resolve interactions
         while( !data.isResolved() ) {
             AuctionInteraction interaction = data.pop();
@@ -66,7 +67,8 @@ public class AuctionHouse implements Savable<AuctionHouseData> {
                         return;
                     }
 
-                    ItemStack resolution = popItem( interaction.getListing() );
+                    sendSuccessMessage(player, "dandelion_auctions.purchase");
+                    ItemStack resolution = popItem(interaction);
                     interaction.getActor().addItem(resolution);
                 } else {
                     delist(interaction);
@@ -89,11 +91,11 @@ public class AuctionHouse implements Savable<AuctionHouseData> {
         //transition inactive listings to active
         for(AuctionHouseItem item : data.INACTIVE_LISTINGS) {
             if( item.getStack().isEmpty() ) {
-                //TODO: error-state message
+                ServerPlayer serverPlayer = PlayerHelper.getServerPlayer(item.getOwner(), server);
+                sendErrorMessage(serverPlayer, "dandelion_auctions.no_item");
                 continue;
             }
-            //TODO: cleanup
-            pushItem( item.getOwner(), item.getStack(), item.getValue() );
+            pushItem(item, server);
         }
         data.INACTIVE_LISTINGS.clear();
 
@@ -102,25 +104,21 @@ public class AuctionHouse implements Savable<AuctionHouseData> {
     }
 
     private void delist(AuctionInteraction interaction) {
-        if( !interaction.getActor().getUUID().equals(
-                interaction.getListing().getOwner()
-        )
+        ServerPlayer player = interaction.getActor();
+        if(
+            !player.getUUID().equals( interaction.getListing().getOwner() )
         ) {
-            //TODO: error message
+            sendErrorMessage( interaction.getActor(), "dandelion_auctions.foreign_delist" );
             return;
         }
 
-        ItemStack resolution = popItem( interaction.getListing() );
-        interaction.getActor().sendSystemMessage(
-            Component.translatable(
-                "dandelion_auctions.delist",
-                resolution.getDisplayName()
-            ).withColor(TextColor.YELLOW)
-        );
-        interaction.getActor().addItem(resolution);
+        ItemStack resolution = popItem(interaction);
+        sendInfoMessage(player, "dandelion_auctions.delist", resolution.getDisplayName().getString() );
+        player.addItem(resolution);
     }
 
-    private ItemStack popItem(final AuctionHouseItem desiredItem) {
+    private ItemStack popItem(final AuctionInteraction popInteraction) {
+        AuctionHouseItem desiredItem = popInteraction.getListing();
         for(AuctionHouseItem item : data.ACTIVE_LISTINGS) {
             if( desiredItem.equals(item) ) {
                 //TODO: attempt payment w/ error-handled + messaged
@@ -130,21 +128,30 @@ public class AuctionHouse implements Savable<AuctionHouseData> {
                 return copy;
             }
         }
-        //TODO: not found (error message)
+        sendErrorMessage( popInteraction.getActor(), "dandelion_auctions.unknown_listing" );
         return ItemStack.EMPTY;
     }
 
-    private void pushItem(final UUID owner, final ItemStack stack, final EconomyValue value) {
-        int owners_listings = AuctionHouseSave.getListingCountOf(owner);
-        int owners_limit    = PermissionHelper.getMaximumListingCount(owner);
-        if(owners_limit <= owners_listings) {
-            //TODO: rejection-reason(s)
-            return;
+    private boolean pushItem(
+        final AuctionHouseItem item,
+        final MinecraftServer server
+    ) {
+        UUID playerIdentifier = item.getOwner();
+        ServerPlayer player = PlayerHelper.getServerPlayer(playerIdentifier, server);
+        if(player == null) {
+            DandelionAuctions.LOGGER.warn("Could not find player for listing of {}.", item);
+            return false;
         }
 
-        data.ACTIVE_LISTINGS.add(
-            new AuctionHouseItem(owner, stack, value)
-        );
+        int owners_listings = AuctionHouseSave.getListingCountOf(playerIdentifier);
+        int owners_limit    = PermissionHelper.getMaximumListingCount(playerIdentifier);
+        if(owners_limit <= owners_listings) {
+            sendErrorMessage(player, "dandelion_auctions.listing_limit");
+            return false;
+        }
+
+        data.ACTIVE_LISTINGS.add(item);
+        return true;
     }
 
     public final List<AuctionHouseItem> getListingsOf(final UUID user) {

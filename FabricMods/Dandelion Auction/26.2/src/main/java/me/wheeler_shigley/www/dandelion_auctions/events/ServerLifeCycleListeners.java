@@ -15,8 +15,8 @@ public class ServerLifeCycleListeners {
         ServerLifecycleEvents.SERVER_STOPPING.register(ServerLifeCycleListeners::save);
 
         ServerTickEvents.END_SERVER_TICK.register(
-            (_) -> {
-                AuctionHouseSave.INSTANCE.getInstanceData().tick();
+            (server) -> {
+                AuctionHouseSave.INSTANCE.getInstanceData().tick(server);
             }
         );
     }

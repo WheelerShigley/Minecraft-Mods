@@ -21,6 +21,9 @@ import org.jetbrains.annotations.Nullable;
 
 import java.math.BigInteger;
 
+import static me.wheeler_shigley.www.dandelion_auctions.api.MessageHelper.sendErrorMessage;
+import static me.wheeler_shigley.www.dandelion_auctions.api.MessageHelper.sendSuccessMessage;
+
 public class AuctionHouseCommand {
     private static final String[] ROOT = new String[] {"ah", "auctionhouse", "action_house"};
     private static final Command<CommandSourceStack> OPEN = (source) -> {
@@ -99,7 +102,7 @@ public class AuctionHouseCommand {
         final           double price
     ) {
         if(price <= 0.0) {
-            //TODO: positive-value error-message
+            sendErrorMessage(serverPlayer, "dandelion_auctions.non_positive_price");
             return 1;
         }
 
@@ -138,9 +141,10 @@ public class AuctionHouseCommand {
         if( itemStack.isEmpty() && !takenItem.isEmpty() ) {
             //once the correct item is verified, then add its interaction
             data.addInteraction(interaction, false);
-            //TODO: message player (success)
+            sendSuccessMessage(serverPlayer, "dandelion_auctions.listing_success");
+            return 0;
         }
-        //TODO: message player (failure)
-        return 0;
+        sendErrorMessage(serverPlayer, "dandelion_auctions.listing_failure");
+        return 1;
     }
 }

@@ -9,7 +9,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 
-import static me.wheeler_shigley.www.dandelion_auctions.DandelionAuctions.sendErrorMessage;
+import static me.wheeler_shigley.www.dandelion_auctions.api.MessageHelper.sendErrorMessage;
 
 public class AuctionHouseData {
     public final LinkedList<AuctionHouseItem> INACTIVE_LISTINGS = new LinkedList<>();
