@@ -6,6 +6,7 @@ import me.wheeler_shigley.www.dandelion_auctions.DandelionAuctions;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
 
 import java.io.BufferedWriter;
 import java.io.IOException;
@@ -32,22 +33,25 @@ public interface Codec< T extends Savable<D>, D > {
         ;
     }
 
-    default Gson getGson(RegistryAccess registryAccess) {
-        return new GsonBuilder()
+    default Gson getGson(@Nullable RegistryAccess registryAccess) {
+        GsonBuilder builder = new GsonBuilder()
             .setPrettyPrinting()
             .registerTypeAdapter(
                 Instant.class,
                 new InstantAdapter()
             )
-            .registerTypeAdapter(
-                ItemStack.class,
-                new ItemStackAdapter(registryAccess)
-            )
             .registerTypeAdapterFactory(
                 new OptionalTypeAdapterFactory()
             )
-            .create()
         ;
+        if(registryAccess != null) {
+            builder.registerTypeAdapter(
+                ItemStack.class,
+                new ItemStackAdapter(registryAccess)
+            );
+        }
+
+        return builder.create();
     }
 
     default T load(RegistryAccess registryAccess) {

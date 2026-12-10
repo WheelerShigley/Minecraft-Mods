@@ -2,6 +2,7 @@ package me.wheeler_shigley.www.dandelion_auctions.events;
 
 import me.wheeler_shigley.www.dandelion_auctions.auction_house.AuctionHouseData;
 import me.wheeler_shigley.www.dandelion_auctions.auction_house.AuctionHouseSave;
+import me.wheeler_shigley.www.dandelion_auctions.configuration.ConfigurationSave;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.server.MinecraftServer;
@@ -26,5 +27,6 @@ public class ServerLifeCycleListeners {
     }
     private static void save(MinecraftServer server) {
         AuctionHouseSave.INSTANCE.save( server.registryAccess() );
+        ConfigurationSave.INSTANCE.save(null);
     }
 }

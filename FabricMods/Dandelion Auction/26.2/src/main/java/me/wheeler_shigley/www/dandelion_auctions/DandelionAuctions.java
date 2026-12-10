@@ -16,11 +16,6 @@ public class DandelionAuctions implements ModInitializer {
 	public static final Compatibility COMMON_ECONOMY_API_COMPATIBILITY;
 
 	/* TODO
-	 ** Over-all Configurations
-	 ** DEFAULT-EXPIRY-DURATION
-	 ** DEFAULT-LISTING-LIMIT
-	 ** DEFAULT CURRENCY
-	 *
 	 ** metadata item (top left)
 	 *
 	 * info-logging listing interaction resolutions (LOGGER.info)

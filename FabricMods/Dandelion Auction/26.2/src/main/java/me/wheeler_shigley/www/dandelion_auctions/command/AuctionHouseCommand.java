@@ -8,6 +8,7 @@ import me.wheeler_shigley.www.dandelion_auctions.api.EconomyValue;
 import me.wheeler_shigley.www.dandelion_auctions.auction_house.AuctionHouseData;
 import me.wheeler_shigley.www.dandelion_auctions.auction_house.AuctionHouseSave;
 import me.wheeler_shigley.www.dandelion_auctions.auction_house.AuctionInteraction;
+import me.wheeler_shigley.www.dandelion_auctions.configuration.ConfigurationSave;
 import me.wheeler_shigley.www.dandelion_auctions.menu.AuctionHouseMenu;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
@@ -107,14 +108,17 @@ public class AuctionHouseCommand {
         }
 
         EconomyCurrency currency; {
-            currency = null;
-
-            if(currencyIdentifier != null) {
-                currency = CommonEconomy.getCurrency(
-                    serverPlayer.level().getServer(),
-                    currencyIdentifier
-                );
+            Identifier _currencyIdentifier;
+            if(currencyIdentifier == null) {
+                _currencyIdentifier = ConfigurationSave.INSTANCE.getInstanceData().getData().DEFAULT_CURRENCY();
+            } else {
+                _currencyIdentifier = currencyIdentifier;
             }
+
+            currency = CommonEconomy.getCurrency(
+                serverPlayer.level().getServer(),
+                _currencyIdentifier
+            );
         }
 
         EconomyValue value; {
