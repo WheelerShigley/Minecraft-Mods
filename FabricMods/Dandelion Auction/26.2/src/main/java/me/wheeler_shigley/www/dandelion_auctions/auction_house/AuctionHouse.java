@@ -7,6 +7,7 @@ import me.wheeler_shigley.www.dandelion_auctions.DandelionAuctions;
 import me.wheeler_shigley.www.dandelion_auctions.api.configuration.Savable;
 import me.wheeler_shigley.www.dandelion_auctions.api.helper.PermissionHelper;
 import me.wheeler_shigley.www.dandelion_auctions.api.helper.PlayerHelper;
+import me.wheeler_shigley.www.dandelion_auctions.history.HistorySave;
 import me.wheeler_shigley.www.dandelion_auctions.menu.AuctionHouseMenu;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -29,6 +30,10 @@ public class AuctionHouse implements Savable<AuctionHouseData> {
     }
 
     public void tick(MinecraftServer server) {
+        if(data == null) {
+            return;
+        }
+
         //resolve interactions
         while( !data.isResolved() ) {
             AuctionInteraction interaction = data.pop();
@@ -52,10 +57,11 @@ public class AuctionHouse implements Savable<AuctionHouseData> {
                     interaction.getListing().getOwner()
                 );
                 if(attemptPurchase) {
-                    BigInteger value = interaction.getListing().getValue().getAmount();
+                    AuctionHouseItem listedItem = interaction.getListing();
+                    BigInteger value = listedItem.getValue().getAmount();
                     EconomyAccount account = CommonEconomy.getAccount(
                         player,
-                        interaction.getListing().getValue().getCurrencyIdentifier()
+                        listedItem.getValue().getCurrencyIdentifier()
                     );
                     if(account == null) {
                         sendErrorMessage(player, "dandelion_auctions.no_account");
@@ -67,6 +73,11 @@ public class AuctionHouse implements Savable<AuctionHouseData> {
                         return;
                     }
 
+                    HistorySave.INSTANCE.getInstanceData().getData().addSale(
+                        listedItem.getOwner(),
+                        listedItem.getValue().getCurrencyIdentifier(),
+                        listedItem.getValue().getAmount()
+                    );
                     sendSuccessMessage(player, "dandelion_auctions.purchase");
                     ItemStack resolution = popItem(interaction);
                     interaction.getActor().addItem(resolution);
@@ -121,8 +132,6 @@ public class AuctionHouse implements Savable<AuctionHouseData> {
         AuctionHouseItem desiredItem = popInteraction.getListing();
         for(AuctionHouseItem item : data.ACTIVE_LISTINGS) {
             if( desiredItem.equals(item) ) {
-                //TODO: attempt payment w/ error-handled + messaged
-                //TODO: prevent self-purchase-ing
                 ItemStack copy = item.getStack().copy();
                 data.ACTIVE_LISTINGS.remove(item);
                 return copy;

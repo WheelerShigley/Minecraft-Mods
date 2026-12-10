@@ -3,7 +3,7 @@ package me.wheeler_shigley.www.dandelion_auctions.configuration;
 import me.wheeler_shigley.www.dandelion_auctions.api.configuration.Savable;
 
 public class Configuration implements Savable<ConfigurationData> {
-    private ConfigurationData data = null; //TODO
+    private ConfigurationData data = new ConfigurationData(7, 3, null);
 
     @Override
     public ConfigurationData getData() {
