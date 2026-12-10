@@ -41,6 +41,6 @@ public class AuctionHouseSave implements Codec<AuctionHouse, AuctionHouseData> {
 
     @Override
     public String getConfigName() {
-        return "dandelion_auction.json";
+        return "auction.json";
     }
 }
