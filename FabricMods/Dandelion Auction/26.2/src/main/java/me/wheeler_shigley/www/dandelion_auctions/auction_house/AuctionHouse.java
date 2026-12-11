@@ -11,6 +11,7 @@ import me.wheeler_shigley.www.dandelion_auctions.history.HistorySave;
 import me.wheeler_shigley.www.dandelion_auctions.menu.AuctionHouseMenu;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ItemStack;
 
 import java.math.BigInteger;
@@ -21,6 +22,7 @@ import java.util.UUID;
 
 import static me.wheeler_shigley.www.dandelion_auctions.DandelionAuctions.*;
 import static me.wheeler_shigley.www.dandelion_auctions.api.MessageHelper.*;
+import static me.wheeler_shigley.www.dandelion_auctions.api.helper.PlayerHelper.sendSound;
 
 public class AuctionHouse implements Savable<AuctionHouseData> {
     private AuctionHouseData data = AuctionHouseData.getDefault();
@@ -101,11 +103,12 @@ public class AuctionHouse implements Savable<AuctionHouseData> {
 
         //transition inactive listings to active
         for(AuctionHouseItem item : data.INACTIVE_LISTINGS) {
+            ServerPlayer serverPlayer = PlayerHelper.getServerPlayer(item.getOwner(), server);
             if( item.getStack().isEmpty() ) {
-                ServerPlayer serverPlayer = PlayerHelper.getServerPlayer(item.getOwner(), server);
                 sendErrorMessage(serverPlayer, "message.dandelion_auctions.no_item");
                 continue;
             }
+            sendSound(serverPlayer, SoundEvents.VAULT_ACTIVATE);
             pushItem(item, server);
         }
         data.INACTIVE_LISTINGS.clear();

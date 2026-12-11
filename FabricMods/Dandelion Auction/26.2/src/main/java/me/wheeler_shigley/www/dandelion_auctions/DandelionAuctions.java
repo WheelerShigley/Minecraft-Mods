@@ -24,9 +24,6 @@ public class DandelionAuctions implements ModInitializer {
 	public static final Compatibility COMMON_ECONOMY_API_COMPATIBILITY;
 
 	/* TODO
-	 ** sounds (?)
-	 ** iterate version -> 0.6.0 (a)
-	 *
 	 * Currencies should inherit their configured color (name) in listings (lore)
 	 *
 	 * Sorting by

@@ -9,9 +9,12 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+
+import static me.wheeler_shigley.www.dandelion_auctions.api.helper.PlayerHelper.sendSound;
 
 public class MessageHelper {
     private static final Style SUCCESS_STYLE, INFO_STYLE, ERROR_STYLE;
@@ -58,6 +61,7 @@ public class MessageHelper {
                 listing.toString(server)
             );
         }
+        sendSound(player, SoundEvents.VAULT_DEACTIVATE);
         return sendInfoMessage(
             player,
             "message.dandelion_auctions.delist",
@@ -70,6 +74,7 @@ public class MessageHelper {
         @NotNull String translationKey,
         String... arguments
     ) {
+        sendSound(player, SoundEvents.VAULT_INSERT_ITEM);
         return sendMessage(
             player,
             ( new Translation(translationKey, arguments) ).toComponent(),
