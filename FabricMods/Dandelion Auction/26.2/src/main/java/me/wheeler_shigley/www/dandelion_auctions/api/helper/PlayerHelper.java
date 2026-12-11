@@ -38,7 +38,7 @@ public class PlayerHelper {
         return profile.orElse(null);
     }
 
-    public static Component getPlayerName(
+    public static Component getPlayerNameComponent(
         final UUID playerUUID,
         final MinecraftServer server,
         final Style NAME_STYLE
@@ -47,10 +47,20 @@ public class PlayerHelper {
             .translatable("dandelion_auctions.ah.unknown_profile")
             .withStyle(NAME_STYLE)
         ;
-        GameProfile profile = getGameProfile(playerUUID, server);
-        if(profile == null) {
+        String name = getPlayerName(playerUUID, server);
+        if(name == null) {
             return unknownPlayer;
         }
-        return Component.literal( profile.name() ).withStyle(NAME_STYLE);
+        return Component.literal(name).withStyle(NAME_STYLE);
+    }
+    public static @Nullable String getPlayerName(
+        final UUID playerUUID,
+        final MinecraftServer server
+    ) {
+        GameProfile profile = getGameProfile(playerUUID, server);
+        if(profile == null) {
+            return null;
+        }
+        return profile.name();
     }
 }

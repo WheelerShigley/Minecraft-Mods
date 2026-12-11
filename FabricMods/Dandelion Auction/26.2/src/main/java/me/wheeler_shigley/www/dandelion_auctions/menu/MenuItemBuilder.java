@@ -9,23 +9,22 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ItemLore;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.LinkedList;
 import java.util.List;
-import java.util.Objects;
 
-import static me.wheeler_shigley.www.dandelion_auctions.DandelionAuctions.NAME_STYLE;
-import static me.wheeler_shigley.www.dandelion_auctions.DandelionAuctions.LORE_STYLE;
-import static me.wheeler_shigley.www.dandelion_auctions.DandelionAuctions.SEPERATOR_STYLE;
+import static me.wheeler_shigley.www.dandelion_auctions.DandelionAuctions.*;
 
 public class MenuItemBuilder {
     private ItemStack menuItem;
 
-    public MenuItemBuilder(ItemStack itemStack) {
-        menuItem = Objects.requireNonNullElse(itemStack, ItemStack.EMPTY);
+    public MenuItemBuilder(@NotNull ItemStack itemStack) {
+        menuItem = itemStack;
         sanitize();
     }
-    public MenuItemBuilder(Item item) {
+    public MenuItemBuilder(@Nullable Item item) {
         if(item == null) {
             menuItem = ItemStack.EMPTY;
         } else {
@@ -53,7 +52,7 @@ public class MenuItemBuilder {
         if( !menuItem.has(DataComponents.CUSTOM_NAME) ) {
             sanitized.set(
                 DataComponents.CUSTOM_NAME,
-                Component.translatable( menuItem.getItem().getDescriptionId() ).withStyle(NAME_STYLE)
+                Component.translatable( menuItem.getItem().getDescriptionId() ).withStyle(TITLE_STYLE)
             );
         }
 

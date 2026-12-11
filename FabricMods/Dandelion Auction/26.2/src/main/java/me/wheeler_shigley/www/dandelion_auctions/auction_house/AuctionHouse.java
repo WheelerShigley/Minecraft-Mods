@@ -78,7 +78,7 @@ public class AuctionHouse implements Savable<AuctionHouseData> {
                         listedItem.getValue().getCurrencyIdentifier(),
                         listedItem.getValue().getAmount()
                     );
-                    sendSuccessMessage(player, "message.dandelion_auctions.purchased_item");
+                    logPurchase(player, listedItem, server);
                     ItemStack resolution = popItem(interaction);
                     interaction.getActor().addItem(resolution);
                 } else {
@@ -124,10 +124,11 @@ public class AuctionHouse implements Savable<AuctionHouseData> {
         }
 
         ItemStack resolution = popItem(interaction);
-        sendInfoMessage(
+        logDelisting(
             player,
-            "message.dandelion_auctions.delist",
-            resolution.getDisplayName().getString()
+            interaction.getListing(),
+            resolution,
+            player.level().getServer()
         );
         player.addItem(resolution);
     }

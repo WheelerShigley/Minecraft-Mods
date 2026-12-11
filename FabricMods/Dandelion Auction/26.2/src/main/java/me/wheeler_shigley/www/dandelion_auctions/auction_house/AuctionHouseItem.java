@@ -70,7 +70,7 @@ public class AuctionHouseItem {
             description.add(
                 new Translation(
                     "menu_item.dandelion_auctions.listing.owner",
-                    PlayerHelper.getPlayerName(this.owner, server, NAME_STYLE)
+                    PlayerHelper.getPlayerNameComponent(this.owner, server, NAME_STYLE)
                 ).toComponent()
             );
         }
@@ -118,5 +118,22 @@ public class AuctionHouseItem {
         );
 
         return (alpha << 24) | (red << 16) | (green << 8) | (blue);
+    }
+
+    public String toString(MinecraftServer server) {
+        String name = PlayerHelper.getPlayerName(owner, server);
+        if(name == null) {
+            name = owner.toString();
+        }
+
+        boolean isStandard = stack.getComponentsPatch().isEmpty();
+        return
+            stack.toString() + (isStandard ? "" : '*') +
+            " for " +
+            value.toString(server) +
+            " by \"" +
+            name +
+            "\""
+        ;
     }
 }

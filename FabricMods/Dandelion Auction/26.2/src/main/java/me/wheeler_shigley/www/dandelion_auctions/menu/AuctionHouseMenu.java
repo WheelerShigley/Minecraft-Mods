@@ -55,7 +55,6 @@ public class AuctionHouseMenu extends PaginatedSimpleGui {
         int starting_index = this.page_index * BODY_LENGTH;
         int slot_index = WIDTH;
 
-
         List<AuctionHouseItem> items = AuctionHouseSave.DATA.getActiveItems();
         for(int index = starting_index; index < starting_index + BODY_LENGTH; index++) {
             AuctionHouseItem item = null;
@@ -64,9 +63,10 @@ public class AuctionHouseMenu extends PaginatedSimpleGui {
             }
 
             GuiElement element = getElement(item);
-            if(element != null) {
-                setSlot(slot_index++, element);
-            }
+            setSlot(
+                slot_index++,
+                (element != null ? element : FILLER)
+            );
         }
     }
     private GuiElement getElement(@Nullable AuctionHouseItem item) {

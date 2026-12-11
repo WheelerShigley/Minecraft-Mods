@@ -1,14 +1,69 @@
 package me.wheeler_shigley.www.dandelion_auctions.api;
 
+import me.wheeler_shigley.www.dandelion_auctions.DandelionAuctions;
+import me.wheeler_shigley.www.dandelion_auctions.auction_house.AuctionHouseItem;
+import me.wheeler_shigley.www.dandelion_auctions.auction_house.AuctionInteraction;
+import me.wheeler_shigley.www.dandelion_auctions.configuration.ConfigurationSave;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class MessageHelper {
     private static final Style SUCCESS_STYLE, INFO_STYLE, ERROR_STYLE;
+
+    public static boolean logNewListing(
+        final @NotNull ServerPlayer player,
+        final @NotNull AuctionHouseItem listing,
+        final @NotNull MinecraftServer server
+    ) {
+        if( isLoggingEnabled() ) {
+            DandelionAuctions.LOGGER.info(
+                "{} listed ({}).",
+                player.getName().getString(),
+                listing.toString(server)
+            );
+        }
+       return sendSuccessMessage(player, "message.dandelion_auctions.listing_success");
+    }
+    public static boolean logPurchase(
+        final @NotNull ServerPlayer player,
+        final @NotNull AuctionHouseItem listing,
+        final @NotNull MinecraftServer server
+    ) {
+        if( isLoggingEnabled() ) {
+            DandelionAuctions.LOGGER.info(
+                "{} purchased ({}).",
+                player.getName().getString(),
+                listing.toString(server)
+            );
+        }
+        return sendSuccessMessage(player, "message.dandelion_auctions.purchased_item");
+    }
+
+    public static boolean logDelisting(
+        final @NotNull ServerPlayer player,
+        final @NotNull AuctionHouseItem listing,
+        final @NotNull ItemStack resolution,
+        final @NotNull MinecraftServer server
+    ) {
+        if( isLoggingEnabled() ) {
+            DandelionAuctions.LOGGER.info(
+                "{} delisted ({}).",
+                player.getName().getString(),
+                listing.toString(server)
+            );
+        }
+        return sendInfoMessage(
+            player,
+            "message.dandelion_auctions.delist",
+            resolution.getDisplayName().getString()
+        );
+    }
 
     public static boolean sendSuccessMessage(
         @Nullable ServerPlayer player,
@@ -42,6 +97,10 @@ public class MessageHelper {
             ( new Translation(translationKey, arguments) ).toComponent(),
             ERROR_STYLE
         );
+    }
+
+    private static boolean isLoggingEnabled() {
+        return ConfigurationSave.INSTANCE.getInstanceData().getData().LOGGING_ENABLED();
     }
 
     private static boolean sendMessage(

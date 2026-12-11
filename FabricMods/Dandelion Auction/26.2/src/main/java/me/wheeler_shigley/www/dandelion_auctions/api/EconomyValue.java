@@ -4,6 +4,7 @@ import eu.pb4.common.economy.api.CommonEconomy;
 import eu.pb4.common.economy.api.EconomyCurrency;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.level.gameevent.vibrations.VibrationSystem;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -46,7 +47,7 @@ public class EconomyValue {
         return amount;
     }
 
-    public String toString(MinecraftServer server) {
+    public String toString(final MinecraftServer server) {
         EconomyCurrency currency = getCurrency(server);
         if(currency == null) {
             return "null";

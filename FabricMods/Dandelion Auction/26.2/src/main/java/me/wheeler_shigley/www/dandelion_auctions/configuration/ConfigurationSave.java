@@ -1,6 +1,7 @@
 package me.wheeler_shigley.www.dandelion_auctions.configuration;
 
 import com.google.common.reflect.TypeToken;
+import eu.pb4.common.economy.api.CommonEconomy;
 import me.wheeler_shigley.www.dandelion_auctions.api.configuration.Codec;
 import net.minecraft.resources.Identifier;
 
@@ -17,7 +18,8 @@ public class ConfigurationSave implements Codec<Configuration, ConfigurationData
             new ConfigurationData(
                 7,
                 3,
-                Identifier.fromNamespaceAndPath("namespace", "path")
+                Identifier.fromNamespaceAndPath("namespace", "path"),
+                true
             )
         );
         return configuration;

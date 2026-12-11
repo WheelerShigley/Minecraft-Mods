@@ -15,8 +15,8 @@ public class DandelionAuctions implements ModInitializer {
 	public static final Logger LOGGER;
 
 	public static final Style
-		PRICE_STYLE,
 		NAME_STYLE, LORE_STYLE,
+		TITLE_STYLE, PRICE_STYLE,
 		SEPERATOR_STYLE
 	;
 
@@ -24,7 +24,7 @@ public class DandelionAuctions implements ModInitializer {
 	public static final Compatibility COMMON_ECONOMY_API_COMPATIBILITY;
 
 	/* TODO
-	 ** info-logging listing interaction resolutions (LOGGER.info)
+	 ** reload for configuration re-reads
 	 ** sounds (?)
 	 ** iterate version -> 0.6.0 (a)
 	 *
@@ -70,8 +70,10 @@ public class DandelionAuctions implements ModInitializer {
 		LOGGER = LoggerFactory.getLogger(MOD_ID);
 
 		PRICE_STYLE = Style.EMPTY.withColor(0xFFF5BB00).withItalic(false);
+		TITLE_STYLE = Style.EMPTY.withColor(TextColor.WHITE).withItalic(false);
+
 		NAME_STYLE  = Style.EMPTY.withColor(TextColor.WHITE).withItalic(true);
-		LORE_STYLE = Style.EMPTY.withColor(TextColor.GRAY ).withItalic(false);
+		LORE_STYLE  = Style.EMPTY.withColor(TextColor.GRAY ).withItalic(false);
 		SEPERATOR_STYLE = Style.EMPTY.withColor(TextColor.GRAY).withItalic(false).withStrikethrough(true);
 
 		LUCK_PERMS_COMPATIBILITY = new LuckPermsCompatibility();
