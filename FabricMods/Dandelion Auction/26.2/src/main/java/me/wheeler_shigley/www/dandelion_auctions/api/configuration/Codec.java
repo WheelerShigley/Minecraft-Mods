@@ -5,6 +5,7 @@ import com.google.gson.GsonBuilder;
 import me.wheeler_shigley.www.dandelion_auctions.DandelionAuctions;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.RegistryAccess;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
@@ -39,6 +40,10 @@ public interface Codec< T extends Savable<D>, D > {
             .registerTypeAdapter(
                 Instant.class,
                 new InstantAdapter()
+            )
+            .registerTypeAdapter(
+                Identifier.class,
+                new IdentifierAdapter()
             )
             .registerTypeAdapterFactory(
                 new OptionalTypeAdapterFactory()

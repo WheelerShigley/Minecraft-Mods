@@ -1,7 +1,6 @@
 package me.wheeler_shigley.www.dandelion_auctions.history;
 
 import net.minecraft.resources.Identifier;
-import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.math.BigInteger;

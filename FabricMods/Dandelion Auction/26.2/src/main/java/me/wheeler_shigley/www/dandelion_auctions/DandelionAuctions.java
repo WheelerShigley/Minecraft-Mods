@@ -16,11 +16,11 @@ public class DandelionAuctions implements ModInitializer {
 	public static final Compatibility COMMON_ECONOMY_API_COMPATIBILITY;
 
 	/* TODO
-	 ** metadata tracking (history)
-	 ** [personal] sales-history item (top left)
+	 * translations reformat
 	 *
-	 * info-logging listing interaction resolutions (LOGGER.info)
-	 * sounds (?)
+	 ** info-logging listing interaction resolutions (LOGGER.info)
+	 ** sounds (?)
+	 ** iterate version -> 0.6.0 (a)
 	 *
 	 * Sorting by
 	 *     + recency (listing date)

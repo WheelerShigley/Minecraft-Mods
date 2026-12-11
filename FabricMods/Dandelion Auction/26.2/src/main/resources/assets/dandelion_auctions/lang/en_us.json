@@ -8,6 +8,10 @@
 
   "dandelion_auctions.ah.title": "Auction House",
 
+  "menu_item.dandelion_auctions.history":         "Sales History",
+  "description.dandelion_auctions.history":       "%1$s in %2$s sale(s).",
+  "description.dandelion_auctions.empty_history": "Empty.",
+
   "dandelion_auctions.ah.listings": "Listings",
   "dandelion_auctions.ah.occupancy": "%1$s / %2$s",
   "dandelion_auctions.ah.listings.view_description": "Click to view your listings.",

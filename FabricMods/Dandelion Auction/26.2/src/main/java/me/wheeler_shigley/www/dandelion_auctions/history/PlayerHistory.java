@@ -7,7 +7,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class PlayerHistory {
-    Map<Identifier, CurrencySaleHistory> history = new HashMap<>();
+    private final Map<Identifier, CurrencySaleHistory> history = new HashMap<>();
 
     public void addSale(Identifier currencyIdentifier, BigInteger value) {
         CurrencySaleHistory currencySaleHistory = history.getOrDefault(
@@ -16,5 +16,9 @@ public class PlayerHistory {
         );
         currencySaleHistory.addSale(value);
         history.put(currencyIdentifier, currencySaleHistory);
+    }
+
+    public Map<Identifier, CurrencySaleHistory> getHistory() {
+        return history;
     }
 }

@@ -25,4 +25,11 @@ public class CurrencySaleHistory {
         this.netProfit = this.netProfit.add(netProfit);
         this.salesCount = this.salesCount.plus(UnsignedInteger.ONE);
     }
+
+    public BigInteger getNetProfit() {
+        return netProfit;
+    }
+    public UnsignedInteger getSalesCount() {
+        return salesCount;
+    }
 }

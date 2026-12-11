@@ -8,6 +8,8 @@ import me.wheeler_shigley.www.dandelion_auctions.api.helper.PermissionHelper;
 import me.wheeler_shigley.www.dandelion_auctions.auction_house.AuctionHouseItem;
 import me.wheeler_shigley.www.dandelion_auctions.auction_house.AuctionHouseSave;
 import me.wheeler_shigley.www.dandelion_auctions.auction_house.AuctionInteraction;
+import me.wheeler_shigley.www.dandelion_auctions.history.HistorySave;
+import me.wheeler_shigley.www.dandelion_auctions.history.PlayerHistory;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
@@ -19,6 +21,8 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.LinkedList;
 import java.util.List;
+
+import static me.wheeler_shigley.www.dandelion_auctions.menu.MenuItems.getHistoryMenuItem;
 
 public class AuctionHouseMenu extends PaginatedSimpleGui {
     private static final Style OCCUPANCY_STYLE;
@@ -42,6 +46,12 @@ public class AuctionHouseMenu extends PaginatedSimpleGui {
     }
 
     public void setHeader() {
+        setSlot(
+            0,
+            getHistoryMenuItem( player.getUUID(), player.level().getServer() )
+        );
+
+        //TODO: abstract to MenuItems.java
         ItemStack listingsStack; {
             int playersOccupancy = AuctionHouseSave.getListingCountOf( player.getUUID() );
 
