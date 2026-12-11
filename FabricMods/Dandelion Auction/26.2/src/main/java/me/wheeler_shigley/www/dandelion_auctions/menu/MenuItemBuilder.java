@@ -101,7 +101,7 @@ public class MenuItemBuilder {
         if(withSeparator) {
             newComponents.add(
                 Component
-                    .translatable("dandelion_auctions.ah.separator")
+                    .translatable("menu_item.dandelion_auctions.listing.separator")
                     .withStyle(SEPERATOR_STYLE)
             );
         }

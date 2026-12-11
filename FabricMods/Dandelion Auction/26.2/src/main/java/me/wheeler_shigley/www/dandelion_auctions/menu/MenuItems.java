@@ -47,7 +47,7 @@ public class MenuItems {
                 ;
                 histories.add(
                     new Translation(
-                        "description.dandelion_auctions.history",
+                        "menu_item.dandelion_auctions.description.history",
                         netProfitString,
                         saleCount
                     )
@@ -56,12 +56,12 @@ public class MenuItems {
         );
         if( histories.isEmpty() ) {
             histories.add(
-                new Translation("description.dandelion_auctions.empty_history")
+                new Translation("menu_item.dandelion_auctions.empty_history")
             );
         }
 
         return new MenuItemBuilder(Items.WRITTEN_BOOK)
-            .name( new Translation("menu_item.dandelion_auctions.history") )
+            .name( new Translation("menu_item.dandelion_auctions.sales_history") )
             .translationsLore(histories)
             .build()
         ;

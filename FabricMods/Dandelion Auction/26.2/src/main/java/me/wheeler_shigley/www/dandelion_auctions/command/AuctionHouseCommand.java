@@ -145,10 +145,10 @@ public class AuctionHouseCommand {
         if( itemStack.isEmpty() && !takenItem.isEmpty() ) {
             //once the correct item is verified, then add its interaction
             data.addInteraction(interaction, false);
-            sendSuccessMessage(serverPlayer, "dandelion_auctions.listing_success");
+            sendSuccessMessage(serverPlayer, "message.dandelion_auctions.listing_success");
             return 0;
         }
-        sendErrorMessage(serverPlayer, "dandelion_auctions.listing_failure");
+        sendErrorMessage(serverPlayer, "message.dandelion_auctions.listing_failure");
         return 1;
     }
 }

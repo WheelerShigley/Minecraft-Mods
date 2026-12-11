@@ -24,7 +24,7 @@ public class ConfirmationMenu extends DandelionAuctionMenu {
         DandelionAuctionMenu parent
     ) {
         super(
-            "dandelion_auctions.confirmation.title",
+            "menu.dandelion_auctions.confirmation.title",
             MenuType.GENERIC_9x3,
             player,
             parent
@@ -39,7 +39,7 @@ public class ConfirmationMenu extends DandelionAuctionMenu {
         /*Rejection Element*/ {
             final ItemStack REJECTION_STACK = new MenuItemBuilder( Items.STAINED_GLASS_PANE.red() )
                 .name(
-                    new Translation("dandelion_auctions.confirmation.reject"),
+                    new Translation("menu_item.dandelion_auctions.confirmation.reject"),
                     Style.EMPTY.withColor(TextColor.RED).withItalic(false)
                 )
                 .build()
@@ -58,7 +58,7 @@ public class ConfirmationMenu extends DandelionAuctionMenu {
         /*Confirmation Element*/ {
             final ItemStack CONFIRMATION_STACK = new MenuItemBuilder( Items.STAINED_GLASS_PANE.green() )
                 .name(
-                    new Translation("dandelion_auctions.confirmation.confirm"),
+                    new Translation("menu_item.dandelion_auctions.confirmation.confirm"),
                     Style.EMPTY.withColor(TextColor.GREEN).withItalic(false)
                 )
                 .build()

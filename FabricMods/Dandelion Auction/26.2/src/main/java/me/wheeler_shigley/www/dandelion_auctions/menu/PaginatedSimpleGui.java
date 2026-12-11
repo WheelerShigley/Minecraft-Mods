@@ -96,11 +96,11 @@ public abstract class PaginatedSimpleGui extends DandelionAuctionMenu {
 
     static {
         PREVIOUS_ARROW = ( new MenuItemBuilder(Items.ARROW) )
-            .name( new Translation("dandelion_auctions.menu.previous") )
+            .name( new Translation("menu_item.dandelion_auctions.previous_page") )
             .build()
         ;
         NEXT_ARROW = ( new MenuItemBuilder(Items.ARROW) )
-            .name( new Translation("dandelion_auctions.menu.next") )
+            .name( new Translation("menu_item.dandelion_auctions.next_page") )
             .build()
         ;
     }

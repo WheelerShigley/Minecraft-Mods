@@ -63,13 +63,13 @@ public class AuctionHouseItem {
             );
             description.add(
                 new Translation(
-                    "dandelion_auctions.ah.expiry",
+                    "menu_item.dandelion_auctions.listing.expiry",
                     DURATION
                 ).toComponent()
             );
             description.add(
                 new Translation(
-                    "dandelion_auctions.ah.owner",
+                    "menu_item.dandelion_auctions.listing.owner",
                     PlayerHelper.getPlayerName(this.owner, server, NAME_STYLE)
                 ).toComponent()
             );

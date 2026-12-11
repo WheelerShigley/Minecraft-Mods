@@ -64,12 +64,12 @@ public class AuctionHouse implements Savable<AuctionHouseData> {
                         listedItem.getValue().getCurrencyIdentifier()
                     );
                     if(account == null) {
-                        sendErrorMessage(player, "dandelion_auctions.no_account");
+                        sendErrorMessage(player, "message.dandelion_auctions.no_account");
                         return;
                     }
                     EconomyTransaction transaction = account.decreaseBalance(value);
                     if( transaction.isFailure() ) {
-                        sendErrorMessage(player, "dandelion_auctions.insufficient_funds");
+                        sendErrorMessage(player, "message.dandelion_auctions.insufficient_funds");
                         return;
                     }
 
@@ -78,7 +78,7 @@ public class AuctionHouse implements Savable<AuctionHouseData> {
                         listedItem.getValue().getCurrencyIdentifier(),
                         listedItem.getValue().getAmount()
                     );
-                    sendSuccessMessage(player, "dandelion_auctions.purchase");
+                    sendSuccessMessage(player, "message.dandelion_auctions.purchased_item");
                     ItemStack resolution = popItem(interaction);
                     interaction.getActor().addItem(resolution);
                 } else {
@@ -103,7 +103,7 @@ public class AuctionHouse implements Savable<AuctionHouseData> {
         for(AuctionHouseItem item : data.INACTIVE_LISTINGS) {
             if( item.getStack().isEmpty() ) {
                 ServerPlayer serverPlayer = PlayerHelper.getServerPlayer(item.getOwner(), server);
-                sendErrorMessage(serverPlayer, "dandelion_auctions.no_item");
+                sendErrorMessage(serverPlayer, "message.dandelion_auctions.no_item");
                 continue;
             }
             pushItem(item, server);
@@ -119,12 +119,16 @@ public class AuctionHouse implements Savable<AuctionHouseData> {
         if(
             !player.getUUID().equals( interaction.getListing().getOwner() )
         ) {
-            sendErrorMessage( interaction.getActor(), "dandelion_auctions.foreign_delist" );
+            sendErrorMessage( interaction.getActor(), "message.dandelion_auctions.foreign_delist" );
             return;
         }
 
         ItemStack resolution = popItem(interaction);
-        sendInfoMessage(player, "dandelion_auctions.delist", resolution.getDisplayName().getString() );
+        sendInfoMessage(
+            player,
+            "message.dandelion_auctions.delist",
+            resolution.getDisplayName().getString()
+        );
         player.addItem(resolution);
     }
 
@@ -137,7 +141,7 @@ public class AuctionHouse implements Savable<AuctionHouseData> {
                 return copy;
             }
         }
-        sendErrorMessage( popInteraction.getActor(), "dandelion_auctions.unknown_listing" );
+        sendErrorMessage( popInteraction.getActor(), "message.dandelion_auctions.unknown_listing" );
         return ItemStack.EMPTY;
     }
 
@@ -155,7 +159,7 @@ public class AuctionHouse implements Savable<AuctionHouseData> {
         int owners_listings = AuctionHouseSave.getListingCountOf(playerIdentifier);
         int owners_limit    = PermissionHelper.getMaximumListingCount(playerIdentifier);
         if(owners_limit <= owners_listings) {
-            sendErrorMessage(player, "dandelion_auctions.listing_limit");
+            sendErrorMessage(player, "message.dandelion_auctions.listing_limit");
             return false;
         }
 

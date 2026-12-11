@@ -16,8 +16,6 @@ public class DandelionAuctions implements ModInitializer {
 	public static final Compatibility COMMON_ECONOMY_API_COMPATIBILITY;
 
 	/* TODO
-	 * translations reformat
-	 *
 	 ** info-logging listing interaction resolutions (LOGGER.info)
 	 ** sounds (?)
 	 ** iterate version -> 0.6.0 (a)

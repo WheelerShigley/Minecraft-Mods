@@ -31,7 +31,7 @@ public class AuctionHouseMenu extends PaginatedSimpleGui {
 
     public AuctionHouseMenu(ServerPlayer player) {
         super(
-            "dandelion_auctions.ah.title",
+            "menu.dandelion_auctions.auction_house.title",
             player,
             false,
             null
@@ -59,17 +59,17 @@ public class AuctionHouseMenu extends PaginatedSimpleGui {
             String maximum = Integer.toString(  PermissionHelper.getMaximumListingCount( player.getUUID() )  );
             lore.add(
                 new Translation(
-                    "dandelion_auctions.ah.occupancy",
+                    "menu_item.dandelion_auctions.listings.description.occupancy",
                     Component.literal( Integer.toString(playersOccupancy) ).withStyle(OCCUPANCY_STYLE),
                     Component.literal(maximum).withStyle(OCCUPANCY_STYLE)
                 )
             );
             lore.add(
-                new Translation("dandelion_auctions.ah.listings.view_description")
+                new Translation("menu_item.dandelion_auctions.listings.description.view")
             );
 
             listingsStack = new MenuItemBuilder(Items.CAULDRON)
-                .name( new Translation("dandelion_auctions.ah.listings") )
+                .name( new Translation("menu_item.dandelion_auctions.listings") )
                 .translationsLore(lore)
                 .build()
             ;
