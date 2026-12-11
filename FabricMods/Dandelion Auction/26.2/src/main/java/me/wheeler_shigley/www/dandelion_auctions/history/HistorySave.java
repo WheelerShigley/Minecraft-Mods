@@ -11,7 +11,11 @@ public class HistorySave implements Codec<History, PlayersHistory> {
 
     @Override
     public History getDefaultCodec() {
-        return getEmptyData();
+        History defaultCodec = new History();
+        defaultCodec.setData(
+            PlayersHistory.getDefault()
+        );
+        return defaultCodec;
     }
 
     @Override

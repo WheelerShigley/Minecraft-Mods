@@ -15,12 +15,7 @@ public class ConfigurationSave implements Codec<Configuration, ConfigurationData
     public Configuration getDefaultCodec() {
         Configuration configuration = new Configuration();
         configuration.setData(
-            new ConfigurationData(
-                7,
-                3,
-                Identifier.fromNamespaceAndPath("namespace", "path"),
-                true
-            )
+            ConfigurationData.getDefault()
         );
         return configuration;
     }

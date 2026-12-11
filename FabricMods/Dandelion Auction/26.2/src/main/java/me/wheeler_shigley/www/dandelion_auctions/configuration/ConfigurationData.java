@@ -8,8 +8,7 @@ public record ConfigurationData(
     Identifier DEFAULT_CURRENCY,
     boolean LOGGING_ENABLED
 ) {
-    //TODO: use + integrate
-    public ConfigurationData getDefault() {
+    public static ConfigurationData getDefault() {
         return new ConfigurationData(
             7,
             3,

@@ -26,6 +26,10 @@ public class AuctionHouseData {
         AuctionHouseData.server = server;
     }
 
+    public static AuctionHouseData getDefault() {
+        return new AuctionHouseData();
+    }
+
     public boolean wouldAccept(AuctionInteraction interaction) {
         UUID interactionOwnerIdentifier = interaction.getActor().getUUID();
         ServerPlayer player = PlayerHelper.getServerPlayer(interactionOwnerIdentifier, server);

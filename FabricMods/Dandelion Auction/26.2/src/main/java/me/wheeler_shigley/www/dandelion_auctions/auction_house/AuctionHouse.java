@@ -23,7 +23,7 @@ import static me.wheeler_shigley.www.dandelion_auctions.DandelionAuctions.*;
 import static me.wheeler_shigley.www.dandelion_auctions.api.MessageHelper.*;
 
 public class AuctionHouse implements Savable<AuctionHouseData> {
-    private AuctionHouseData data = new AuctionHouseData();
+    private AuctionHouseData data = AuctionHouseData.getDefault();
 
     public List<AuctionHouseItem> getActiveItems() {
         return data.ACTIVE_LISTINGS;

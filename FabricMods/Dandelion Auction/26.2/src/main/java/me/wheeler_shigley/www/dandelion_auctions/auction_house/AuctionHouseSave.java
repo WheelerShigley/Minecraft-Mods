@@ -21,7 +21,11 @@ public class AuctionHouseSave implements Codec<AuctionHouse, AuctionHouseData> {
 
     @Override
     public AuctionHouse getDefaultCodec() {
-        return getEmptyData();
+        AuctionHouse defaultCodec = new AuctionHouse();
+        defaultCodec.setData(
+            AuctionHouseData.getDefault()
+        );
+        return defaultCodec;
     }
 
     @Override

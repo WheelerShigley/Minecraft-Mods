@@ -11,6 +11,10 @@ import java.util.UUID;
 public class PlayersHistory {
     private final Map<UUID, PlayerHistory> playersHistory = new HashMap<>();
 
+    public static PlayersHistory getDefault() {
+        return new PlayersHistory();
+    }
+
     public @Nullable PlayerHistory get(UUID identifier) {
         return this.playersHistory.get(identifier);
     }

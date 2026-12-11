@@ -28,6 +28,8 @@ public class DandelionAuctions implements ModInitializer {
 	 ** sounds (?)
 	 ** iterate version -> 0.6.0 (a)
 	 *
+	 * Currencies should inherit their configured color (name) in listings (lore)
+	 *
 	 * Sorting by
 	 *     + recency (listing date)
 	 *     + price high-to-low
