@@ -5,12 +5,20 @@ import me.wheeler_shigley.www.dandelion_auctions.command.AuctionHouseCommand;
 import me.wheeler_shigley.www.dandelion_auctions.compatibilities.*;
 import me.wheeler_shigley.www.dandelion_auctions.events.ServerLifeCycleListeners;
 import net.fabricmc.api.ModInitializer;
+import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.TextColor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class DandelionAuctions implements ModInitializer {
 	public static final String MOD_ID;
 	public static final Logger LOGGER;
+
+	public static final Style
+		PRICE_STYLE,
+		NAME_STYLE, LORE_STYLE,
+		SEPERATOR_STYLE
+	;
 
 	public static final Compatibility LUCK_PERMS_COMPATIBILITY;
 	public static final Compatibility COMMON_ECONOMY_API_COMPATIBILITY;
@@ -60,6 +68,11 @@ public class DandelionAuctions implements ModInitializer {
 	static {
 		MOD_ID = "dandelion_auctions";
 		LOGGER = LoggerFactory.getLogger(MOD_ID);
+
+		PRICE_STYLE = Style.EMPTY.withColor(0xFFF5BB00).withItalic(false);
+		NAME_STYLE  = Style.EMPTY.withColor(TextColor.WHITE).withItalic(true);
+		LORE_STYLE = Style.EMPTY.withColor(TextColor.GRAY ).withItalic(false);
+		SEPERATOR_STYLE = Style.EMPTY.withColor(TextColor.GRAY).withItalic(false).withStrikethrough(true);
 
 		LUCK_PERMS_COMPATIBILITY = new LuckPermsCompatibility();
 		COMMON_ECONOMY_API_COMPATIBILITY = new CommonEconomyCompatibility();

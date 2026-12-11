@@ -6,7 +6,6 @@ import me.wheeler_shigley.www.dandelion_auctions.api.helper.PermissionHelper;
 import me.wheeler_shigley.www.dandelion_auctions.api.helper.PlayerHelper;
 import me.wheeler_shigley.www.dandelion_auctions.menu.MenuItemBuilder;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.item.ItemStack;
@@ -17,9 +16,10 @@ import java.time.Instant;
 import java.util.*;
 import java.util.List;
 
-public class AuctionHouseItem {
-    private static final Style PRICE_STYLE, NAME_STYLE;
+import static me.wheeler_shigley.www.dandelion_auctions.DandelionAuctions.PRICE_STYLE;
+import static me.wheeler_shigley.www.dandelion_auctions.DandelionAuctions.NAME_STYLE;
 
+public class AuctionHouseItem {
     private final ItemStack stack;
     private final UUID owner;
     private final Instant expiryTime;
@@ -118,10 +118,5 @@ public class AuctionHouseItem {
         );
 
         return (alpha << 24) | (red << 16) | (green << 8) | (blue);
-    }
-
-    static {
-        PRICE_STYLE = Style.EMPTY.withColor(0xFFF5BB00).withItalic(false);
-        NAME_STYLE  = Style.EMPTY.withColor(TextColor.WHITE).withItalic(true);
     }
 }

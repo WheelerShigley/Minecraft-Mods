@@ -4,7 +4,6 @@ import me.wheeler_shigley.www.dandelion_auctions.api.Translation;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
-import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -15,18 +14,23 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Objects;
 
-public class MenuItemBuilder {
-    private static final Style NAME_STYLE, LORE_STYLE, SEPERATOR_STYLE;
+import static me.wheeler_shigley.www.dandelion_auctions.DandelionAuctions.NAME_STYLE;
+import static me.wheeler_shigley.www.dandelion_auctions.DandelionAuctions.LORE_STYLE;
+import static me.wheeler_shigley.www.dandelion_auctions.DandelionAuctions.SEPERATOR_STYLE;
 
+public class MenuItemBuilder {
     private ItemStack menuItem;
-    private Style forcedStyle = null;
 
     public MenuItemBuilder(ItemStack itemStack) {
         menuItem = Objects.requireNonNullElse(itemStack, ItemStack.EMPTY);
         sanitize();
     }
     public MenuItemBuilder(Item item) {
-        menuItem = Objects.requireNonNullElse(new ItemStack(item), ItemStack.EMPTY);
+        if(item == null) {
+            menuItem = ItemStack.EMPTY;
+        } else {
+            menuItem = new ItemStack(item);
+        }
         sanitize();
     }
 
@@ -118,11 +122,5 @@ public class MenuItemBuilder {
             new ItemLore(newComponents)
         );
         return this;
-    }
-
-    static {
-        NAME_STYLE = Style.EMPTY.withColor(TextColor.WHITE).withItalic(false);
-        LORE_STYLE = Style.EMPTY.withColor(TextColor.GRAY ).withItalic(false);
-        SEPERATOR_STYLE = Style.EMPTY.withColor(TextColor.GRAY).withItalic(false).withStrikethrough(true);
     }
 }

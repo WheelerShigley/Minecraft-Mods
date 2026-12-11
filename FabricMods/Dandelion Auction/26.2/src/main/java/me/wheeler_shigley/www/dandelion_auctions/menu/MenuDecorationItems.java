@@ -3,10 +3,11 @@ package me.wheeler_shigley.www.dandelion_auctions.menu;
 import eu.pb4.common.economy.api.CommonEconomy;
 import eu.pb4.common.economy.api.EconomyCurrency;
 import me.wheeler_shigley.www.dandelion_auctions.api.Translation;
+import me.wheeler_shigley.www.dandelion_auctions.api.helper.PermissionHelper;
+import me.wheeler_shigley.www.dandelion_auctions.auction_house.AuctionHouseSave;
 import me.wheeler_shigley.www.dandelion_auctions.history.HistorySave;
 import me.wheeler_shigley.www.dandelion_auctions.history.PlayerHistory;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.item.ItemStack;
@@ -17,10 +18,11 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.UUID;
 
-public class MenuItems {
-    private static final Style PRICE_STYLE;
+import static me.wheeler_shigley.www.dandelion_auctions.DandelionAuctions.NAME_STYLE;
+import static me.wheeler_shigley.www.dandelion_auctions.DandelionAuctions.PRICE_STYLE;
 
-    public static ItemStack getHistoryMenuItem(
+public class MenuDecorationItems {
+    public static ItemStack history(
         @NotNull UUID playerIdentifier,
         @NotNull MinecraftServer server
     ) {
@@ -67,7 +69,28 @@ public class MenuItems {
         ;
     }
 
-    static {
-        PRICE_STYLE = Style.EMPTY.withColor(TextColor.GOLD).withItalic(false);
+    public static ItemStack myListings(
+        @NotNull UUID playerIdentifier
+    ) {
+        int playersOccupancy = AuctionHouseSave.getListingCountOf(playerIdentifier);
+
+        List<Translation> lore = new LinkedList<>();
+        String maximum = Integer.toString( PermissionHelper.getMaximumListingCount(playerIdentifier) );
+        lore.add(
+            new Translation(
+                "menu_item.dandelion_auctions.listings.description.occupancy",
+                Component.literal( Integer.toString(playersOccupancy) ).withStyle(NAME_STYLE),
+                Component.literal(maximum).withStyle(NAME_STYLE)
+            )
+        );
+        lore.add(
+            new Translation("menu_item.dandelion_auctions.listings.description.view")
+        );
+
+        return new MenuItemBuilder(Items.CAULDRON)
+            .name( new Translation("menu_item.dandelion_auctions.listings") )
+            .translationsLore(lore)
+            .build()
+        ;
     }
 }

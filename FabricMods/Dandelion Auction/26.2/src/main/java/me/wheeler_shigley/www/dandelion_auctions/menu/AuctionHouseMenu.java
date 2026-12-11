@@ -3,30 +3,21 @@ package me.wheeler_shigley.www.dandelion_auctions.menu;
 import eu.pb4.sgui.api.ClickType;
 import eu.pb4.sgui.api.elements.GuiElement;
 import eu.pb4.sgui.api.elements.GuiElementBuilder;
-import me.wheeler_shigley.www.dandelion_auctions.api.Translation;
-import me.wheeler_shigley.www.dandelion_auctions.api.helper.PermissionHelper;
 import me.wheeler_shigley.www.dandelion_auctions.auction_house.AuctionHouseItem;
 import me.wheeler_shigley.www.dandelion_auctions.auction_house.AuctionHouseSave;
 import me.wheeler_shigley.www.dandelion_auctions.auction_house.AuctionInteraction;
-import me.wheeler_shigley.www.dandelion_auctions.history.HistorySave;
-import me.wheeler_shigley.www.dandelion_auctions.history.PlayerHistory;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.Style;
-import net.minecraft.network.chat.TextColor;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.LinkedList;
 import java.util.List;
+import java.util.UUID;
 
-import static me.wheeler_shigley.www.dandelion_auctions.menu.MenuItems.getHistoryMenuItem;
+import static me.wheeler_shigley.www.dandelion_auctions.menu.MenuDecorationItems.history;
+import static me.wheeler_shigley.www.dandelion_auctions.menu.MenuDecorationItems.myListings;
 
 public class AuctionHouseMenu extends PaginatedSimpleGui {
-    private static final Style OCCUPANCY_STYLE;
-
     public MinecraftServer server;
 
     public AuctionHouseMenu(ServerPlayer player) {
@@ -46,39 +37,18 @@ public class AuctionHouseMenu extends PaginatedSimpleGui {
     }
 
     public void setHeader() {
+        UUID playerIdentifier = player.getUUID();
+
         setSlot(
             0,
-            getHistoryMenuItem( player.getUUID(), player.level().getServer() )
+            history( playerIdentifier, player.level().getServer() )
         );
 
-        //TODO: abstract to MenuItems.java
-        ItemStack listingsStack; {
-            int playersOccupancy = AuctionHouseSave.getListingCountOf( player.getUUID() );
-
-            List<Translation> lore = new LinkedList<>();
-            String maximum = Integer.toString(  PermissionHelper.getMaximumListingCount( player.getUUID() )  );
-            lore.add(
-                new Translation(
-                    "menu_item.dandelion_auctions.listings.description.occupancy",
-                    Component.literal( Integer.toString(playersOccupancy) ).withStyle(OCCUPANCY_STYLE),
-                    Component.literal(maximum).withStyle(OCCUPANCY_STYLE)
-                )
-            );
-            lore.add(
-                new Translation("menu_item.dandelion_auctions.listings.description.view")
-            );
-
-            listingsStack = new MenuItemBuilder(Items.CAULDRON)
-                .name( new Translation("menu_item.dandelion_auctions.listings") )
-                .translationsLore(lore)
-                .build()
-            ;
-        }
         GuiElement.ClickCallback listingsCallback = (_, _, _, _) -> {
             OwnedListingsMenu menu = new OwnedListingsMenu(player, true, this);
             menu.open();
         };
-        setSlot(WIDTH -1, listingsStack, listingsCallback);
+        setSlot(WIDTH -1, myListings(playerIdentifier), listingsCallback);
     }
 
     public void setBody() {
@@ -93,12 +63,15 @@ public class AuctionHouseMenu extends PaginatedSimpleGui {
                 item = items.get(index);
             }
 
-            setSlot( slot_index++, getElement(item) );
+            GuiElement element = getElement(item);
+            if(element != null) {
+                setSlot(slot_index++, element);
+            }
         }
     }
     private GuiElement getElement(@Nullable AuctionHouseItem item) {
         if(item == null) {
-            return FILLER;
+            return null;
         }
 
         ItemStack sanitizedStack = item.toSanitizedItemStack(server);
@@ -129,13 +102,5 @@ public class AuctionHouseMenu extends PaginatedSimpleGui {
             ( (double)AuctionHouseSave.INSTANCE.getInstanceData().getActiveItems().size() )
             / ( (double)BODY_LENGTH )
         );
-    }
-
-    static {
-        OCCUPANCY_STYLE = Style.EMPTY
-            .withColor(TextColor.WHITE)
-            .withItalic(false)
-            .withBold(true)
-        ;
     }
 }
