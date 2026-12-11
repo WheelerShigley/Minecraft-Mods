@@ -24,7 +24,6 @@ public class DandelionAuctions implements ModInitializer {
 	public static final Compatibility COMMON_ECONOMY_API_COMPATIBILITY;
 
 	/* TODO
-	 ** reload for configuration re-reads
 	 ** sounds (?)
 	 ** iterate version -> 0.6.0 (a)
 	 *

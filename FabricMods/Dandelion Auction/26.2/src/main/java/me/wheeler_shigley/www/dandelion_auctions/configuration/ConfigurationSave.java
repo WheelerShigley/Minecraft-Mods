@@ -11,6 +11,10 @@ public class ConfigurationSave implements Codec<Configuration, ConfigurationData
     public static final ConfigurationSave INSTANCE = new ConfigurationSave();
     public static Configuration DATA = INSTANCE.load(null);
 
+    public static void reload() {
+        DATA = INSTANCE.load(null);
+    }
+
     @Override
     public Configuration getDefaultCodec() {
         Configuration configuration = new Configuration();

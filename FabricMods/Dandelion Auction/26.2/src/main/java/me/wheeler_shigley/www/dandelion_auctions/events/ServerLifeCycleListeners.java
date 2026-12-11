@@ -13,6 +13,15 @@ public class ServerLifeCycleListeners {
         ServerLifecycleEvents.SERVER_STARTED.register(AuctionHouseSave::initialize);
         ServerLifecycleEvents.SERVER_STARTED.register(AuctionHouseData::initialize);
 
+        ServerLifecycleEvents.END_DATA_PACK_RELOAD.register(
+            (_, _, success) -> {
+                if(!success) {
+                    return;
+                }
+                ConfigurationSave.reload();
+            }
+        );
+
         ServerLifecycleEvents.AFTER_SAVE.register(ServerLifeCycleListeners::save);
         ServerLifecycleEvents.SERVER_STOPPING.register(ServerLifeCycleListeners::save);
 
