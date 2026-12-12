@@ -18,8 +18,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.UUID;
 
-import static me.wheeler_shigley.www.dandelion_auctions.DandelionAuctions.NAME_STYLE;
-import static me.wheeler_shigley.www.dandelion_auctions.DandelionAuctions.PRICE_STYLE;
+import static me.wheeler_shigley.www.dandelion_auctions.DandelionAuctions.*;
 
 public class MenuDecorationItems {
     public static ItemStack history(
@@ -79,8 +78,8 @@ public class MenuDecorationItems {
         lore.add(
             new Translation(
                 "menu_item.dandelion_auctions.listings.description.occupancy",
-                Component.literal( Integer.toString(playersOccupancy) ).withStyle(NAME_STYLE),
-                Component.literal(maximum).withStyle(NAME_STYLE)
+                Component.literal( Integer.toString(playersOccupancy) ).withStyle(TITLE_STYLE),
+                Component.literal(maximum).withStyle(TITLE_STYLE)
             )
         );
         lore.add(

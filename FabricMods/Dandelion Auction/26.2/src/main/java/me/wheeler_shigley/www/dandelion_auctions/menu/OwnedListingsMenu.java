@@ -14,7 +14,7 @@ import java.util.List;
 public class OwnedListingsMenu extends PaginatedSimpleGui {
     public OwnedListingsMenu(ServerPlayer player, boolean setsBody, DandelionAuctionMenu parent) {
         super(
-            "dandelion_auctions.own.title",
+            "menu_item.dandelion_auctions.my_listings.title",
             player,
             setsBody,
             parent
@@ -25,7 +25,7 @@ public class OwnedListingsMenu extends PaginatedSimpleGui {
     public void setHeader() {
         ItemStack backStack = new MenuItemBuilder(Items.ARROW)
             .name(
-                new Translation("dandelion_auctions.own.back")
+                new Translation("menu_item.dandelion_auctions.back")
             )
             .build()
         ;

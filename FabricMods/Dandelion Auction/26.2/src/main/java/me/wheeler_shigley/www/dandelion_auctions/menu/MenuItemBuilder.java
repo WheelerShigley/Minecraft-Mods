@@ -61,7 +61,7 @@ public class MenuItemBuilder {
     }
 
     public MenuItemBuilder name(Translation translation) {
-        return name(translation, NAME_STYLE);
+        return name(translation, TITLE_STYLE);
     }
     public MenuItemBuilder name(Translation translation, Style style) {
         translation.withStyle(style);
