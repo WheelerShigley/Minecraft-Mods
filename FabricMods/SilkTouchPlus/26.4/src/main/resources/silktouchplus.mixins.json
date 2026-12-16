@@ -1,0 +1,15 @@
+{
+	"required": true,
+	"package": "me.wheelershigley.www.silktouchplus.mixins",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"DataPlacePermissionMixin",
+		"DropBlockItemsMixin",
+		"InfestedBlocksMixin",
+		"OminousVaultPlacementMixin",
+		"SpawnerBlockMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

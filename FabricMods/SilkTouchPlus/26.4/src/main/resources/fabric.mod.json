@@ -1,0 +1,24 @@
+{
+	"schemaVersion": 1,
+	"id": "silktouch-plus",
+	"version": "${version}",
+	"name": "SilkTouch+",
+	"description": "Makes many un-obtain-ables configurably silk-touch-able!",
+	"authors": ["Wheeler-Shigley"],
+	"icon": "assets/silktouchplus/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"me.wheelershigley.www.silktouchplus.SilkTouchPlus"
+		]
+	},
+	"mixins": [
+		"silktouchplus.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": ">=26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
