@@ -23,7 +23,18 @@ public class Definitions implements Savable< List<Definition> > {
     }
 
     public boolean add(Definition definition) {
+        if( DEFINITIONS.contains(definition) ) {
+            return false;
+        }
         return DEFINITIONS.add(definition);
+    }
+    public boolean add(String name) {
+        for(Definition definition : DEFINITIONS) {
+            if( definition.getName().equals(name) ) {
+                return false;
+            }
+        }
+        return DEFINITIONS.add( new Definition(name) );
     }
     public boolean remove(Definition definition) {
         return DEFINITIONS.remove(definition);

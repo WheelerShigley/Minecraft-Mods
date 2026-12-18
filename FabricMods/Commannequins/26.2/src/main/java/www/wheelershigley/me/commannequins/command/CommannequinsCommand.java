@@ -25,11 +25,12 @@ public class CommannequinsCommand {
 
     private static final Command<CommandSourceStack> ADD_COMMAND = (source) -> {
         final String _NAME = StringArgumentType.getString(source, NAME);
-        boolean success = DefinitionsSave.INSTANCE.getInstanceData().add( new Definition(_NAME) );
+        boolean success = DefinitionsSave.INSTANCE.getInstanceData().add(_NAME);
 
         ServerPlayer player = source.getSource().getPlayer();
         if(!success) {
             sendErrorMessage(player, "message.commannequins.duplicate");
+            return 0;
         }
         sendMessage(player, "message.commannequins.added", _NAME);
         DefinitionsSave.INSTANCE.save();
