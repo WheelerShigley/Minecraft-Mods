@@ -1,0 +1,10 @@
+{
+  "message.commannequins.added": "Added definition \"%1$s\".",
+  "message.commannequins.duplicate": "Duplicate name, could not add.",
+
+  "message.commannequins.not_found": "Failed to find entry.",
+  "message.commannequins.found": "%1$s",
+
+  "message.commannequins.empty": "No commannequins defined.",
+  "message.commannequins.list": "%1$s"
+}

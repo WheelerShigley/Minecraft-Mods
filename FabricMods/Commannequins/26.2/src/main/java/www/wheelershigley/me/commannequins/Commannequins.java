@@ -6,15 +6,18 @@ import net.minecraft.resources.Identifier;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import www.wheelershigley.me.commannequins.command.CommannequinsCommand;
+import www.wheelershigley.me.commannequins.data.Definitions;
 
 public class Commannequins implements ModInitializer {
 	public static final String MOD_ID = "commannequins";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
+	public static final transient Definitions DEFINITIONS = new Definitions();
+
 	/* # TODO
 	 * ## Command(s)
-	 * commannequins add <name>
-	 * commannequins get <name>
+	 * persistent definitions (codec)
 	 * commannequins modify <name> set-skin <uuid?: profile-identifier>
 	 * commannequins modify <name> set-name <string: name>
 	 * commannequins modify <name> push-command <string: command>
@@ -29,13 +32,16 @@ public class Commannequins implements ModInitializer {
 	 * Reload
 	 * Initializer(s)
 	 *
+	 * ## Dependancies
+	 * Polymer Language (ResourcePackUtils) (Optional Dependancy)
+	 *
 	 * ## Documentation
 	 * ?
 	 */
 	@Override
 	public void onInitialize() {
 		// Command Registration
-
+		CommannequinsCommand.register();
 		// Listeners
 
 	}

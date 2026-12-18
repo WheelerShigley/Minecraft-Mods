@@ -1,0 +1,92 @@
+package www.wheelershigley.me.commannequins.command;
+
+import com.mojang.brigadier.Command;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.server.level.ServerPlayer;
+import www.wheelershigley.me.commannequins.Commannequins;
+import www.wheelershigley.me.commannequins.data.Definition;
+
+import static www.wheelershigley.me.commannequins.helper.MessageHelper.*;
+
+public class CommannequinsCommand {
+    private static final String
+        ROOT = Commannequins.MOD_ID,
+        ADD = "add",
+        GET = "get",
+        LIST = "list",
+        NAME = "name"
+    ;
+
+    private static final Command<CommandSourceStack> ADD_COMMAND = (source) -> {
+        final String _NAME = StringArgumentType.getString(source, NAME);
+        boolean success = Commannequins.DEFINITIONS.add( new Definition(_NAME) );
+
+        ServerPlayer player = source.getSource().getPlayer();
+        if(!success) {
+            sendErrorMessage(player, "message.commannequins.duplicate");
+        }
+        sendMessage(player, "message.commannequins.added", _NAME);
+        return 0;
+    };
+    private static final Command<CommandSourceStack> GET_COMMAND = (source) -> {
+        final String _NAME = StringArgumentType.getString(source, NAME);
+        final Definition DEFINITION = Commannequins.DEFINITIONS.getDefinition(_NAME);
+
+        ServerPlayer player = source.getSource().getPlayer();
+        if(DEFINITION == null) {
+            sendErrorMessage(player, "message.commannequins.not_found");
+        } else {
+            sendMessage(player, "message.commannequins.found", DEFINITION.toString() );
+        }
+
+        return 0;
+    };
+    private static final Command<CommandSourceStack> LIST_COMMAND = (source) -> {
+        StringBuilder stringBuilder = new StringBuilder();
+
+        int size = 0;
+        for(Definition definition : Commannequins.DEFINITIONS.getDefinitions() ) {
+            if(size != 0) {
+                stringBuilder.append("\n");
+            }
+            stringBuilder.append( definition.getName() );
+            size++;
+        }
+
+        ServerPlayer player = source.getSource().getPlayer();
+        if(stringBuilder.length() <= 0) {
+            sendMessage(player, "message.commannequins.empty");
+        } else {
+            sendMessage(player, "message.commannequins.list", stringBuilder.toString() );
+        }
+        return 0;
+    };
+
+    public static void register() {
+        CommandRegistrationCallback.EVENT.register(
+            (dispatcher, _, _) -> {
+                dispatcher.register(
+                    Commands.literal(ROOT).then(
+                        Commands.literal(ADD).then(
+                            Commands.argument(NAME, StringArgumentType.string() ).executes(ADD_COMMAND)
+                        )
+                    )
+                    .then(
+                        Commands.literal(GET).then(
+                            Commands
+                                .argument(NAME, StringArgumentType.string() )
+                                .suggests( new DefinitionNameSuggestionProvider() )
+                                .executes(GET_COMMAND)
+                        )
+                    )
+                    .then(
+                        Commands.literal(LIST).executes(LIST_COMMAND)
+                    )
+                );
+            }
+        );
+    }
+}
