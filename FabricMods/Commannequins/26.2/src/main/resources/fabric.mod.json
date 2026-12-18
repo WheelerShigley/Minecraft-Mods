@@ -1,0 +1,24 @@
+{
+	"schemaVersion": 1,
+	"id": "commannequins",
+	"version": "${version}",
+	"name": "Commannequins",
+	"description": "Mannequins associated with commands, on-interaction.",
+	"authors": ["Wheeler-Shigley"],
+	"icon": "assets/commannequins/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"www.wheelershigley.me.commannequins.Commannequins"
+		]
+	},
+	"mixins": [
+		"commannequins.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": ">=26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
