@@ -5,7 +5,9 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.network.protocol.common.ServerboundResourcePackPacket;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.permissions.Permissions;
 import www.wheelershigley.me.commannequins.Commannequins;
 import www.wheelershigley.me.commannequins.data.Definition;
 import www.wheelershigley.me.commannequins.data.DefinitionsSave;
@@ -67,26 +69,33 @@ public class CommannequinsCommand {
         return 0;
     };
 
+    private static boolean isOperator(CommandSourceStack source) {
+        return source.permissions().hasPermission(Permissions.COMMANDS_ADMIN);
+    }
+
     public static void register() {
         CommandRegistrationCallback.EVENT.register(
             (dispatcher, _, _) -> {
                 dispatcher.register(
-                    Commands.literal(ROOT).then(
-                        Commands.literal(ADD).then(
-                            Commands.argument(NAME, StringArgumentType.string() ).executes(ADD_COMMAND)
+                    Commands
+                        .literal(ROOT)
+                        .requires(CommannequinsCommand::isOperator)
+                        .then(
+                            Commands.literal(ADD).then(
+                                Commands.argument(NAME, StringArgumentType.string() ).executes(ADD_COMMAND)
+                            )
                         )
-                    )
-                    .then(
-                        Commands.literal(GET).then(
-                            Commands
-                                .argument(NAME, StringArgumentType.string() )
-                                .suggests( new DefinitionNameSuggestionProvider() )
-                                .executes(GET_COMMAND)
+                        .then(
+                            Commands.literal(GET).then(
+                                Commands
+                                    .argument(NAME, StringArgumentType.string() )
+                                    .suggests( new DefinitionNameSuggestionProvider() )
+                                    .executes(GET_COMMAND)
+                            )
                         )
-                    )
-                    .then(
-                        Commands.literal(LIST).executes(LIST_COMMAND)
-                    )
+                        .then(
+                            Commands.literal(LIST).executes(LIST_COMMAND)
+                        )
                 );
             }
         );
