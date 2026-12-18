@@ -5,13 +5,10 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Definitions {
+public class Definitions implements Savable< List<Definition> > {
     private final List<Definition> DEFINITIONS = new ArrayList<>();
 
     public Definitions() {}
-    public Definitions(List<Definition> definitions) {
-        DEFINITIONS.addAll(definitions);
-    }
 
     public List<Definition> getDefinitions() {
         return DEFINITIONS;
@@ -30,5 +27,16 @@ public class Definitions {
     }
     public boolean remove(Definition definition) {
         return DEFINITIONS.remove(definition);
+    }
+
+    @Override
+    public List<Definition> getData() {
+        return DEFINITIONS;
+    }
+
+    @Override
+    public void setData(List<Definition> data) {
+        this.DEFINITIONS.clear();
+        this.DEFINITIONS.addAll(data);
     }
 }

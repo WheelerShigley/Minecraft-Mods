@@ -36,7 +36,7 @@ public class Definition {
 
         int size = 0;
         for(String command : COMMANDS) {
-            stringBuilder.append("\n").append(command);
+            stringBuilder.append("\n    ").append(command);
             size++;
         }
         if(0 < size) {

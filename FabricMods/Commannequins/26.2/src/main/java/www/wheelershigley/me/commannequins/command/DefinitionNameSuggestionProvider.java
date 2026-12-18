@@ -8,6 +8,7 @@ import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import net.minecraft.commands.CommandSourceStack;
 import www.wheelershigley.me.commannequins.Commannequins;
 import www.wheelershigley.me.commannequins.data.Definition;
+import www.wheelershigley.me.commannequins.data.DefinitionsSave;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -17,7 +18,7 @@ public class DefinitionNameSuggestionProvider implements SuggestionProvider<Comm
         CommandContext<CommandSourceStack> context,
         SuggestionsBuilder builder
     ) throws CommandSyntaxException {
-        for(Definition definition : Commannequins.DEFINITIONS.getDefinitions() ) {
+        for(Definition definition : DefinitionsSave.INSTANCE.getInstanceData().getDefinitions() ) {
             builder.suggest( definition.getName() );
         }
         return builder.buildFuture();

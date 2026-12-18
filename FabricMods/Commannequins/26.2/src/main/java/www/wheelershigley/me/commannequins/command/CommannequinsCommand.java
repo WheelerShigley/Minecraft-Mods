@@ -8,6 +8,7 @@ import net.minecraft.commands.Commands;
 import net.minecraft.server.level.ServerPlayer;
 import www.wheelershigley.me.commannequins.Commannequins;
 import www.wheelershigley.me.commannequins.data.Definition;
+import www.wheelershigley.me.commannequins.data.DefinitionsSave;
 
 import static www.wheelershigley.me.commannequins.helper.MessageHelper.*;
 
@@ -22,18 +23,19 @@ public class CommannequinsCommand {
 
     private static final Command<CommandSourceStack> ADD_COMMAND = (source) -> {
         final String _NAME = StringArgumentType.getString(source, NAME);
-        boolean success = Commannequins.DEFINITIONS.add( new Definition(_NAME) );
+        boolean success = DefinitionsSave.INSTANCE.getInstanceData().add( new Definition(_NAME) );
 
         ServerPlayer player = source.getSource().getPlayer();
         if(!success) {
             sendErrorMessage(player, "message.commannequins.duplicate");
         }
         sendMessage(player, "message.commannequins.added", _NAME);
+        DefinitionsSave.INSTANCE.save();
         return 0;
     };
     private static final Command<CommandSourceStack> GET_COMMAND = (source) -> {
         final String _NAME = StringArgumentType.getString(source, NAME);
-        final Definition DEFINITION = Commannequins.DEFINITIONS.getDefinition(_NAME);
+        final Definition DEFINITION = DefinitionsSave.INSTANCE.getInstanceData().getDefinition(_NAME);
 
         ServerPlayer player = source.getSource().getPlayer();
         if(DEFINITION == null) {
@@ -48,7 +50,7 @@ public class CommannequinsCommand {
         StringBuilder stringBuilder = new StringBuilder();
 
         int size = 0;
-        for(Definition definition : Commannequins.DEFINITIONS.getDefinitions() ) {
+        for(Definition definition : DefinitionsSave.INSTANCE.getInstanceData().getDefinitions() ) {
             if(size != 0) {
                 stringBuilder.append("\n");
             }
