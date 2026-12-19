@@ -14,24 +14,21 @@ public class Commannequins implements ModInitializer {
 	public static final String MOD_ID = "commannequins";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-	public static final transient Definitions DEFINITIONS = new Definitions();
-
 	/* # TODO
 	 * ## Command(s)
-	 * commannequins modify <name> set-skin <uuid?: profile-identifier>
-	 * commannequins modify <name> set-name <string: name>
 	 * commannequins modify <name> push-command <string: command>
 	 * commannequins modify <name> pop-command
 	 * commannequins modify <name> clear
 	 * commannequins summon <name>
+	 * ?commannequins modify <name> set-skin <uuid?: profile-identifier>
 	 *
 	 * ## Functionality
 	 * summon mannequin with custom data
 	 * on-interact with mannequin, check for custom data; attempt to apply
 	 * (execute as <interactor> run <command>)
 	 *
-	 * ## Dependancies
-	 * Polymer Language (ResourcePackUtils) (Optional Dependancy)
+	 * ## Dependencies
+	 * Polymer Language (ResourcePackUtils) (Optional Dependency)
 	 *
 	 * ## Documentation
 	 * usage in readme

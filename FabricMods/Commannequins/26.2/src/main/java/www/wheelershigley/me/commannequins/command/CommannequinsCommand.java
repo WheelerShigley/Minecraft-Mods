@@ -5,7 +5,6 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.network.protocol.common.ServerboundResourcePackPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.Permissions;
 import www.wheelershigley.me.commannequins.Commannequins;
@@ -20,7 +19,10 @@ public class CommannequinsCommand {
         ADD = "add",
         GET = "get",
         LIST = "list",
-        NAME = "name"
+        MODIFY = "modify",
+        NAME = "name",
+        SET_NAME = "set-name",
+        USERNAME = "username"
     ;
 
     private static final Command<CommandSourceStack> ADD_COMMAND = (source) -> {
@@ -69,6 +71,20 @@ public class CommannequinsCommand {
         }
         return 0;
     };
+    private static final Command<CommandSourceStack> SET_USERNAME_COMMAND = (source) -> {
+        final String _NAME = StringArgumentType.getString(source, NAME);
+        final String _USERNAME = StringArgumentType.getString(source, USERNAME);
+
+        final Definition _DEFINITION = DefinitionsSave.INSTANCE.getInstanceData().getDefinition(_NAME);
+        ServerPlayer player = source.getSource().getPlayer();
+        if(_DEFINITION == null) {
+            sendErrorMessage(player, "message.commannequins.not_found");
+            return 0;
+        }
+        _DEFINITION.setUsername(_USERNAME);
+        sendMessage(player, "message.commannequins.set_username", _NAME, _USERNAME);
+        return 0;
+    };
 
     private static boolean isOperator(CommandSourceStack source) {
         return source.permissions().hasPermission(Permissions.COMMANDS_ADMIN);
@@ -77,6 +93,8 @@ public class CommannequinsCommand {
     public static void register() {
         CommandRegistrationCallback.EVENT.register(
             (dispatcher, _, _) -> {
+                DefinitionNameSuggestionProvider namesSuggester = new DefinitionNameSuggestionProvider();
+
                 dispatcher.register(
                     Commands
                         .literal(ROOT)
@@ -90,12 +108,26 @@ public class CommannequinsCommand {
                             Commands.literal(GET).then(
                                 Commands
                                     .argument(NAME, StringArgumentType.string() )
-                                    .suggests( new DefinitionNameSuggestionProvider() )
+                                    .suggests(namesSuggester)
                                     .executes(GET_COMMAND)
                             )
                         )
                         .then(
                             Commands.literal(LIST).executes(LIST_COMMAND)
+                        )
+                        .then(
+                            Commands.literal(MODIFY).then(
+                                Commands
+                                    .argument(NAME, StringArgumentType.string() )
+                                    .suggests(namesSuggester)
+                                    .then(
+                                        Commands
+                                            .literal(SET_NAME)
+                                            .then(
+                                                Commands.argument(USERNAME, StringArgumentType.string() ).executes(SET_USERNAME_COMMAND)
+                                            )
+                                    )
+                            )
                         )
                 );
             }
