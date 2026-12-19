@@ -8,5 +8,7 @@
   "message.commannequins.empty": "No commannequins defined.",
   "message.commannequins.list": "%1$s",
 
-  "message.commannequins.set_username": "Set username of \"%1$s\" to \"%2$s\"."
+  "message.commannequins.set_username": "Set username of \"%1$s\" to \"%2$s\".",
+
+  "message.commannequins.clear": "Cleared commands of \"%1$s\"."
 }

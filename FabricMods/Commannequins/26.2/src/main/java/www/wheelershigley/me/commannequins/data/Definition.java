@@ -38,6 +38,9 @@ public class Definition {
     public String popCommand() {
         return COMMANDS.removeLast();
     }
+    public void clear() {
+        COMMANDS.clear();
+    }
 
     @Override
     public String toString() {

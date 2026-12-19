@@ -7,7 +7,6 @@ import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import www.wheelershigley.me.commannequins.command.CommannequinsCommand;
-import www.wheelershigley.me.commannequins.data.Definitions;
 import www.wheelershigley.me.commannequins.event.LifeCycleListeners;
 
 public class Commannequins implements ModInitializer {

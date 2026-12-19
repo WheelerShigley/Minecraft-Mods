@@ -22,6 +22,7 @@ public class CommannequinsCommand {
         MODIFY = "modify",
         NAME = "name",
         SET_NAME = "set-name",
+        CLEAR = "clear",
         USERNAME = "username"
     ;
 
@@ -85,6 +86,19 @@ public class CommannequinsCommand {
         sendMessage(player, "message.commannequins.set_username", _NAME, _USERNAME);
         return 0;
     };
+    private static final Command<CommandSourceStack> CLEAR_COMMAND = (source) -> {
+        final String _NAME = StringArgumentType.getString(source, NAME);
+
+        final Definition _DEFINITION = DefinitionsSave.INSTANCE.getInstanceData().getDefinition(_NAME);
+        ServerPlayer player = source.getSource().getPlayer();
+        if(_DEFINITION == null) {
+            sendErrorMessage(player, "message.commannequins.not_found");
+            return 0;
+        }
+        _DEFINITION.clear();
+        sendMessage(player, "message.commannequins.clear", _DEFINITION.getName() );
+        return 0;
+    };
 
     private static boolean isOperator(CommandSourceStack source) {
         return source.permissions().hasPermission(Permissions.COMMANDS_ADMIN);
@@ -126,6 +140,9 @@ public class CommannequinsCommand {
                                             .then(
                                                 Commands.argument(USERNAME, StringArgumentType.string() ).executes(SET_USERNAME_COMMAND)
                                             )
+                                    )
+                                    .then(
+                                        Commands.literal(CLEAR).executes(CLEAR_COMMAND)
                                     )
                             )
                         )
