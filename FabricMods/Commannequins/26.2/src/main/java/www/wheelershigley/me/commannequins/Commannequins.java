@@ -15,8 +15,6 @@ public class Commannequins implements ModInitializer {
 
 	/* # TODO
 	 * ## Command(s)
-	 * commannequins modify <name> push-command <string: command>
-	 * commannequins modify <name> pop-command
 	 * commannequins summon <name>
 	 * ?commannequins modify <name> set-skin <uuid?: profile-identifier>
 	 *

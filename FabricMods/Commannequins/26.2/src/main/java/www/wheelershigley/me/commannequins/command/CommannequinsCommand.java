@@ -27,6 +27,7 @@ public class CommannequinsCommand {
         CLEAR = "clear",
         USERNAME = "username",
         PUSH = "push",
+        POP = "pop",
         COMMAND = "command"
     ;
 
@@ -115,6 +116,19 @@ public class CommannequinsCommand {
         sendMessage(player, "message.commannequins.push_command", _COMMAND, _NAME);
         return 0;
     };
+    private static final Command<CommandSourceStack> POP_COMMAND = (source) -> {
+        final String _NAME = StringArgumentType.getString(source, NAME);
+
+        ServerPlayer player = source.getSource().getPlayer();
+        final Definition DEFINITION = getDefinition(_NAME, player);
+        if(DEFINITION == null) {
+            return 0;
+        }
+
+        DEFINITION.popCommand();
+        sendMessage(player, "message.commannequins.pop_command", _NAME);
+        return 0;
+    };
 
     private static Definition getDefinition(
         @NotNull  String name,
@@ -173,6 +187,9 @@ public class CommannequinsCommand {
                                         Commands.literal(PUSH).then(
                                             Commands.argument(COMMAND, StringArgumentType.greedyString() ).executes(PUSH_COMMAND)
                                         )
+                                    )
+                                    .then(
+                                        Commands.literal(POP).executes(POP_COMMAND)
                                     )
                                     .then(
                                         Commands.literal(CLEAR).executes(CLEAR_COMMAND)

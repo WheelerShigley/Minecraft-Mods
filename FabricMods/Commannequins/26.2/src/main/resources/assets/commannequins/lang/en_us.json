@@ -11,5 +11,6 @@
   "message.commannequins.set_username": "Set username of \"%1$s\" to \"%2$s\".",
 
   "message.commannequins.clear": "Cleared commands of \"%1$s\".",
-  "message.commannequins.push_command": "Pushed \"%1$s\" to \"%2$s\"."
+  "message.commannequins.push_command": "Pushed \"%1$s\" to \"%2$s\".",
+  "message.commannequins.pop_command": "Popped command from \"%1$s\"."
 }
