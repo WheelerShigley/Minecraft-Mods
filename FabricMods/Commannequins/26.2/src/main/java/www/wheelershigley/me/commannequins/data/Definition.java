@@ -22,6 +22,9 @@ public class Definition {
         return NAME;
     }
     public String getUsername() {
+        if(USERNAME == null) {
+            return NAME;
+        }
         return USERNAME;
     }
     public LinkedList<String> getCommands() {

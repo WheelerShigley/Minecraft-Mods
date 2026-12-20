@@ -9,6 +9,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.Permissions;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import www.wheelershigley.me.commannequins.Commannequin;
 import www.wheelershigley.me.commannequins.Commannequins;
 import www.wheelershigley.me.commannequins.data.Definition;
 import www.wheelershigley.me.commannequins.data.DefinitionsSave;
@@ -22,13 +23,14 @@ public class CommannequinsCommand {
         GET = "get",
         LIST = "list",
         MODIFY = "modify",
-        NAME = "name",
+        SUMMON = "summon",
         SET_NAME = "set-name",
         CLEAR = "clear",
-        USERNAME = "username",
         PUSH = "push",
         POP = "pop",
-        COMMAND = "command"
+        COMMAND = "command",
+        NAME = "name",
+        USERNAME = "username"
     ;
 
     private static final Command<CommandSourceStack> ADD_COMMAND = (source) -> {
@@ -129,6 +131,21 @@ public class CommannequinsCommand {
         sendMessage(player, "message.commannequins.pop_command", _NAME);
         return 0;
     };
+    private static final Command<CommandSourceStack> SUMMON_COMMAND = (source) -> {
+        final String _NAME = StringArgumentType.getString(source, NAME);
+
+        ServerPlayer player = source.getSource().getPlayer();
+        if(player == null) {
+            return 0;
+        }
+        final Definition DEFINITION = getDefinition(_NAME, player);
+        if(DEFINITION == null) {
+            return 0;
+        }
+
+        Commannequin.summon(player, DEFINITION);
+        return 0;
+    };
 
     private static Definition getDefinition(
         @NotNull  String name,
@@ -194,6 +211,14 @@ public class CommannequinsCommand {
                                     .then(
                                         Commands.literal(CLEAR).executes(CLEAR_COMMAND)
                                     )
+                            )
+                        )
+                        .then(
+                            Commands.literal(SUMMON).then(
+                                Commands
+                                    .argument(NAME, StringArgumentType.string() )
+                                    .suggests(namesSuggester)
+                                    .executes(SUMMON_COMMAND)
                             )
                         )
                 );
