@@ -7,6 +7,8 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.Permissions;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import www.wheelershigley.me.commannequins.Commannequins;
 import www.wheelershigley.me.commannequins.data.Definition;
 import www.wheelershigley.me.commannequins.data.DefinitionsSave;
@@ -23,7 +25,9 @@ public class CommannequinsCommand {
         NAME = "name",
         SET_NAME = "set-name",
         CLEAR = "clear",
-        USERNAME = "username"
+        USERNAME = "username",
+        PUSH = "push",
+        COMMAND = "command"
     ;
 
     private static final Command<CommandSourceStack> ADD_COMMAND = (source) -> {
@@ -41,15 +45,13 @@ public class CommannequinsCommand {
     };
     private static final Command<CommandSourceStack> GET_COMMAND = (source) -> {
         final String _NAME = StringArgumentType.getString(source, NAME);
-        final Definition DEFINITION = DefinitionsSave.INSTANCE.getInstanceData().getDefinition(_NAME);
 
-        ServerPlayer player = source.getSource().getPlayer();
-        if(DEFINITION == null) {
-            sendErrorMessage(player, "message.commannequins.not_found");
-        } else {
+        final ServerPlayer player = source.getSource().getPlayer();
+        final Definition DEFINITION = getDefinition(_NAME, player);
+
+        if(DEFINITION != null) {
             sendMessage(player, "message.commannequins.found", DEFINITION.toString() );
         }
-
         return 0;
     };
     private static final Command<CommandSourceStack> LIST_COMMAND = (source) -> {
@@ -76,29 +78,55 @@ public class CommannequinsCommand {
         final String _NAME = StringArgumentType.getString(source, NAME);
         final String _USERNAME = StringArgumentType.getString(source, USERNAME);
 
-        final Definition _DEFINITION = DefinitionsSave.INSTANCE.getInstanceData().getDefinition(_NAME);
         ServerPlayer player = source.getSource().getPlayer();
-        if(_DEFINITION == null) {
-            sendErrorMessage(player, "message.commannequins.not_found");
+        final Definition DEFINITION = getDefinition(_NAME, player);
+        if(DEFINITION == null) {
             return 0;
         }
-        _DEFINITION.setUsername(_USERNAME);
+
+        DEFINITION.setUsername(_USERNAME);
         sendMessage(player, "message.commannequins.set_username", _NAME, _USERNAME);
         return 0;
     };
     private static final Command<CommandSourceStack> CLEAR_COMMAND = (source) -> {
         final String _NAME = StringArgumentType.getString(source, NAME);
 
-        final Definition _DEFINITION = DefinitionsSave.INSTANCE.getInstanceData().getDefinition(_NAME);
         ServerPlayer player = source.getSource().getPlayer();
-        if(_DEFINITION == null) {
-            sendErrorMessage(player, "message.commannequins.not_found");
+        final Definition DEFINITION = getDefinition(_NAME, player);
+        if(DEFINITION == null) {
             return 0;
         }
-        _DEFINITION.clear();
-        sendMessage(player, "message.commannequins.clear", _DEFINITION.getName() );
+
+        DEFINITION.clear();
+        sendMessage(player, "message.commannequins.clear", DEFINITION.getName() );
         return 0;
     };
+    private static final Command<CommandSourceStack> PUSH_COMMAND = (source) -> {
+        final String _NAME = StringArgumentType.getString(source, NAME);
+        final String _COMMAND = StringArgumentType.getString(source, COMMAND);
+
+        ServerPlayer player = source.getSource().getPlayer();
+        final Definition DEFINITION = getDefinition(_NAME, player);
+        if(DEFINITION == null) {
+            return 0;
+        }
+
+        DEFINITION.pushCommand(_COMMAND);
+        sendMessage(player, "message.commannequins.push_command", _COMMAND, _NAME);
+        return 0;
+    };
+
+    private static Definition getDefinition(
+        @NotNull  String name,
+        @Nullable ServerPlayer player
+    ) {
+        final Definition _DEFINITION = DefinitionsSave.INSTANCE.getInstanceData().getDefinition(name);
+        if(_DEFINITION == null) {
+            sendErrorMessage(player, "message.commannequins.not_found");
+            return null;
+        }
+        return _DEFINITION;
+    }
 
     private static boolean isOperator(CommandSourceStack source) {
         return source.permissions().hasPermission(Permissions.COMMANDS_ADMIN);
@@ -140,6 +168,11 @@ public class CommannequinsCommand {
                                             .then(
                                                 Commands.argument(USERNAME, StringArgumentType.string() ).executes(SET_USERNAME_COMMAND)
                                             )
+                                    )
+                                    .then(
+                                        Commands.literal(PUSH).then(
+                                            Commands.argument(COMMAND, StringArgumentType.greedyString() ).executes(PUSH_COMMAND)
+                                        )
                                     )
                                     .then(
                                         Commands.literal(CLEAR).executes(CLEAR_COMMAND)
