@@ -13,6 +13,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
 
 import java.math.BigInteger;
 import java.time.Instant;
@@ -126,7 +127,7 @@ public class AuctionHouse implements Savable<AuctionHouseData> {
             return;
         }
 
-        ItemStack resolution = popItem(interaction);
+        ItemStack resolution = popItem(interaction, true);
         logDelisting(
             player,
             interaction.getListing(),
@@ -137,16 +138,37 @@ public class AuctionHouse implements Savable<AuctionHouseData> {
     }
 
     private ItemStack popItem(final AuctionInteraction popInteraction) {
-        AuctionHouseItem desiredItem = popInteraction.getListing();
-        for(AuctionHouseItem item : data.ACTIVE_LISTINGS) {
+        return popItem(popInteraction, false);
+    }
+    private ItemStack popItem(final AuctionInteraction popInteraction, final boolean includeExpired) {
+        ItemStack result = popItem(data.ACTIVE_LISTINGS, popInteraction);
+        if(result != null) {
+            return result;
+        }
+
+        if(includeExpired) {
+            result = popItem(data.EXPIRED_LISTINGS, popInteraction);
+        }
+        if(result != null) {
+            return result;
+        }
+
+        sendErrorMessage( popInteraction.getActor(), "message.dandelion_auctions.unknown_listing" );
+        return ItemStack.EMPTY;
+    }
+    private @Nullable ItemStack popItem(
+        final List<AuctionHouseItem> list,
+        final AuctionInteraction interaction
+    ) {
+        AuctionHouseItem desiredItem = interaction.getListing();
+        for(AuctionHouseItem item : list) {
             if( desiredItem.equals(item) ) {
                 ItemStack copy = item.getStack().copy();
-                data.ACTIVE_LISTINGS.remove(item);
+                list.remove(item);
                 return copy;
             }
         }
-        sendErrorMessage( popInteraction.getActor(), "message.dandelion_auctions.unknown_listing" );
-        return ItemStack.EMPTY;
+        return null;
     }
 
     private boolean pushItem(
