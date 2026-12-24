@@ -116,6 +116,7 @@ public class AuctionHouse implements Savable<AuctionHouseData> {
             sendAllInfoMessage(
                 players,
                 "message.dandelion_auctions.new_listing",
+                Integer.toString( item.getStack().getCount() ),
                 item.getStack().getItem().getDefaultInstance().getDisplayName().getString()
             );
 
