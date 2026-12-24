@@ -102,7 +102,7 @@ public class AuctionHouseCommand {
         final           double price
     ) {
         if(price <= 0.0) {
-            sendErrorMessage(serverPlayer, "dandelion_auctions.non_positive_price");
+            sendErrorMessage(serverPlayer, false, "dandelion_auctions.non_positive_price");
             return 1;
         }
 
@@ -147,7 +147,7 @@ public class AuctionHouseCommand {
             logNewListing(serverPlayer, interaction.getListing(), serverPlayer.level().getServer() );
             return 0;
         }
-        sendErrorMessage(serverPlayer, "message.dandelion_auctions.listing_failure");
+        sendErrorMessage(serverPlayer, false, "message.dandelion_auctions.listing_failure");
         return 1;
     }
 }

@@ -52,6 +52,8 @@ public class DandelionAuctions implements ModInitializer {
 	 *
 	 * Offline-sales tracking
 	 * Offline-sales notification, on log-in
+	 *
+	 * Discord Integration
 	 */
 
 	@Override

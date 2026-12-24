@@ -2,8 +2,8 @@ package me.wheeler_shigley.www.dandelion_auctions.api;
 
 import me.wheeler_shigley.www.dandelion_auctions.DandelionAuctions;
 import me.wheeler_shigley.www.dandelion_auctions.auction_house.AuctionHouseItem;
-import me.wheeler_shigley.www.dandelion_auctions.auction_house.AuctionInteraction;
 import me.wheeler_shigley.www.dandelion_auctions.configuration.ConfigurationSave;
+import me.wheeler_shigley.www.dandelion_auctions.configuration.NotificationType;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
@@ -13,6 +13,8 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
 
 import static me.wheeler_shigley.www.dandelion_auctions.api.helper.PlayerHelper.sendSound;
 
@@ -31,7 +33,7 @@ public class MessageHelper {
                 listing.toString(server)
             );
         }
-       return sendSuccessMessage(player, "message.dandelion_auctions.listing_success");
+       return sendSuccessMessage(player, false, "message.dandelion_auctions.listing_success");
     }
     public static boolean logPurchase(
         final @NotNull ServerPlayer player,
@@ -45,7 +47,7 @@ public class MessageHelper {
                 listing.toString(server)
             );
         }
-        return sendSuccessMessage(player, "message.dandelion_auctions.purchased_item");
+        return sendSuccessMessage(player, false, "message.dandelion_auctions.purchased_item");
     }
 
     public static boolean logDelisting(
@@ -64,43 +66,97 @@ public class MessageHelper {
         sendSound(player, SoundEvents.VAULT_DEACTIVATE);
         return sendInfoMessage(
             player,
+            false,
             "message.dandelion_auctions.delist",
             resolution.getDisplayName().getString()
         );
     }
 
-    public static boolean sendSuccessMessage(
-        @Nullable ServerPlayer player,
+    public static void sendAllSuccessMessage(
+        @NotNull List<ServerPlayer> players,
         @NotNull String translationKey,
         String... arguments
+    ) {
+        NotificationType type = ConfigurationSave.INSTANCE.getInstanceData().getData().LISTING_NOTIFICATIONS();
+        if( type.equals(NotificationType.None) ) {
+            return;
+        }
+
+        boolean overlay = type.equals(NotificationType.ActionBar);
+        for(ServerPlayer player : players) {
+            sendSuccessMessage(player, overlay, translationKey, arguments);
+        }
+    }
+    public static boolean sendSuccessMessage(
+        @Nullable ServerPlayer player,
+                  boolean overlay,
+        @NotNull  String translationKey,
+                  String... arguments
     ) {
         sendSound(player, SoundEvents.VAULT_INSERT_ITEM);
         return sendMessage(
             player,
             ( new Translation(translationKey, arguments) ).toComponent(),
-            SUCCESS_STYLE
+            SUCCESS_STYLE,
+            overlay
         );
+    }
+
+    public static void sendAllInfoMessage(
+        @NotNull List<ServerPlayer> players,
+        @NotNull String translationKey,
+        String... arguments
+    ) {
+        NotificationType type = ConfigurationSave.INSTANCE.getInstanceData().getData().LISTING_NOTIFICATIONS();
+        if( type.equals(NotificationType.None) ) {
+            return;
+        }
+
+        boolean overlay = type.equals(NotificationType.ActionBar);
+        for(ServerPlayer player : players) {
+            sendInfoMessage(player, overlay, translationKey, arguments);
+        }
     }
     public static boolean sendInfoMessage(
         @Nullable ServerPlayer player,
-        @NotNull String translationKey,
-        String... arguments
+                  boolean overlay,
+        @NotNull  String translationKey,
+                  String... arguments
     ) {
         return sendMessage(
             player,
             ( new Translation(translationKey, arguments) ).toComponent(),
-            INFO_STYLE
+            INFO_STYLE,
+            overlay
         );
+    }
+
+    public static void sendAllErrorMessage(
+        @NotNull List<ServerPlayer> players,
+        @NotNull String translationKey,
+        String... arguments
+    ) {
+        NotificationType type = ConfigurationSave.INSTANCE.getInstanceData().getData().LISTING_NOTIFICATIONS();
+        if( type.equals(NotificationType.None) ) {
+            return;
+        }
+
+        boolean overlay = type.equals(NotificationType.ActionBar);
+        for(ServerPlayer player : players) {
+            sendErrorMessage(player, overlay, translationKey, arguments);
+        }
     }
     public static boolean sendErrorMessage(
         @Nullable ServerPlayer player,
-        @NotNull String translationKey,
-        String... arguments
+                  boolean overlay,
+        @NotNull  String translationKey,
+                  String... arguments
     ) {
         return sendMessage(
             player,
             ( new Translation(translationKey, arguments) ).toComponent(),
-            ERROR_STYLE
+            ERROR_STYLE,
+            overlay
         );
     }
 
@@ -111,12 +167,13 @@ public class MessageHelper {
     private static boolean sendMessage(
         @Nullable ServerPlayer player,
         @NotNull  Component message,
-        @NotNull  Style style
+        @NotNull  Style style,
+                  boolean overlay
     ) {
         if(player == null) {
             return false;
         }
-        player.sendSystemMessage( message.copy().withStyle(style) );
+        player.sendSystemMessage( message.copy().withStyle(style), overlay );
         return true;
     }
 

@@ -42,7 +42,7 @@ public class AuctionHouseData {
             LOCKED_ACCOUNTS != null
             && LOCKED_ACCOUNTS.contains(interactionOwnerIdentifier)
         ) {
-            sendErrorMessage(player, "message.dandelion_auctions.rate_limit");
+            sendErrorMessage(player, false, "message.dandelion_auctions.rate_limit");
             return false;
         }
 
@@ -52,7 +52,7 @@ public class AuctionHouseData {
             interaction.getType().equals(AuctionInteraction.Type.LIST)
             && maximum_listing_count <= current_listing_count
         ) {
-            sendErrorMessage(player, "message.dandelion_auctions.listing_limit");
+            sendErrorMessage(player, false, "message.dandelion_auctions.listing_limit");
             return false;
         }
 
