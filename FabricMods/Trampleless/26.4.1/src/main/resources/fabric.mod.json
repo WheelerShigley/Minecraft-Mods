@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "trampleless",
+  "version": "${version}",
+  "name": "Trampleless",
+  "description": "The Feather_Falling Enchantment (on boots) prevents Farmland from being Trampled.",
+  "authors": ["Wheeler-Shigley"],
+  "icon": "assets/trampleless/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "www.wheelershigley.me.trampleless.Trampleless"
+    ]
+  },
+  "mixins": [
+    "trampleless.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": ">=0.169.5+26.4.1",
+    "minecraft": ">=26.4.1",
+    "polymer-bundled": ">=${polymer_version}"
+  }
+}
