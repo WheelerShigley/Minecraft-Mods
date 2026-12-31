@@ -41,7 +41,7 @@ public class TypeAwareBuyForOneEmeraldFactoryPriceMixin {
         TradeOffer modifiedResult = new TradeOffer(
             originalResult.getFirstBuyItem(), //Map
             new ItemStack(Items.EMERALD),
-            Integer.MAX_VALUE, //this.maxUses,
+            this.maxUses,
             this.experience,
             0.05F
         );

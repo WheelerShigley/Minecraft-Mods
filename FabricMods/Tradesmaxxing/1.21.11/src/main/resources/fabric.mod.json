@@ -1,11 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "tradesmaxxing",
-  "version": "0.2.2_1.21.11",
+  "version": "${mod_version}",
   "name": "Tradesmaxxing",
-  "description": "All merchants (including Villagers) have infinite trades!",
+  "description": "All merchants (including Villagers) may have infinite trades (configurable)!",
   "authors": ["Wheeler-Shigley"],
-  "license": "All-Rights-Reserved",
   "icon": "assets/tradesmaxxing/Emeralds.png",
   "environment": "*",
   "entrypoints": {
@@ -17,8 +16,8 @@
     "tradesmaxxing.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=0.18.2",
+    "fabricloader": ">=${loader_version}",
     "fabric": "*",
-    "minecraft": "1.21.11"
+    "minecraft": ">=${minecraft_version}"
   }
 }

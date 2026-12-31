@@ -38,7 +38,7 @@ public class SellPotionHoldingItemFactoryUseMixin {
             originalResult.getFirstBuyItem(),
             originalResult.getSecondBuyItem(),
             originalResult.getSellItem(),
-            Integer.MAX_VALUE, //this.maxUses,
+            this.maxUses,
             this.experience,
             this.priceMultiplier
         );

@@ -42,7 +42,7 @@ public class ProcessItemFactoryUseMixin {
             originalResult.getSecondBuyItem(),
             originalResult.getSellItem(),
             0,
-            Integer.MAX_VALUE, //this.maxUses,
+            this.maxUses,
             this.experience,
             this.multiplier
         );

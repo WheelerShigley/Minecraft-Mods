@@ -8,6 +8,7 @@ import net.minecraft.village.TradeOffers;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
@@ -17,6 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
     priority = 800
 )
 public class SellSuspiciousStewFactoryUseMixin {
+    @Unique private final int MAX_USES = 12;
     @Shadow @Final private int experience;
     @Shadow @Final private float multiplier;
 
@@ -36,7 +38,7 @@ public class SellSuspiciousStewFactoryUseMixin {
         TradeOffer modifiedResult = new TradeOffer(
             originalResult.getFirstBuyItem(),
             originalResult.getSellItem(),
-            Integer.MAX_VALUE, //this.maxUses,
+            this.MAX_USES,
             this.experience,
             this.multiplier
         );

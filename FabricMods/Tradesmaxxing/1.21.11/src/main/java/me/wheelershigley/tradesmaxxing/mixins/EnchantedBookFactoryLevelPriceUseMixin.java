@@ -16,6 +16,7 @@ import net.minecraft.village.TradedItem;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
@@ -27,6 +28,7 @@ import java.util.Optional;
     priority = 800
 )
 public class EnchantedBookFactoryLevelPriceUseMixin {
+    @Unique private final int MAX_USES = 12;
     @Shadow @Final private int experience;
 
     @Inject(
@@ -77,7 +79,7 @@ public class EnchantedBookFactoryLevelPriceUseMixin {
             new TradedItem(Items.EMERALD, minimum_cost),
             Optional.of( new TradedItem(Items.BOOK) ),
             maximumLevelEnchantedBook,
-            Integer.MAX_VALUE, //default of 12
+            MAX_USES,
             this.experience,
             0.2F
         );

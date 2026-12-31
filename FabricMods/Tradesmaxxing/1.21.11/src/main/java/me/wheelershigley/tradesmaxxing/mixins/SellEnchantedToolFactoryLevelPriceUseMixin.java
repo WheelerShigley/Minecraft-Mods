@@ -47,7 +47,7 @@ public class SellEnchantedToolFactoryLevelPriceUseMixin {
         TradeOffer modifiedResult = new TradeOffer(
             modifiedTradedItem,
             getEnchantedItemWithMaximumLevels( originalResult.getSellItem() ),
-            Integer.MAX_VALUE, //this.maxUses,
+            this.maxUses,
             this.experience,
             this.multiplier
         );

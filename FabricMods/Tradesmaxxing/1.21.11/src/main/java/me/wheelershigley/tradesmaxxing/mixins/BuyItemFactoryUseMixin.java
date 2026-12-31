@@ -42,7 +42,7 @@ public class BuyItemFactoryUseMixin {
         TradeOffer modifiedResult = new TradeOffer(
             this.stack,
             new ItemStack(Items.EMERALD, this.price),
-            Integer.MAX_VALUE, //this.maxUses,
+            this.maxUses,
             this.experience,
             this.multiplier
         );

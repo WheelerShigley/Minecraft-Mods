@@ -5,7 +5,6 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "BuyItemFactoryUseMixin",
-    "DemandSuppressorMixin",
     "EnchantedBookFactoryLevelPriceUseMixin",
     "ProcessItemFactoryUseMixin",
     "SellDyedArmorFactoryUseMixin",
@@ -14,7 +13,10 @@
     "SellMapFactoryUseMixin",
     "SellPotionHoldingItemFactoryUseMixin",
     "SellSuspiciousStewFactoryUseMixin",
-    "TypeAwareBuyForOneEmeraldFactoryPriceMixin"
+    "TradeOfferAccessorMixin",
+    "TypeAwareBuyForOneEmeraldFactoryPriceMixin",
+    "UnlimitedUsesMerchantEntityMixin",
+    "UnlimitedUsesServerPlayerEntityMixin"
   ],
   "injectors": {
     "defaultRequire": 1

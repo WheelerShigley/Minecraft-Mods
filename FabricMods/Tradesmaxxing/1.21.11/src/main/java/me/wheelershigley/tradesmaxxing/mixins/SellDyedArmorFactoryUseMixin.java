@@ -36,7 +36,7 @@ public class SellDyedArmorFactoryUseMixin {
         TradeOffer modifiedResult = new TradeOffer(
             originalResult.getFirstBuyItem(),
             originalResult.getSellItem(),
-            Integer.MAX_VALUE, //this.maxUses,
+            this.maxUses,
             this.experience,
             0.2F
         );

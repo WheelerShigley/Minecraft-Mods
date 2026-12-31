@@ -37,7 +37,7 @@ public class SellItemFactoryUseMixin {
         TradeOffer modifiedResult = new TradeOffer(
             originalResult.getFirstBuyItem(),
             originalResult.getSellItem(),
-            Integer.MAX_VALUE, //this.maxUses,
+            this.maxUses,
             this.experience,
             this.multiplier
         );
