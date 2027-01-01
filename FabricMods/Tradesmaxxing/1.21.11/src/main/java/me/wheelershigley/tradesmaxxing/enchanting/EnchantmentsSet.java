@@ -58,4 +58,8 @@ public class EnchantmentsSet {
     public boolean isEmpty() {
         return ENCHANTMENTS.isEmpty();
     }
+
+    public boolean contains(RegistryKey<Enchantment> key) {
+        return ENCHANTMENTS.contains(key);
+    }
 }

@@ -12,6 +12,10 @@ public class Tradesmaxxing implements ModInitializer {
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
     /* TODO
+     * Bug: swift-sneak (treasure-only) enchant in pool
+     *     This also means not including *any* empty sets (minor bug)
+     * Category Naming (EnchantmentCategory, from EnchantedBookFactoryLevelPriceUseMixin::getCategory)
+     * 
      * Shared Discounts
      * Book-Grouping(s)
      * Loop-fixes

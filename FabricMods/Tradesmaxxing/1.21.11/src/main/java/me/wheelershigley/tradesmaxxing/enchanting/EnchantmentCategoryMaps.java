@@ -3,15 +3,18 @@ package me.wheelershigley.tradesmaxxing.enchanting;
 import me.wheelershigley.tradesmaxxing.Tradesmaxxing;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.EquippableComponent;
+import net.minecraft.component.type.ItemEnchantmentsComponent;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.Enchantments;
 import net.minecraft.entity.EquipmentSlot;
+import net.minecraft.entity.passive.MerchantEntity;
 import net.minecraft.item.*;
 import net.minecraft.registry.*;
 import net.minecraft.util.math.random.Random;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.registry.entry.RegistryEntryList;
 import net.minecraft.registry.tag.ItemTags;
+import net.minecraft.village.TradeOffer;
 
 import java.util.*;
 import java.util.function.Predicate;
@@ -19,6 +22,7 @@ import java.util.function.Predicate;
 public class EnchantmentCategoryMaps {
     private static final Map<EnchantmentCategory, EnchantmentsSet> MAP;
     private static final Map< EnchantmentCategory, Predicate<Item> > CATEGORY_PREDICATES;
+    private static final RegistryKey<Enchantment> DEFAULT_KEY;
 
     public static void initialize(DynamicRegistryManager.Immutable registryManager) {
         if( !MAP.isEmpty() ) {
@@ -74,6 +78,72 @@ public class EnchantmentCategoryMaps {
         Random randomSource
     ) {
         return MAP.get(category).getRandomEnchantment(randomSource);
+    }
+    public static RegistryKey<Enchantment> getRandomOfLeast(
+        MerchantEntity entity,
+        Random randomSource
+    ) {
+        EnchantmentCategory category = CategoryHelper.getCategory( entity.getUuid() );
+        EnchantmentsSet validEnchantments = EnchantmentCategoryMaps.MAP.get(category);
+
+        Map< RegistryKey<Enchantment>, Integer > counts = new HashMap<>();
+        for(TradeOffer offer : entity.getOffers() ) {
+            ItemStack sellItem = offer.getSellItem();
+            if( !sellItem.getItem().equals(Items.ENCHANTED_BOOK) ) {
+                continue;
+            }
+
+            ItemEnchantmentsComponent enchantmentsComponent = sellItem.get(DataComponentTypes.STORED_ENCHANTMENTS);
+            if(enchantmentsComponent == null) {
+                continue;
+            }
+
+            for(RegistryEntry<Enchantment> enchantment : enchantmentsComponent.getEnchantments() ) {
+                Optional< RegistryKey<Enchantment> > optionalKey = enchantment.getKey();
+                if( optionalKey.isEmpty() ) {
+                    continue;
+                }
+
+                RegistryKey<Enchantment> key = optionalKey.get();
+                if( !validEnchantments.contains(key) ) {
+                    continue;
+                }
+
+                counts.put(
+                    key,
+                    counts.getOrDefault(key, 0) + 1
+                );
+            }
+        }
+
+        // Put in zeros so zeros count towards the minimum
+        for( RegistryKey<Enchantment> validEnchantment : EnchantmentCategoryMaps.MAP.get(category).getEnchantments() ) {
+            if( !counts.containsKey(validEnchantment) ) {
+                counts.put(validEnchantment, 0);
+            }
+        }
+
+        // Get only entries with the minimum occurrences
+        if( !counts.isEmpty() ) {
+            int min = Collections.min( counts.values() );
+            counts.entrySet().removeIf(
+                (e) -> {
+                    return e.getValue() != min;
+                }
+            );
+        }
+
+        // Should not happen, but handled here
+        if( counts.isEmpty() ) {
+            return DEFAULT_KEY;
+        }
+
+        List< RegistryKey<Enchantment> > keys = new ArrayList<>( counts.keySet() );
+        RegistryKey<Enchantment> randomKey = keys.get(  randomSource.nextInt( keys.size() )  );
+        if(randomKey == null) {
+            return DEFAULT_KEY;
+        }
+        return randomKey;
     }
 
     private static Set<EnchantmentCategory> categorize(RegistryEntryList<Item> list) {
@@ -193,5 +263,7 @@ public class EnchantmentCategoryMaps {
                 return item instanceof TridentItem;
             }
         );
+
+        DEFAULT_KEY = Enchantments.UNBREAKING;
     }
 }

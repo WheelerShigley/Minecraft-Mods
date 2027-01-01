@@ -1,5 +1,6 @@
 package me.wheelershigley.tradesmaxxing.mixins;
 
+import me.wheelershigley.tradesmaxxing.enchanting.CategoryHelper;
 import me.wheelershigley.tradesmaxxing.enchanting.EnchantmentCategory;
 import me.wheelershigley.tradesmaxxing.enchanting.EnchantmentCategoryMaps;
 import net.minecraft.component.DataComponentTypes;
@@ -7,6 +8,7 @@ import net.minecraft.component.type.ItemEnchantmentsComponent;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.Enchantments;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.passive.MerchantEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.registry.Registry;
@@ -54,14 +56,14 @@ public class EnchantedBookFactoryLevelPriceUseMixin {
         CallbackInfoReturnable<TradeOffer> cir
     ) {
         TradeOffer originalResult = cir.getReturnValue();
-        Set< RegistryEntry<Enchantment> > enchantmentEntries = getEnchantments(world, entity, random, originalResult);
+        Set< RegistryEntry<Enchantment> > validEnchantments = getEnchantments(world, entity, random, originalResult);
 
         int minimum_cost = 0;
         ItemStack maximumLevelEnchantedBook = new ItemStack(Items.ENCHANTED_BOOK); {
             ItemEnchantmentsComponent.Builder maximumEnchantmentComponentBuilder = new ItemEnchantmentsComponent.Builder(ItemEnchantmentsComponent.DEFAULT);
 
             int level = 0;
-            for(RegistryEntry<Enchantment> enchantmentEntry : enchantmentEntries) {
+            for(RegistryEntry<Enchantment> enchantmentEntry : validEnchantments) {
                 level = enchantmentEntry.value().getMaxLevel();
                 maximumEnchantmentComponentBuilder.add(enchantmentEntry, level);
 
@@ -98,8 +100,14 @@ public class EnchantedBookFactoryLevelPriceUseMixin {
     ) {
         Set< RegistryEntry<Enchantment> > result = new HashSet<>();
 
-        EnchantmentCategory category = getCategory( entity.getUuid() );
-        RegistryKey<Enchantment> randomEnchantment = EnchantmentCategoryMaps.getRandom(category, random);
+        RegistryKey<Enchantment> randomEnchantment; {
+            if(entity instanceof MerchantEntity merchantEntity) {
+                randomEnchantment = EnchantmentCategoryMaps.getRandomOfLeast(merchantEntity, random);
+            } else {
+                EnchantmentCategory category = CategoryHelper.getCategory( entity.getUuid() );
+                randomEnchantment = EnchantmentCategoryMaps.getRandom(category, random);
+            }
+        }
         Registry<Enchantment> enchantmentRegistry = world.getRegistryManager().getOrThrow(RegistryKeys.ENCHANTMENT);
         RegistryEntry<Enchantment> entry = enchantmentRegistry.getEntry( randomEnchantment.getValue() ).orElse(null);
         if(entry != null) {
@@ -124,13 +132,5 @@ public class EnchantedBookFactoryLevelPriceUseMixin {
 
         result.add(entry);
         return result;
-    }
-
-    private static EnchantmentCategory getCategory(UUID seed) {
-        EnchantmentCategory[] categories = EnchantmentCategory.values();
-        Random random = Random.create(
-            seed.getMostSignificantBits() ^ seed.getLeastSignificantBits()
-        );
-        return categories[ random.nextInt(categories.length) ];
     }
 }
