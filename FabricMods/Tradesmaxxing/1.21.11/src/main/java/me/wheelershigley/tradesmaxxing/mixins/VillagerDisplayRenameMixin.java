@@ -1,7 +1,7 @@
 package me.wheelershigley.tradesmaxxing.mixins;
 
-import me.wheelershigley.tradesmaxxing.enchanting.CategoryHelper;
 import me.wheelershigley.tradesmaxxing.enchanting.EnchantmentCategories;
+import me.wheelershigley.tradesmaxxing.enchanting.EnchantmentCategoryMaps;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.passive.MerchantEntity;
 import net.minecraft.entity.passive.VillagerEntity;
@@ -51,7 +51,10 @@ public abstract class VillagerDisplayRenameMixin extends MerchantEntity {
             return null;
         }
 
-        final EnchantmentCategories category = CategoryHelper.getCategory( this.getUuid() );
+        final EnchantmentCategories category = EnchantmentCategoryMaps.getCategory( this.getUuid() );
+        if(category == null) {
+            return null;
+        }
         return profession.value().id().copy()
             .append( Text.literal(", ") )
             .append( category.getSprite() )

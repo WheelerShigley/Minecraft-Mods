@@ -13,8 +13,6 @@ public class Tradesmaxxing implements ModInitializer {
 
     /* TODO
      * Shared Discounts
-     * Book-Grouping(s)
-     * Loop-fixes
      */
 
     @Override public void onInitialize() {

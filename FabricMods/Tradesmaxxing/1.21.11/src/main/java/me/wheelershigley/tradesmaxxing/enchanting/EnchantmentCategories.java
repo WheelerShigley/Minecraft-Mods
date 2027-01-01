@@ -4,6 +4,9 @@ import net.minecraft.text.Text;
 import net.minecraft.text.object.AtlasTextObjectContents;
 import net.minecraft.util.Atlases;
 import net.minecraft.util.Identifier;
+import net.minecraft.util.math.random.Random;
+
+import java.util.UUID;
 
 public enum EnchantmentCategories {
     Any("nether_star"),
@@ -12,6 +15,7 @@ public enum EnchantmentCategories {
     Hoe("iron_hoe"),
     Axe("iron_axe"),
     Rod("fishing_rod"),
+    Armor("iron_chestplate"),
     Helmet("iron_helmet"),
     Chestplate("iron_chestplate"),
     Leggings("iron_leggings"),

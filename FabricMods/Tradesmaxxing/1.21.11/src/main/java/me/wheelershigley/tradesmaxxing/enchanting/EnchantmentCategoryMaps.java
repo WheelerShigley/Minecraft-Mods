@@ -16,6 +16,7 @@ import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.registry.entry.RegistryEntryList;
 import net.minecraft.registry.tag.ItemTags;
 import net.minecraft.village.TradeOffer;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 import java.util.function.Predicate;
@@ -24,6 +25,8 @@ public class EnchantmentCategoryMaps {
     private static final Map<EnchantmentCategories, EnchantmentsSet> MAP;
     private static final Map<EnchantmentCategories, Predicate<Item> > CATEGORY_PREDICATES;
     private static final RegistryKey<Enchantment> DEFAULT_KEY;
+
+    private static final Map< EnchantmentCategories, List<EnchantmentCategories> > SUB_CATEGORIES;
 
     public static void initialize(DynamicRegistryManager.Immutable registryManager) {
         if( !MAP.isEmpty() ) {
@@ -53,6 +56,22 @@ public class EnchantmentCategoryMaps {
             }
         }
 
+        // Special-case(s) initialization
+        for( Map.Entry< EnchantmentCategories, List<EnchantmentCategories> > subCategory : SUB_CATEGORIES.entrySet() ) {
+            List<EnchantmentsSet> sets = new ArrayList<>();
+            for( EnchantmentCategories category : subCategory.getValue() ) {
+                sets.add(
+                    localMap.getOrDefault( category, new EnchantmentsSet() )
+                );
+            }
+
+            localMap.put(
+                subCategory.getKey(),
+                EnchantmentsSet.overlap(sets)
+            );
+        }
+
+        // Special-case: full-coverage
         EnchantmentsSet ANY = EnchantmentsSet.overlap( localMap.values() );
         for(Map.Entry<EnchantmentCategories, EnchantmentsSet> entry : localMap.entrySet() ) {
             EnchantmentsSet set = entry.getValue();
@@ -64,6 +83,22 @@ public class EnchantmentCategoryMaps {
         if( !ANY.isEmpty() ) {
             MAP.put(EnchantmentCategories.Any, ANY);
         }
+
+        // Special-case(s) decluttering
+        for( Map.Entry< EnchantmentCategories, List<EnchantmentCategories> > subCategory : SUB_CATEGORIES.entrySet() ) {
+            EnchantmentsSet overlap = MAP.get( subCategory.getKey() );
+
+            for( EnchantmentCategories category : subCategory.getValue() ) {
+                EnchantmentsSet subset = MAP.getOrDefault(category, new EnchantmentsSet() );
+                subset.removeAll(overlap);
+                if( subset.isEmpty() ) {
+                    MAP.remove(category);
+                } else {
+                    MAP.replace(category, subset);
+                }
+            }
+        }
+
 
         // edge-case that should never functionally happen
         if( !MAP.isEmpty() ) {
@@ -78,6 +113,21 @@ public class EnchantmentCategoryMaps {
         MAP.put(EnchantmentCategories.Any, ANY);
     }
 
+    public static @Nullable EnchantmentCategories getCategory(UUID seed) {
+        Set<EnchantmentCategories> categories = MAP.keySet();
+        if( categories.isEmpty() ) {
+            return null;
+        }
+
+        Random random = Random.create(
+            seed.getMostSignificantBits() ^ seed.getLeastSignificantBits()
+        );
+        Optional<EnchantmentCategories> selection = categories.stream().skip(
+            random.nextInt( categories.size() )
+        ).findFirst();
+        return selection.orElse(null);
+    }
+
     public static RegistryKey<Enchantment> getRandom(
         EnchantmentCategories category,
         Random randomSource
@@ -88,7 +138,10 @@ public class EnchantmentCategoryMaps {
         MerchantEntity entity,
         Random randomSource
     ) {
-        EnchantmentCategories category = CategoryHelper.getCategory( entity.getUuid() );
+        EnchantmentCategories category = EnchantmentCategoryMaps.getCategory( entity.getUuid() );
+        if(category == null) {
+            return DEFAULT_KEY;
+        }
         EnchantmentsSet validEnchantments = EnchantmentCategoryMaps.MAP.get(category);
 
         Map< RegistryKey<Enchantment>, Integer > counts = new HashMap<>();
@@ -270,5 +323,16 @@ public class EnchantmentCategoryMaps {
         );
 
         DEFAULT_KEY = Enchantments.UNBREAKING;
+
+        SUB_CATEGORIES = new HashMap<>();
+        SUB_CATEGORIES.put(
+            EnchantmentCategories.Armor,
+            List.of(
+                EnchantmentCategories.Helmet,
+                EnchantmentCategories.Chestplate,
+                EnchantmentCategories.Leggings,
+                EnchantmentCategories.Boots
+            )
+        );
     }
 }

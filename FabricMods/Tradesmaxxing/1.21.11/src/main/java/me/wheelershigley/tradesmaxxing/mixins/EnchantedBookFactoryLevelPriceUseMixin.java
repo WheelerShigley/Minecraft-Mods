@@ -1,6 +1,5 @@
 package me.wheelershigley.tradesmaxxing.mixins;
 
-import me.wheelershigley.tradesmaxxing.enchanting.CategoryHelper;
 import me.wheelershigley.tradesmaxxing.enchanting.EnchantmentCategories;
 import me.wheelershigley.tradesmaxxing.enchanting.EnchantmentCategoryMaps;
 import net.minecraft.component.DataComponentTypes;
@@ -103,7 +102,10 @@ public class EnchantedBookFactoryLevelPriceUseMixin {
             if(entity instanceof MerchantEntity merchantEntity) {
                 randomEnchantment = EnchantmentCategoryMaps.getRandomOfLeast(merchantEntity, random);
             } else {
-                EnchantmentCategories category = CategoryHelper.getCategory( entity.getUuid() );
+                EnchantmentCategories category = EnchantmentCategoryMaps.getCategory( entity.getUuid() );
+                if(category == null) {
+                    return result;
+                }
                 randomEnchantment = EnchantmentCategoryMaps.getRandom(category, random);
             }
         }
