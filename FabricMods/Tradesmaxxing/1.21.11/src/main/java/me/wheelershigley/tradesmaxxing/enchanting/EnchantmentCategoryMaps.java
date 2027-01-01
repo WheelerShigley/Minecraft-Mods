@@ -10,6 +10,7 @@ import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.passive.MerchantEntity;
 import net.minecraft.item.*;
 import net.minecraft.registry.*;
+import net.minecraft.registry.tag.EnchantmentTags;
 import net.minecraft.util.math.random.Random;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.registry.entry.RegistryEntryList;
@@ -36,8 +37,11 @@ public class EnchantmentCategoryMaps {
          */
         Registry<Enchantment> enchantments = registryManager.getOrThrow(RegistryKeys.ENCHANTMENT);
         for( RegistryEntry<Enchantment> entry : enchantments.getIndexedEntries() ) {
-            RegistryKey<Enchantment> key = entry.getKey().orElseThrow();
+            if( !entry.isIn(EnchantmentTags.TRADEABLE) ) {
+                continue;
+            }
 
+            RegistryKey<Enchantment> key = entry.getKey().orElseThrow();
             Enchantment enchantment = entry.value();
             RegistryEntryList<Item> supportedItems = enchantment.definition().supportedItems();
 
@@ -67,6 +71,7 @@ public class EnchantmentCategoryMaps {
         }
         Tradesmaxxing.LOGGER.warn("Enchants-Map initialized empty: something must be wrong.");
 
+        // Default Map
         ANY.add(Enchantments.UNBREAKING);
         ANY.add(Enchantments.MENDING);
         ANY.add(Enchantments.VANISHING_CURSE);
