@@ -21,15 +21,15 @@ import java.util.*;
 import java.util.function.Predicate;
 
 public class EnchantmentCategoryMaps {
-    private static final Map<EnchantmentCategory, EnchantmentsSet> MAP;
-    private static final Map< EnchantmentCategory, Predicate<Item> > CATEGORY_PREDICATES;
+    private static final Map<EnchantmentCategories, EnchantmentsSet> MAP;
+    private static final Map<EnchantmentCategories, Predicate<Item> > CATEGORY_PREDICATES;
     private static final RegistryKey<Enchantment> DEFAULT_KEY;
 
     public static void initialize(DynamicRegistryManager.Immutable registryManager) {
         if( !MAP.isEmpty() ) {
             return;
         }
-        Map<EnchantmentCategory, EnchantmentsSet> localMap = new HashMap<>();
+        Map<EnchantmentCategories, EnchantmentsSet> localMap = new HashMap<>();
 
         /*
          * Enchantment-Entry -> Items -> Categories
@@ -45,8 +45,8 @@ public class EnchantmentCategoryMaps {
             Enchantment enchantment = entry.value();
             RegistryEntryList<Item> supportedItems = enchantment.definition().supportedItems();
 
-            Set<EnchantmentCategory> categories = categorize(supportedItems);
-            for(EnchantmentCategory category : categories) {
+            Set<EnchantmentCategories> categories = categorize(supportedItems);
+            for(EnchantmentCategories category : categories) {
                 EnchantmentsSet set = localMap.getOrDefault( category, new EnchantmentsSet() );
                 set.add(key);
                 localMap.put(category, set);
@@ -54,7 +54,7 @@ public class EnchantmentCategoryMaps {
         }
 
         EnchantmentsSet ANY = EnchantmentsSet.overlap( localMap.values() );
-        for(Map.Entry<EnchantmentCategory, EnchantmentsSet> entry : localMap.entrySet() ) {
+        for(Map.Entry<EnchantmentCategories, EnchantmentsSet> entry : localMap.entrySet() ) {
             EnchantmentsSet set = entry.getValue();
             set.removeAll(ANY);
             if( !set.isEmpty() ) {
@@ -62,7 +62,7 @@ public class EnchantmentCategoryMaps {
             }
         }
         if( !ANY.isEmpty() ) {
-            MAP.put(EnchantmentCategory.Any, ANY);
+            MAP.put(EnchantmentCategories.Any, ANY);
         }
 
         // edge-case that should never functionally happen
@@ -75,11 +75,11 @@ public class EnchantmentCategoryMaps {
         ANY.add(Enchantments.UNBREAKING);
         ANY.add(Enchantments.MENDING);
         ANY.add(Enchantments.VANISHING_CURSE);
-        MAP.put(EnchantmentCategory.Any, ANY);
+        MAP.put(EnchantmentCategories.Any, ANY);
     }
 
     public static RegistryKey<Enchantment> getRandom(
-        EnchantmentCategory category,
+        EnchantmentCategories category,
         Random randomSource
     ) {
         return MAP.get(category).getRandomEnchantment(randomSource);
@@ -88,7 +88,7 @@ public class EnchantmentCategoryMaps {
         MerchantEntity entity,
         Random randomSource
     ) {
-        EnchantmentCategory category = CategoryHelper.getCategory( entity.getUuid() );
+        EnchantmentCategories category = CategoryHelper.getCategory( entity.getUuid() );
         EnchantmentsSet validEnchantments = EnchantmentCategoryMaps.MAP.get(category);
 
         Map< RegistryKey<Enchantment>, Integer > counts = new HashMap<>();
@@ -151,8 +151,8 @@ public class EnchantmentCategoryMaps {
         return randomKey;
     }
 
-    private static Set<EnchantmentCategory> categorize(RegistryEntryList<Item> list) {
-        Set<EnchantmentCategory> categories = EnumSet.noneOf(EnchantmentCategory.class);
+    private static Set<EnchantmentCategories> categorize(RegistryEntryList<Item> list) {
+        Set<EnchantmentCategories> categories = EnumSet.noneOf(EnchantmentCategories.class);
 
         for(RegistryEntry<Item> entry : list) {
             CATEGORY_PREDICATES.forEach(
@@ -165,7 +165,7 @@ public class EnchantmentCategoryMaps {
         }
 
         if( categories.isEmpty() ) {
-            categories.add(EnchantmentCategory.Any);
+            categories.add(EnchantmentCategories.Any);
         }
         return categories;
     }
@@ -175,95 +175,95 @@ public class EnchantmentCategoryMaps {
 
         CATEGORY_PREDICATES = new HashMap<>();
         CATEGORY_PREDICATES.put(
-            EnchantmentCategory.Axe,
+            EnchantmentCategories.Axe,
             (item) -> {
                 return item instanceof AxeItem;
             }
         );
         CATEGORY_PREDICATES.put(
-            EnchantmentCategory.Boots,
+            EnchantmentCategories.Boots,
             (item) -> {
                 EquippableComponent equippable = new ItemStack(item).get(DataComponentTypes.EQUIPPABLE);
                 return equippable != null && equippable.slot() == EquipmentSlot.FEET;
             }
         );
         CATEGORY_PREDICATES.put(
-            EnchantmentCategory.Bow,
+            EnchantmentCategories.Bow,
             (item) -> {
                 return item instanceof BowItem;
             }
         );
         CATEGORY_PREDICATES.put(
-            EnchantmentCategory.Chestplate,
+            EnchantmentCategories.Chestplate,
             (item) -> {
                 EquippableComponent equippable = new ItemStack(item).get(DataComponentTypes.EQUIPPABLE);
                 return equippable != null && equippable.slot() == EquipmentSlot.CHEST;
             }
         );
         CATEGORY_PREDICATES.put(
-            EnchantmentCategory.Crossbow,
+            EnchantmentCategories.Crossbow,
             (item) -> {
                 return item instanceof CrossbowItem;
             }
         );
         CATEGORY_PREDICATES.put(
-            EnchantmentCategory.Helmet,
+            EnchantmentCategories.Helmet,
             (item) -> {
                 EquippableComponent equippable = new ItemStack(item).get(DataComponentTypes.EQUIPPABLE);
                 return equippable != null && equippable.slot() == EquipmentSlot.HEAD;
             }
         );
         CATEGORY_PREDICATES.put(
-            EnchantmentCategory.Hoe,
+            EnchantmentCategories.Hoe,
             (item) -> {
                 return item instanceof HoeItem;
             }
         );
         CATEGORY_PREDICATES.put(
-            EnchantmentCategory.Leggings,
+            EnchantmentCategories.Leggings,
             (item) -> {
                 EquippableComponent equippable = new ItemStack(item).get(DataComponentTypes.EQUIPPABLE);
                 return equippable != null && equippable.slot() == EquipmentSlot.LEGS;
             }
         );
         CATEGORY_PREDICATES.put(
-            EnchantmentCategory.Mace,
+            EnchantmentCategories.Mace,
             (item) -> {
                 return item instanceof MaceItem;
             }
         );
         CATEGORY_PREDICATES.put(
-            EnchantmentCategory.Pickaxe,
+            EnchantmentCategories.Pickaxe,
             (item) -> {
                 return Registries.ITEM.getEntry(item).isIn(ItemTags.PICKAXES);
             }
         );
         CATEGORY_PREDICATES.put(
-            EnchantmentCategory.Rod,
+            EnchantmentCategories.Rod,
             (item) -> {
                 return item instanceof FishingRodItem;
             }
         );
         CATEGORY_PREDICATES.put(
-            EnchantmentCategory.Shovel,
+            EnchantmentCategories.Shovel,
             (item) -> {
                 return item instanceof ShovelItem;
             }
         );
         CATEGORY_PREDICATES.put(
-            EnchantmentCategory.Spear,
+            EnchantmentCategories.Spear,
             (item) -> {
                 return Registries.ITEM.getEntry(item).isIn(ItemTags.SPEARS);
             }
         );
         CATEGORY_PREDICATES.put(
-            EnchantmentCategory.Sword,
+            EnchantmentCategories.Sword,
             (item) -> {
                 return Registries.ITEM.getEntry(item).isIn(ItemTags.SWORDS);
             }
         );
         CATEGORY_PREDICATES.put(
-            EnchantmentCategory.Trident,
+            EnchantmentCategories.Trident,
             (item) -> {
                 return item instanceof TridentItem;
             }

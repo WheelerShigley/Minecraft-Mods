@@ -12,8 +12,6 @@ public class Tradesmaxxing implements ModInitializer {
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
     /* TODO
-     * Category Naming (EnchantmentCategory, from EnchantedBookFactoryLevelPriceUseMixin::getCategory)
-     * 
      * Shared Discounts
      * Book-Grouping(s)
      * Loop-fixes

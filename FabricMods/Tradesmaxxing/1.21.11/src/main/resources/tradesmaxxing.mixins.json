@@ -16,7 +16,8 @@
     "TradeOfferAccessorMixin",
     "TypeAwareBuyForOneEmeraldFactoryPriceMixin",
     "UnlimitedUsesMerchantEntityMixin",
-    "UnlimitedUsesServerPlayerEntityMixin"
+    "UnlimitedUsesServerPlayerEntityMixin",
+    "VillagerDisplayRenameMixin"
   ],
   "injectors": {
     "defaultRequire": 1

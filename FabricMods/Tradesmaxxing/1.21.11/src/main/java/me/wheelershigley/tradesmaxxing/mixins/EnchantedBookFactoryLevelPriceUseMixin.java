@@ -1,7 +1,7 @@
 package me.wheelershigley.tradesmaxxing.mixins;
 
 import me.wheelershigley.tradesmaxxing.enchanting.CategoryHelper;
-import me.wheelershigley.tradesmaxxing.enchanting.EnchantmentCategory;
+import me.wheelershigley.tradesmaxxing.enchanting.EnchantmentCategories;
 import me.wheelershigley.tradesmaxxing.enchanting.EnchantmentCategoryMaps;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.ItemEnchantmentsComponent;
@@ -34,7 +34,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
-import java.util.UUID;
 
 @Mixin(
     value = TradeOffers.EnchantBookFactory.class,
@@ -104,7 +103,7 @@ public class EnchantedBookFactoryLevelPriceUseMixin {
             if(entity instanceof MerchantEntity merchantEntity) {
                 randomEnchantment = EnchantmentCategoryMaps.getRandomOfLeast(merchantEntity, random);
             } else {
-                EnchantmentCategory category = CategoryHelper.getCategory( entity.getUuid() );
+                EnchantmentCategories category = CategoryHelper.getCategory( entity.getUuid() );
                 randomEnchantment = EnchantmentCategoryMaps.getRandom(category, random);
             }
         }
