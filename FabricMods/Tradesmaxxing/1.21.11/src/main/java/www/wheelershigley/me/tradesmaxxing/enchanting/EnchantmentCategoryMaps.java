@@ -1,21 +1,35 @@
-package me.wheelershigley.tradesmaxxing.enchanting;
+package www.wheelershigley.me.tradesmaxxing.enchanting;
 
-import me.wheelershigley.tradesmaxxing.Tradesmaxxing;
-import net.minecraft.component.DataComponentTypes;
-import net.minecraft.component.type.EquippableComponent;
-import net.minecraft.component.type.ItemEnchantmentsComponent;
-import net.minecraft.enchantment.Enchantment;
-import net.minecraft.enchantment.Enchantments;
-import net.minecraft.entity.EquipmentSlot;
-import net.minecraft.entity.passive.MerchantEntity;
-import net.minecraft.item.*;
-import net.minecraft.registry.*;
-import net.minecraft.registry.tag.EnchantmentTags;
-import net.minecraft.util.math.random.Random;
-import net.minecraft.registry.entry.RegistryEntry;
-import net.minecraft.registry.entry.RegistryEntryList;
-import net.minecraft.registry.tag.ItemTags;
-import net.minecraft.village.TradeOffer;
+import www.wheelershigley.me.tradesmaxxing.Tradesmaxxing;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.Registry;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.EnchantmentTags;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.npc.villager.AbstractVillager;
+import net.minecraft.world.item.AxeItem;
+import net.minecraft.world.item.BowItem;
+import net.minecraft.world.item.CrossbowItem;
+import net.minecraft.world.item.FishingRodItem;
+import net.minecraft.world.item.HoeItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.MaceItem;
+import net.minecraft.world.item.ShovelItem;
+import net.minecraft.world.item.TridentItem;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
+import net.minecraft.world.item.equipment.Equippable;
+import net.minecraft.world.item.trading.MerchantOffer;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
@@ -24,11 +38,11 @@ import java.util.function.Predicate;
 public class EnchantmentCategoryMaps {
     private static final Map<EnchantmentCategories, EnchantmentsSet> MAP;
     private static final Map<EnchantmentCategories, Predicate<Item> > CATEGORY_PREDICATES;
-    private static final RegistryKey<Enchantment> DEFAULT_KEY;
+    private static final ResourceKey<Enchantment> DEFAULT_KEY;
 
     private static final Map< EnchantmentCategories, List<EnchantmentCategories> > SUB_CATEGORIES;
 
-    public static void initialize(DynamicRegistryManager.Immutable registryManager) {
+    public static void initialize(RegistryAccess.Frozen registryManager) {
         if( !MAP.isEmpty() ) {
             return;
         }
@@ -38,15 +52,15 @@ public class EnchantmentCategoryMaps {
          * Enchantment-Entry -> Items -> Categories
          * Categories -> Enchantment-Key
          */
-        Registry<Enchantment> enchantments = registryManager.getOrThrow(RegistryKeys.ENCHANTMENT);
-        for( RegistryEntry<Enchantment> entry : enchantments.getIndexedEntries() ) {
-            if( !entry.isIn(EnchantmentTags.TRADEABLE) ) {
+        Registry<Enchantment> enchantments = registryManager.lookupOrThrow(Registries.ENCHANTMENT);
+        for( Holder<Enchantment> entry : enchantments.asHolderIdMap() ) {
+            if( !entry.is(EnchantmentTags.TRADEABLE) ) {
                 continue;
             }
 
-            RegistryKey<Enchantment> key = entry.getKey().orElseThrow();
+            ResourceKey<Enchantment> key = entry.unwrapKey().orElseThrow();
             Enchantment enchantment = entry.value();
-            RegistryEntryList<Item> supportedItems = enchantment.definition().supportedItems();
+            HolderSet<Item> supportedItems = enchantment.definition().supportedItems();
 
             Set<EnchantmentCategories> categories = categorize(supportedItems);
             for(EnchantmentCategories category : categories) {
@@ -119,7 +133,7 @@ public class EnchantmentCategoryMaps {
             return null;
         }
 
-        Random random = Random.create(
+        RandomSource random = RandomSource.create(
             seed.getMostSignificantBits() ^ seed.getLeastSignificantBits()
         );
         Optional<EnchantmentCategories> selection = categories.stream().skip(
@@ -128,41 +142,41 @@ public class EnchantmentCategoryMaps {
         return selection.orElse(null);
     }
 
-    public static RegistryKey<Enchantment> getRandom(
+    public static ResourceKey<Enchantment> getRandom(
         EnchantmentCategories category,
-        Random randomSource
+        RandomSource randomSource
     ) {
         return MAP.get(category).getRandomEnchantment(randomSource);
     }
-    public static RegistryKey<Enchantment> getRandomOfLeast(
-        MerchantEntity entity,
-        Random randomSource
+    public static ResourceKey<Enchantment> getRandomOfLeast(
+        AbstractVillager entity,
+        RandomSource randomSource
     ) {
-        EnchantmentCategories category = EnchantmentCategoryMaps.getCategory( entity.getUuid() );
+        EnchantmentCategories category = EnchantmentCategoryMaps.getCategory( entity.getUUID() );
         if(category == null) {
             return DEFAULT_KEY;
         }
         EnchantmentsSet validEnchantments = EnchantmentCategoryMaps.MAP.get(category);
 
-        Map< RegistryKey<Enchantment>, Integer > counts = new HashMap<>();
-        for(TradeOffer offer : entity.getOffers() ) {
-            ItemStack sellItem = offer.getSellItem();
+        Map< ResourceKey<Enchantment>, Integer > counts = new HashMap<>();
+        for(MerchantOffer offer : entity.getOffers() ) {
+            ItemStack sellItem = offer.getResult();
             if( !sellItem.getItem().equals(Items.ENCHANTED_BOOK) ) {
                 continue;
             }
 
-            ItemEnchantmentsComponent enchantmentsComponent = sellItem.get(DataComponentTypes.STORED_ENCHANTMENTS);
+            ItemEnchantments enchantmentsComponent = sellItem.get(DataComponents.STORED_ENCHANTMENTS);
             if(enchantmentsComponent == null) {
                 continue;
             }
 
-            for(RegistryEntry<Enchantment> enchantment : enchantmentsComponent.getEnchantments() ) {
-                Optional< RegistryKey<Enchantment> > optionalKey = enchantment.getKey();
+            for(Holder<Enchantment> enchantment : enchantmentsComponent.keySet() ) {
+                Optional< ResourceKey<Enchantment> > optionalKey = enchantment.unwrapKey();
                 if( optionalKey.isEmpty() ) {
                     continue;
                 }
 
-                RegistryKey<Enchantment> key = optionalKey.get();
+                ResourceKey<Enchantment> key = optionalKey.get();
                 if( !validEnchantments.contains(key) ) {
                     continue;
                 }
@@ -175,7 +189,7 @@ public class EnchantmentCategoryMaps {
         }
 
         // Put in zeros so zeros count towards the minimum
-        for( RegistryKey<Enchantment> validEnchantment : EnchantmentCategoryMaps.MAP.get(category).getEnchantments() ) {
+        for( ResourceKey<Enchantment> validEnchantment : EnchantmentCategoryMaps.MAP.get(category).getEnchantments() ) {
             if( !counts.containsKey(validEnchantment) ) {
                 counts.put(validEnchantment, 0);
             }
@@ -196,18 +210,18 @@ public class EnchantmentCategoryMaps {
             return DEFAULT_KEY;
         }
 
-        List< RegistryKey<Enchantment> > keys = new ArrayList<>( counts.keySet() );
-        RegistryKey<Enchantment> randomKey = keys.get(  randomSource.nextInt( keys.size() )  );
+        List< ResourceKey<Enchantment> > keys = new ArrayList<>( counts.keySet() );
+        ResourceKey<Enchantment> randomKey = keys.get(  randomSource.nextInt( keys.size() )  );
         if(randomKey == null) {
             return DEFAULT_KEY;
         }
         return randomKey;
     }
 
-    private static Set<EnchantmentCategories> categorize(RegistryEntryList<Item> list) {
+    private static Set<EnchantmentCategories> categorize(HolderSet<Item> list) {
         Set<EnchantmentCategories> categories = EnumSet.noneOf(EnchantmentCategories.class);
 
-        for(RegistryEntry<Item> entry : list) {
+        for(Holder<Item> entry : list) {
             CATEGORY_PREDICATES.forEach(
                 (category, predicate) -> {
                     if(  predicate.test( entry.value() )  ) {
@@ -236,7 +250,7 @@ public class EnchantmentCategoryMaps {
         CATEGORY_PREDICATES.put(
             EnchantmentCategories.Boots,
             (item) -> {
-                EquippableComponent equippable = new ItemStack(item).get(DataComponentTypes.EQUIPPABLE);
+                Equippable equippable = new ItemStack(item).get(DataComponents.EQUIPPABLE);
                 return equippable != null && equippable.slot() == EquipmentSlot.FEET;
             }
         );
@@ -249,7 +263,7 @@ public class EnchantmentCategoryMaps {
         CATEGORY_PREDICATES.put(
             EnchantmentCategories.Chestplate,
             (item) -> {
-                EquippableComponent equippable = new ItemStack(item).get(DataComponentTypes.EQUIPPABLE);
+                Equippable equippable = new ItemStack(item).get(DataComponents.EQUIPPABLE);
                 return equippable != null && equippable.slot() == EquipmentSlot.CHEST;
             }
         );
@@ -262,7 +276,7 @@ public class EnchantmentCategoryMaps {
         CATEGORY_PREDICATES.put(
             EnchantmentCategories.Helmet,
             (item) -> {
-                EquippableComponent equippable = new ItemStack(item).get(DataComponentTypes.EQUIPPABLE);
+                Equippable equippable = new ItemStack(item).get(DataComponents.EQUIPPABLE);
                 return equippable != null && equippable.slot() == EquipmentSlot.HEAD;
             }
         );
@@ -275,7 +289,7 @@ public class EnchantmentCategoryMaps {
         CATEGORY_PREDICATES.put(
             EnchantmentCategories.Leggings,
             (item) -> {
-                EquippableComponent equippable = new ItemStack(item).get(DataComponentTypes.EQUIPPABLE);
+                Equippable equippable = new ItemStack(item).get(DataComponents.EQUIPPABLE);
                 return equippable != null && equippable.slot() == EquipmentSlot.LEGS;
             }
         );
@@ -288,7 +302,7 @@ public class EnchantmentCategoryMaps {
         CATEGORY_PREDICATES.put(
             EnchantmentCategories.Pickaxe,
             (item) -> {
-                return Registries.ITEM.getEntry(item).isIn(ItemTags.PICKAXES);
+                return BuiltInRegistries.ITEM.wrapAsHolder(item).is(ItemTags.PICKAXES);
             }
         );
         CATEGORY_PREDICATES.put(
@@ -306,13 +320,13 @@ public class EnchantmentCategoryMaps {
         CATEGORY_PREDICATES.put(
             EnchantmentCategories.Spear,
             (item) -> {
-                return Registries.ITEM.getEntry(item).isIn(ItemTags.SPEARS);
+                return BuiltInRegistries.ITEM.wrapAsHolder(item).is(ItemTags.SPEARS);
             }
         );
         CATEGORY_PREDICATES.put(
             EnchantmentCategories.Sword,
             (item) -> {
-                return Registries.ITEM.getEntry(item).isIn(ItemTags.SWORDS);
+                return BuiltInRegistries.ITEM.wrapAsHolder(item).is(ItemTags.SWORDS);
             }
         );
         CATEGORY_PREDICATES.put(

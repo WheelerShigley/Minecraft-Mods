@@ -1,10 +1,10 @@
-package me.wheelershigley.tradesmaxxing.mixins;
+package www.wheelershigley.me.tradesmaxxing.mixins;
 
-import me.wheelershigley.tradesmaxxing.accessors.TradeOfferAccessor;
-import net.minecraft.village.TradeOffer;
+import www.wheelershigley.me.tradesmaxxing.accessors.TradeOfferAccessor;
+import net.minecraft.world.item.trading.MerchantOffer;
 import org.spongepowered.asm.mixin.*;
 
-@Mixin(TradeOffer.class)
+@Mixin(MerchantOffer.class)
 public abstract class TradeOfferAccessorMixin implements TradeOfferAccessor {
 
     @Final

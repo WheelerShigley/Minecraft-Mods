@@ -1,26 +1,26 @@
-package me.wheelershigley.tradesmaxxing.enchanting;
+package www.wheelershigley.me.tradesmaxxing.enchanting;
 
-import net.minecraft.enchantment.Enchantment;
-import net.minecraft.util.math.random.Random;
-import net.minecraft.registry.RegistryKey;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.enchantment.Enchantment;
 
 public class EnchantmentsSet {
-    private final Set< RegistryKey<Enchantment> > ENCHANTMENTS = new HashSet<>();
+    private final Set< ResourceKey<Enchantment> > ENCHANTMENTS = new HashSet<>();
 
-    public boolean add(RegistryKey<Enchantment> key) {
+    public boolean add(ResourceKey<Enchantment> key) {
         return ENCHANTMENTS.add(key);
     }
-    public boolean remove(RegistryKey<Enchantment> key) {
+    public boolean remove(ResourceKey<Enchantment> key) {
         return ENCHANTMENTS.remove(key);
     }
 
-    public final Set< RegistryKey<Enchantment> > getEnchantments() {
+    public final Set< ResourceKey<Enchantment> > getEnchantments() {
         return ENCHANTMENTS;
     }
-    public @Nullable RegistryKey<Enchantment> getRandomEnchantment(Random randomSource) {
+    public @Nullable ResourceKey<Enchantment> getRandomEnchantment(RandomSource randomSource) {
         if( ENCHANTMENTS.isEmpty() ) {
             return null;
         }
@@ -59,7 +59,7 @@ public class EnchantmentsSet {
         return ENCHANTMENTS.isEmpty();
     }
 
-    public boolean contains(RegistryKey<Enchantment> key) {
+    public boolean contains(ResourceKey<Enchantment> key) {
         return ENCHANTMENTS.contains(key);
     }
 }

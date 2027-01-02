@@ -1,12 +1,9 @@
-package me.wheelershigley.tradesmaxxing.enchanting;
+package www.wheelershigley.me.tradesmaxxing.enchanting;
 
-import net.minecraft.text.Text;
-import net.minecraft.text.object.AtlasTextObjectContents;
-import net.minecraft.util.Atlases;
-import net.minecraft.util.Identifier;
-import net.minecraft.util.math.random.Random;
-
-import java.util.UUID;
+import net.minecraft.data.AtlasIds;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.objects.AtlasSprite;
+import net.minecraft.resources.Identifier;
 
 public enum EnchantmentCategories {
     Any("nether_star"),
@@ -27,20 +24,20 @@ public enum EnchantmentCategories {
     Bow("bow"),
     Crossbow("crossbow_standby");
 
-    private final Text SPRITE;
+    private final Component SPRITE;
 
     EnchantmentCategories(String path) {
-        SPRITE = Text.object(
-            new AtlasTextObjectContents(
-                Atlases.ITEMS,
-                Identifier.ofVanilla("item/" + path)
+        SPRITE = Component.object(
+            new AtlasSprite(
+                AtlasIds.ITEMS,
+                Identifier.withDefaultNamespace("item/" + path)
             )
-        ).styled(
+        ).withStyle(
             style -> style.withColor(0xFFFFFF)
         );
     }
 
-    public final Text getSprite() {
+    public final Component getSprite() {
         return SPRITE;
     }
 }

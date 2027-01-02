@@ -1,12 +1,12 @@
-package me.wheelershigley.tradesmaxxing.mixins;
+package www.wheelershigley.me.tradesmaxxing.mixins;
 
-import net.minecraft.village.TradeOffer;
+import net.minecraft.world.item.trading.MerchantOffer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
 
 @Mixin(
-    value = TradeOffer.class,
+    value = MerchantOffer.class,
     priority = 800
 )
 public class DemandSuppressorMixin {
@@ -15,17 +15,17 @@ public class DemandSuppressorMixin {
      * @reason Tradesmaxxing, remove Use-based price changes
      */
     @Overwrite
-    public void use() {
+    public void increaseUses() {
         //this.uses = 0;
     }
 
-    @Shadow private int demandBonus;
+    @Shadow private int demand;
     /**
      * @author Wheeler-Shigley
      * @reason Tradesmaxxing, remove Demand-based price changes
      */
     @Overwrite
-    public void updateDemandBonus() {
-        this.demandBonus = 0;
+    public void updateDemand() {
+        this.demand = 0;
     }
 }

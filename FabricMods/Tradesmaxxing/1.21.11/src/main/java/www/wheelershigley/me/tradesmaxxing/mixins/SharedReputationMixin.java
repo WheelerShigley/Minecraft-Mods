@@ -1,18 +1,18 @@
-package me.wheelershigley.tradesmaxxing.mixins;
+package www.wheelershigley.me.tradesmaxxing.mixins;
 
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
-import me.wheelershigley.tradesmaxxing.registrations.GameRules;
-import net.minecraft.entity.EntityType;
-import net.minecraft.entity.passive.MerchantEntity;
-import net.minecraft.entity.passive.VillagerEntity;
-import net.minecraft.entity.player.PlayerEntity;
+import www.wheelershigley.me.tradesmaxxing.registrations.GameRules;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.server.PlayerConfigEntry;
-import net.minecraft.server.world.ServerWorld;
-import net.minecraft.util.NameToIdCache;
-import net.minecraft.village.VillagerGossipType;
-import net.minecraft.village.VillagerGossips;
-import net.minecraft.world.World;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.players.NameAndId;
+import net.minecraft.server.players.UserNameToIdResolver;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.gossip.GossipContainer;
+import net.minecraft.world.entity.ai.gossip.GossipType;
+import net.minecraft.world.entity.npc.villager.AbstractVillager;
+import net.minecraft.world.entity.npc.villager.Villager;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -23,22 +23,22 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.*;
 
-@Mixin(VillagerEntity.class)
-public abstract class SharedReputationMixin extends MerchantEntity {
+@Mixin(Villager.class)
+public abstract class SharedReputationMixin extends AbstractVillager {
     @Shadow @Final
-    private VillagerGossips gossip;
+    private GossipContainer gossips;
 
-    public SharedReputationMixin(EntityType<? extends MerchantEntity> entityType, World world) {
+    public SharedReputationMixin(EntityType<? extends AbstractVillager> entityType, Level world) {
         super(entityType, world);
     }
 
     @Inject(
-        method = "getReputation(Lnet/minecraft/entity/player/PlayerEntity;)I",
+        method = "getPlayerReputation(Lnet/minecraft/world/entity/player/Player;)I",
         at = @At("RETURN"),
         cancellable = true
     )
     public void getReputation(
-        PlayerEntity player,
+        Player player,
         CallbackInfoReturnable<Integer> cir
     ) {
         if( !isEnabled() ) {
@@ -46,38 +46,38 @@ public abstract class SharedReputationMixin extends MerchantEntity {
         }
 
         int reputation = getReputation(
-            this.gossip.getEntityReputationAssociatedGossips().values()
+            this.gossips.getGossipEntries().values()
         );
         cir.setReturnValue(reputation);
     }
 
     @Unique
     private boolean isEnabled() {
-        World world = this.getEntityWorld();
+        Level world = this.level();
         if(world == null) {
             return false;
         }
-        if( !(world instanceof ServerWorld serverWorld) ) {
+        if( !(world instanceof ServerLevel serverWorld) ) {
             return false;
         }
 
-        return serverWorld.getGameRules().getValue(GameRules.SHARED_REPUTATION);
+        return serverWorld.getGameRules().get(GameRules.SHARED_REPUTATION);
     }
 
     @Unique
-    private int getReputation(Collection< Object2IntMap<VillagerGossipType> > maps) {
+    private int getReputation(Collection< Object2IntMap<GossipType> > maps) {
         // Filter map for player-entities *only*
-        List< Object2IntMap<VillagerGossipType> > playersMaps = this.gossip.getEntityReputationAssociatedGossips()
+        List< Object2IntMap<GossipType> > playersMaps = this.gossips.getGossipEntries()
             .entrySet().stream()
             .filter(
                 (entry) -> {
-                    MinecraftServer server = this.getEntityWorld().getServer();
+                    MinecraftServer server = this.level().getServer();
                     if(server == null) {
                         return false;
                     }
 
-                    NameToIdCache nameToIdCache = server.getApiServices().nameToIdCache();
-                    Optional<PlayerConfigEntry> optional = nameToIdCache.getByUuid( entry.getKey() );
+                    UserNameToIdResolver nameToIdCache = server.services().nameToIdCache();
+                    Optional<NameAndId> optional = nameToIdCache.get( entry.getKey() );
                     return optional.isPresent();
                 }
             )
@@ -89,10 +89,10 @@ public abstract class SharedReputationMixin extends MerchantEntity {
     }
 
     @Unique
-    private int getReputation(Map<VillagerGossipType, Integer> reputations) {
+    private int getReputation(Map<GossipType, Integer> reputations) {
         int accumulator = 0;
-        for( Map.Entry<VillagerGossipType, Integer> entry : reputations.entrySet() ) {
-            accumulator += entry.getKey().multiplier * entry.getValue();
+        for( Map.Entry<GossipType, Integer> entry : reputations.entrySet() ) {
+            accumulator += entry.getKey().weight * entry.getValue();
         }
         return accumulator;
     }
@@ -100,18 +100,18 @@ public abstract class SharedReputationMixin extends MerchantEntity {
     // Based on VillagerGossips.Reputation::clamp
     @Deprecated
     @Unique
-    private Map<VillagerGossipType, Integer> normalizeReputation(
-        Map<VillagerGossipType, Integer> reputations
+    private Map<GossipType, Integer> normalizeReputation(
+        Map<GossipType, Integer> reputations
     ) {
-        Map<VillagerGossipType, Integer> normalizedReputation = new HashMap<>();
+        Map<GossipType, Integer> normalizedReputation = new HashMap<>();
 
-        for( Map.Entry<VillagerGossipType, Integer> entry : reputations.entrySet() ) {
-            VillagerGossipType key = entry.getKey();
+        for( Map.Entry<GossipType, Integer> entry : reputations.entrySet() ) {
+            GossipType key = entry.getKey();
             int value = entry.getValue() + normalizedReputation.getOrDefault(key, 0);
 
             normalizedReputation.put(
                 key,
-                Math.min(key.maxValue, value)
+                Math.min(key.max, value)
             );
         }
 

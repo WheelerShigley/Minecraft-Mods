@@ -1,9 +1,9 @@
-package me.wheelershigley.tradesmaxxing.registrations;
+package www.wheelershigley.me.tradesmaxxing.registrations;
 
-import me.wheelershigley.tradesmaxxing.Tradesmaxxing;
+import www.wheelershigley.me.tradesmaxxing.Tradesmaxxing;
 import net.fabricmc.fabric.api.gamerule.v1.GameRuleBuilder;
-import net.minecraft.world.rule.GameRule;
-import net.minecraft.world.rule.GameRuleCategory;
+import net.minecraft.world.level.gamerules.GameRule;
+import net.minecraft.world.level.gamerules.GameRuleCategory;
 
 public class GameRules {
     public static final GameRule<Boolean> UNLIMITED_USES = GameRuleBuilder

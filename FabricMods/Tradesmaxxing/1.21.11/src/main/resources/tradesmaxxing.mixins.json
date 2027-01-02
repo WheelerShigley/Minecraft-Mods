@@ -1,26 +1,25 @@
 {
-  "required": true,
-  "minVersion": "0.8",
-  "package": "me.wheelershigley.tradesmaxxing.mixins",
-  "compatibilityLevel": "JAVA_21",
-  "mixins": [
-    "BuyItemFactoryUseMixin",
-    "EnchantedBookFactoryLevelPriceUseMixin",
-    "ProcessItemFactoryUseMixin",
-    "SellDyedArmorFactoryUseMixin",
-    "SellEnchantedToolFactoryLevelPriceUseMixin",
-    "SellItemFactoryUseMixin",
-    "SellMapFactoryUseMixin",
-    "SellPotionHoldingItemFactoryUseMixin",
-    "SellSuspiciousStewFactoryUseMixin",
-    "SharedReputationMixin",
-    "TradeOfferAccessorMixin",
-    "TypeAwareBuyForOneEmeraldFactoryPriceMixin",
-    "UnlimitedUsesMerchantEntityMixin",
-    "UnlimitedUsesServerPlayerEntityMixin",
-    "VillagerDisplayRenameMixin"
-  ],
-  "injectors": {
-    "defaultRequire": 1
-  }
+	"required": true,
+	"package": "www.wheelershigley.me.tradesmaxxing.mixins",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [
+		"BuyItemFactoryUseMixin",
+		"EnchantedBookFactoryLevelPriceUseMixin",
+		"ProcessItemFactoryUseMixin",
+		"SellDyedArmorFactoryUseMixin",
+		"SellEnchantedToolFactoryLevelPriceUseMixin",
+		"SellItemFactoryUseMixin",
+		"SellMapFactoryUseMixin",
+		"SellPotionHoldingItemFactoryUseMixin",
+		"SellSuspiciousStewFactoryUseMixin",
+		"SharedReputationMixin",
+		"TradeOfferAccessorMixin",
+		"TypeAwareBuyForOneEmeraldFactoryPriceMixin",
+		"UnlimitedUsesMerchantEntityMixin",
+		"UnlimitedUsesServerPlayerEntityMixin",
+		"VillagerDisplayRenameMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
 }
