@@ -3,21 +3,13 @@
 	"package": "www.wheelershigley.me.tradesmaxxing.mixins",
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
-		"BuyItemFactoryUseMixin",
 		"EnchantedBookFactoryLevelPriceUseMixin",
-		"ProcessItemFactoryUseMixin",
-		"SellDyedArmorFactoryUseMixin",
 		"SellEnchantedToolFactoryLevelPriceUseMixin",
-		"SellItemFactoryUseMixin",
-		"SellMapFactoryUseMixin",
-		"SellPotionHoldingItemFactoryUseMixin",
-		"SellSuspiciousStewFactoryUseMixin",
-		"SharedReputationMixin",
+		"VillagerDisplayRenameMixin",
 		"TradeOfferAccessorMixin",
-		"TypeAwareBuyForOneEmeraldFactoryPriceMixin",
+		"SharedReputationMixin",
 		"UnlimitedUsesMerchantEntityMixin",
-		"UnlimitedUsesServerPlayerEntityMixin",
-		"VillagerDisplayRenameMixin"
+		"UnlimitedUsesServerPlayerEntityMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

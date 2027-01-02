@@ -15,12 +15,18 @@ public class Tradesmaxxing implements ModInitializer {
 
     /* TODO
      * Bug?: when first setting unlimited-trades, one may need to restock to be successfully trade
-     * Make all trades minimum-cost
-     * Make minimum-cost a GameRule?
-     * Make categories a GameRule?
      *
+     * Make minimum-cost a GameRule (default true)
+     * Make categories a GameRule (default true)
+     *
+     * Multi-version Code-base
      * 1.21.11 new alpha release
      * 26.1 - 26.4, 26.4.1
+     *
+     * Modrinth.md
+     *     overview
+     *     game-rules
+     *     advanced usage: enchantments-shuffle may change automatic-categorization, therefore changing the category of individual, existing librarians.
      */
 
     @Override

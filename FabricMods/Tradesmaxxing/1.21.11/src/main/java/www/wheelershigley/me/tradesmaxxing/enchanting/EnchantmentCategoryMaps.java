@@ -128,10 +128,11 @@ public class EnchantmentCategoryMaps {
     }
 
     public static @Nullable EnchantmentCategories getCategory(UUID seed) {
-        Set<EnchantmentCategories> categories = MAP.keySet();
+        List<EnchantmentCategories> categories = new ArrayList<>( MAP.keySet() );
         if( categories.isEmpty() ) {
             return null;
         }
+        categories.sort( Comparator.naturalOrder() );
 
         RandomSource random = RandomSource.create(
             seed.getMostSignificantBits() ^ seed.getLeastSignificantBits()

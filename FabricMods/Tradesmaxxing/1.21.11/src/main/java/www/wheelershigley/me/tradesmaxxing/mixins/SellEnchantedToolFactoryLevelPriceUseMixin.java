@@ -1,24 +1,20 @@
 package www.wheelershigley.me.tradesmaxxing.mixins;
 
-import net.minecraft.core.Holder;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.npc.villager.VillagerTrades;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.item.trading.ItemCost;
 import net.minecraft.world.item.trading.MerchantOffer;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import www.wheelershigley.me.tradesmaxxing.enchanting.EnchantmentsHelper;
 
 @Mixin(
     value = VillagerTrades.EnchantedItemForEmeralds.class,
@@ -42,42 +38,29 @@ public class SellEnchantedToolFactoryLevelPriceUseMixin {
         CallbackInfoReturnable<MerchantOffer> cir
     ) {
         MerchantOffer originalResult = cir.getReturnValue();
+        ItemStack modifiedResult = EnchantmentsHelper.getEnchantedItemWithMaximumLevels(
+            originalResult.getResult()
+        );
 
-        ItemCost modifiedTradedItem = new ItemCost(Items.EMERALD, this.baseEmeraldCost);
-        MerchantOffer modifiedResult = new MerchantOffer(
+        /*
+         * Enchanted-tool's/armor's costs do not include the price of enchantments
+         * EnchantmentsHelper.getMinimumMaximumCost(modifiedResult);
+         *
+         * VillagerTrades.EnchantedItemForEmeralds::getOffer
+         * shows the minimum as (this.baseEmeraldCost + 5 + 0)
+         */
+        ItemCost modifiedTradedItem = new ItemCost(
+            Items.EMERALD,
+            this.baseEmeraldCost + 5
+        );
+
+        MerchantOffer modifiedOffer = new MerchantOffer(
             modifiedTradedItem,
-            getEnchantedItemWithMaximumLevels( originalResult.getResult() ),
+            modifiedResult,
             this.maxUses,
             this.villagerXp,
             this.priceMultiplier
         );
-        cir.setReturnValue(modifiedResult);
-    }
-
-    @Unique
-    private ItemStack getEnchantedItemWithMaximumLevels(ItemStack enchantedItem) {
-        //Get Maximum Levels Component
-        ItemEnchantments.Mutable maximumEnchantmentComponentBuilder = new ItemEnchantments.Mutable(ItemEnchantments.EMPTY);
-        ItemEnchantments randomEnchantmentComponent = enchantedItem.get(DataComponents.ENCHANTMENTS);
-        if(
-            randomEnchantmentComponent == null
-            || randomEnchantmentComponent.isEmpty()
-        ) {
-            return enchantedItem;
-        }
-        for( Holder<Enchantment> enchantmentEntry : randomEnchantmentComponent.keySet() ) {
-            maximumEnchantmentComponentBuilder.upgrade(
-                enchantmentEntry,
-                enchantmentEntry.value().getMaxLevel()
-            );
-        }
-
-        //Set Component and return
-        ItemStack result = enchantedItem.copy();
-        result.set(
-            DataComponents.ENCHANTMENTS,
-            maximumEnchantmentComponentBuilder.toImmutable()
-        );
-        return result;
+        cir.setReturnValue(modifiedOffer);
     }
 }

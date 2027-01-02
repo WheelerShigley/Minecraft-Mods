@@ -29,6 +29,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import www.wheelershigley.me.tradesmaxxing.enchanting.EnchantmentsHelper;
 
 import java.util.HashSet;
 import java.util.Optional;
@@ -56,21 +57,13 @@ public class EnchantedBookFactoryLevelPriceUseMixin {
         MerchantOffer originalResult = cir.getReturnValue();
         Set< Holder<Enchantment> > validEnchantments = getEnchantments(world, entity, random, originalResult);
 
-        int minimum_cost = 0;
-        ItemStack maximumLevelEnchantedBook = new ItemStack(Items.ENCHANTED_BOOK); {
+        ItemStack maximumLevelEnchantedBook; {
+            maximumLevelEnchantedBook = new ItemStack(Items.ENCHANTED_BOOK);
+
             ItemEnchantments.Mutable maximumEnchantmentComponentBuilder = new ItemEnchantments.Mutable(ItemEnchantments.EMPTY);
-
-            int level = 0;
             for(Holder<Enchantment> enchantmentEntry : validEnchantments) {
-                level = enchantmentEntry.value().getMaxLevel();
+                int level = enchantmentEntry.value().getMaxLevel();
                 maximumEnchantmentComponentBuilder.upgrade(enchantmentEntry, level);
-
-                //Minimum Cost of Enchantment, by Level
-                int cost = 3*level+2;
-                if( enchantmentEntry.is(EnchantmentTags.DOUBLE_TRADE_PRICE) ) {
-                    cost *= 2;
-                }
-                minimum_cost += cost;
             }
 
             maximumLevelEnchantedBook.set(
@@ -79,6 +72,7 @@ public class EnchantedBookFactoryLevelPriceUseMixin {
             );
         }
 
+        int minimum_cost = EnchantmentsHelper.getMinimumMaximumCost(validEnchantments);
         MerchantOffer modifiedResult = new MerchantOffer(
             new ItemCost(Items.EMERALD, minimum_cost),
             Optional.of( new ItemCost(Items.BOOK) ),
