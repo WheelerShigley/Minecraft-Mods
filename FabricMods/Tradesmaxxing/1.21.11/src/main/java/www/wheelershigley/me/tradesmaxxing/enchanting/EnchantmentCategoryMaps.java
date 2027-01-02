@@ -38,7 +38,7 @@ import java.util.function.Predicate;
 public class EnchantmentCategoryMaps {
     private static final Map<EnchantmentCategories, EnchantmentsSet> MAP;
     private static final Map<EnchantmentCategories, Predicate<Item> > CATEGORY_PREDICATES;
-    private static final ResourceKey<Enchantment> DEFAULT_KEY;
+    public static final ResourceKey<Enchantment> DEFAULT_KEY;
 
     private static final Map< EnchantmentCategories, List<EnchantmentCategories> > SUB_CATEGORIES;
 

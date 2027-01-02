@@ -1,5 +1,6 @@
 package www.wheelershigley.me.tradesmaxxing.mixins;
 
+import net.minecraft.server.level.ServerLevel;
 import www.wheelershigley.me.tradesmaxxing.enchanting.EnchantmentCategories;
 import www.wheelershigley.me.tradesmaxxing.enchanting.EnchantmentCategoryMaps;
 import net.minecraft.core.Holder;
@@ -16,6 +17,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
+import www.wheelershigley.me.tradesmaxxing.registrations.GameRules;
 
 @Mixin(Villager.class)
 public abstract class VillagerDisplayRenameMixin extends AbstractVillager {
@@ -45,6 +47,14 @@ public abstract class VillagerDisplayRenameMixin extends AbstractVillager {
 
     @Unique
     private @Nullable Component getTradesmaxxName() {
+        if( !(this.level() instanceof ServerLevel serverLevel) ) {
+            return null;
+        }
+        boolean isEnabled = serverLevel.getGameRules().get(GameRules.LIBRARIAN_CATEGORIZATION);
+        if(!isEnabled) {
+            return null;
+        }
+
         Holder<VillagerProfession> profession = getVillagerData().profession();
         boolean isLibrarian = profession.is(VillagerProfession.LIBRARIAN);
         if(!isLibrarian) {

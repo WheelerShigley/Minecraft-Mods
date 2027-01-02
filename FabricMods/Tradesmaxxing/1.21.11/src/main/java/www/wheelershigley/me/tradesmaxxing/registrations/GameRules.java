@@ -20,6 +20,13 @@ public class GameRules {
             Tradesmaxxing.id("shared_reputation")
         )
     ;
+    public static final GameRule<Boolean> LIBRARIAN_CATEGORIZATION = GameRuleBuilder
+        .forBoolean(true)
+        .category(GameRuleCategory.MOBS)
+        .buildAndRegister(
+            Tradesmaxxing.id("librarian_categorization")
+        )
+    ;
 
     public static void initialize() {}
 }

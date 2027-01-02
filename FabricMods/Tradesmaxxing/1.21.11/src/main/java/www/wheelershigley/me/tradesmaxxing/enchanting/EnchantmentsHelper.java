@@ -2,11 +2,11 @@ package www.wheelershigley.me.tradesmaxxing.enchanting;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentType;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.tags.EnchantmentTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 
 import java.util.Set;
@@ -39,7 +39,7 @@ public class EnchantmentsHelper {
 
     public static Set< Holder<Enchantment> > getEnchantments(ItemStack stack) {
         ItemEnchantments enchantmentsComponent; {
-            DataComponentType<ItemEnchantments> enchantmentComponentType = getEnchantmentComponentType(stack);
+            DataComponentType<ItemEnchantments> enchantmentComponentType = EnchantmentHelper.getComponentType(stack);
             enchantmentsComponent = stack.get(enchantmentComponentType);
         }
 
@@ -66,19 +66,11 @@ public class EnchantmentsHelper {
 
         //Set Component and return
         ItemStack result = enchantedItem.copy();
-        DataComponentType<ItemEnchantments> enchantmentComponentType = getEnchantmentComponentType(result);
+        DataComponentType<ItemEnchantments> enchantmentComponentType = EnchantmentHelper.getComponentType(result);
         result.set(
             enchantmentComponentType,
             maximumEnchantmentComponentBuilder.toImmutable()
         );
         return result;
-    }
-
-    private static DataComponentType<ItemEnchantments> getEnchantmentComponentType(ItemStack stack) {
-        if( stack.getItem().equals(Items.ENCHANTED_BOOK) ) {
-            return DataComponents.STORED_ENCHANTMENTS;
-        } else {
-            return DataComponents.ENCHANTMENTS;
-        }
     }
 }

@@ -1,5 +1,6 @@
 package www.wheelershigley.me.tradesmaxxing.mixins;
 
+import org.jspecify.annotations.Nullable;
 import www.wheelershigley.me.tradesmaxxing.enchanting.EnchantmentCategories;
 import www.wheelershigley.me.tradesmaxxing.enchanting.EnchantmentCategoryMaps;
 import net.minecraft.core.Holder;
@@ -9,7 +10,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.EnchantmentTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.npc.villager.AbstractVillager;
@@ -30,6 +30,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import www.wheelershigley.me.tradesmaxxing.enchanting.EnchantmentsHelper;
+import www.wheelershigley.me.tradesmaxxing.registrations.GameRules;
 
 import java.util.HashSet;
 import java.util.Optional;
@@ -40,8 +41,10 @@ import java.util.Set;
     priority = 800
 )
 public class EnchantedBookFactoryLevelPriceUseMixin {
-    @Unique private final int MAX_USES = 12;
-    @Shadow @Final private int villagerXp;
+    @Unique
+    private final int MAX_USES = 12;
+    @Shadow @Final
+    private int villagerXp;
 
     @Inject(
         method = "getOffer",
@@ -92,16 +95,9 @@ public class EnchantedBookFactoryLevelPriceUseMixin {
     ) {
         Set< Holder<Enchantment> > result = new HashSet<>();
 
-        ResourceKey<Enchantment> randomEnchantment; {
-            if(entity instanceof AbstractVillager merchantEntity) {
-                randomEnchantment = EnchantmentCategoryMaps.getRandomOfLeast(merchantEntity, random);
-            } else {
-                EnchantmentCategories category = EnchantmentCategoryMaps.getCategory( entity.getUUID() );
-                if(category == null) {
-                    return result;
-                }
-                randomEnchantment = EnchantmentCategoryMaps.getRandom(category, random);
-            }
+        ResourceKey<Enchantment> randomEnchantment = getRandomEnchantment(world, entity, random);
+        if(randomEnchantment == null) {
+            return EnchantmentsHelper.getEnchantments( defaultOffer.getResult() );
         }
         Registry<Enchantment> enchantmentRegistry = world.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
         Holder<Enchantment> entry = enchantmentRegistry.get( randomEnchantment.identifier() ).orElse(null);
@@ -127,5 +123,30 @@ public class EnchantedBookFactoryLevelPriceUseMixin {
 
         result.add(entry);
         return result;
+    }
+
+    @Unique
+    private static @Nullable ResourceKey<Enchantment> getRandomEnchantment(
+        Level world,
+        Entity entity,
+        RandomSource randomSource
+    ) {
+        if( !(world instanceof ServerLevel serverLevel) ) {
+            return null;
+        }
+
+        boolean useCategories = serverLevel.getGameRules().get(GameRules.LIBRARIAN_CATEGORIZATION);
+        if(useCategories) {
+            if(entity instanceof AbstractVillager abstractVillager) {
+                return EnchantmentCategoryMaps.getRandomOfLeast(abstractVillager, randomSource);
+            }
+
+            EnchantmentCategories category = EnchantmentCategoryMaps.getCategory( entity.getUUID() );
+            if(category != null) {
+                return EnchantmentCategoryMaps.getRandom(category, randomSource);
+            }
+        }
+
+        return null;
     }
 }
