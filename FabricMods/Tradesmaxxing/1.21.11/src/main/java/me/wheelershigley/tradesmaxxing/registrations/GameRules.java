@@ -13,6 +13,13 @@ public class GameRules {
             Tradesmaxxing.id("unlimited_uses")
         )
     ;
+    public static final GameRule<Boolean> SHARED_REPUTATION = GameRuleBuilder
+        .forBoolean(false)
+        .category(GameRuleCategory.MOBS)
+        .buildAndRegister(
+            Tradesmaxxing.id("shared_reputation")
+        )
+    ;
 
     public static void initialize() {}
 }

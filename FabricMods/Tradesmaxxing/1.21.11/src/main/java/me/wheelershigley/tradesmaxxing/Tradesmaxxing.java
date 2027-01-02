@@ -12,7 +12,10 @@ public class Tradesmaxxing implements ModInitializer {
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
     /* TODO
-     * Shared Discounts
+     * Migrate Mappings
+     * GameRules Translations + Polymer
+     * 1.21.11 release
+     * 26.1 - 26.4
      */
 
     @Override public void onInitialize() {

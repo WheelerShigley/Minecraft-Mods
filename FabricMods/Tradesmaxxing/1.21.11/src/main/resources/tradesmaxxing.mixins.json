@@ -13,6 +13,7 @@
     "SellMapFactoryUseMixin",
     "SellPotionHoldingItemFactoryUseMixin",
     "SellSuspiciousStewFactoryUseMixin",
+    "SharedReputationMixin",
     "TradeOfferAccessorMixin",
     "TypeAwareBuyForOneEmeraldFactoryPriceMixin",
     "UnlimitedUsesMerchantEntityMixin",
