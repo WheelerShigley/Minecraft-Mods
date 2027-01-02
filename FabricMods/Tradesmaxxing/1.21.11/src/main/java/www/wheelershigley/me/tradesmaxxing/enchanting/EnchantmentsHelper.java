@@ -3,37 +3,54 @@ package www.wheelershigley.me.tradesmaxxing.enchanting;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.tags.EnchantmentTags;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Set;
 
 public class EnchantmentsHelper {
-    public static int getMinimumMaximumCost(Set< Holder<Enchantment> > enchantments) {
+    private static final int MAXIMUM_MAXIMUM = Items.EMERALD.getDefaultMaxStackSize();
+
+    public static int getCost(
+        @NotNull  Set< Holder<Enchantment> > enchantments,
+                  boolean forceMinimumMaximum
+    ) {
         int minimum_cost = 0;
+        int maximum_cost = 0;
         for(Holder<Enchantment> enchantmentEntry : enchantments) {
             int level = enchantmentEntry.value().getMaxLevel();
 
-            //Minimum Cost of Enchantment, by Level
-            int cost = 3*level+2;
+            int _minimum =  3*level+2;
+            int _maximum = 13*level+6;
             if( enchantmentEntry.is(EnchantmentTags.DOUBLE_TRADE_PRICE) ) {
-                cost *= 2;
+                _minimum *= 2;
+                _maximum *= 2;
             }
-            minimum_cost += cost;
+            minimum_cost += _minimum;
+            maximum_cost += _maximum;
         }
-        return Math.clamp(
-            minimum_cost,
-            1,
-            Items.EMERALD.getDefaultMaxStackSize()
+        minimum_cost = Math.clamp(minimum_cost, 1, MAXIMUM_MAXIMUM);
+        if(forceMinimumMaximum) {
+            return minimum_cost;
+        }
+
+        maximum_cost = Math.clamp(maximum_cost, 1, MAXIMUM_MAXIMUM);
+        int random = minimum_cost + (int)(
+            Math.random() * (maximum_cost - minimum_cost + 1)
         );
+        return random;
     }
 
-    public static int getMinimumMaximumCost(ItemStack stack) {
-        return getMinimumMaximumCost(
-            getEnchantments(stack)
+    public static int getCost(ItemStack stack, boolean forceMinimumMaximum) {
+        return getCost(
+            getEnchantments(stack),
+            forceMinimumMaximum
         );
     }
 

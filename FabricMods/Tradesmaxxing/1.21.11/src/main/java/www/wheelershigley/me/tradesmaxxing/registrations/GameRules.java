@@ -6,11 +6,18 @@ import net.minecraft.world.level.gamerules.GameRule;
 import net.minecraft.world.level.gamerules.GameRuleCategory;
 
 public class GameRules {
-    public static final GameRule<Boolean> UNLIMITED_USES = GameRuleBuilder
-        .forBoolean(false)
+    public static final GameRule<Boolean> LIBRARIAN_CATEGORIZATION = GameRuleBuilder
+        .forBoolean(true)
         .category(GameRuleCategory.MOBS)
         .buildAndRegister(
-            Tradesmaxxing.id("unlimited_uses")
+            Tradesmaxxing.id("librarian_categorization")
+        )
+    ;
+    public static final GameRule<Boolean> MINIMUM_PRICING = GameRuleBuilder
+        .forBoolean(true)
+        .category(GameRuleCategory.MOBS)
+        .buildAndRegister(
+            Tradesmaxxing.id("minimum_pricing")
         )
     ;
     public static final GameRule<Boolean> SHARED_REPUTATION = GameRuleBuilder
@@ -20,11 +27,11 @@ public class GameRules {
             Tradesmaxxing.id("shared_reputation")
         )
     ;
-    public static final GameRule<Boolean> LIBRARIAN_CATEGORIZATION = GameRuleBuilder
-        .forBoolean(true)
+    public static final GameRule<Boolean> UNLIMITED_USES = GameRuleBuilder
+        .forBoolean(false)
         .category(GameRuleCategory.MOBS)
         .buildAndRegister(
-            Tradesmaxxing.id("librarian_categorization")
+            Tradesmaxxing.id("unlimited_uses")
         )
     ;
 

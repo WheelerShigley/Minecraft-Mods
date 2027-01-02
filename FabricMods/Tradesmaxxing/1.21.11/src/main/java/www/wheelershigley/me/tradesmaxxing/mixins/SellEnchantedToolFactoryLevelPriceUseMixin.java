@@ -15,6 +15,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import www.wheelershigley.me.tradesmaxxing.enchanting.EnchantmentsHelper;
+import www.wheelershigley.me.tradesmaxxing.registrations.GameRules;
 
 @Mixin(
     value = VillagerTrades.EnchantedItemForEmeralds.class,
@@ -34,7 +35,7 @@ public class SellEnchantedToolFactoryLevelPriceUseMixin {
     public void create(
         ServerLevel world,
         Entity entity,
-        RandomSource random,
+        RandomSource randomSource,
         CallbackInfoReturnable<MerchantOffer> cir
     ) {
         MerchantOffer originalResult = cir.getReturnValue();
@@ -48,11 +49,15 @@ public class SellEnchantedToolFactoryLevelPriceUseMixin {
          *
          * VillagerTrades.EnchantedItemForEmeralds::getOffer
          * shows the minimum as (this.baseEmeraldCost + 5 + 0)
+         *
+         * When including random variation, it adds a uniformly-random 0-14
          */
-        ItemCost modifiedTradedItem = new ItemCost(
-            Items.EMERALD,
-            this.baseEmeraldCost + 5
-        );
+        int price = this.baseEmeraldCost + 5;
+        boolean includeExtra = !world.getGameRules().get(GameRules.MINIMUM_PRICING);
+        if(includeExtra) {
+            price += randomSource.nextInt(15);
+        }
+        ItemCost modifiedTradedItem = new ItemCost(Items.EMERALD, price);
 
         MerchantOffer modifiedOffer = new MerchantOffer(
             modifiedTradedItem,

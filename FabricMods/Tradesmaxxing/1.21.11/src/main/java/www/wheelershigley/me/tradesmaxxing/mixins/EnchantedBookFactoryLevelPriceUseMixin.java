@@ -75,7 +75,8 @@ public class EnchantedBookFactoryLevelPriceUseMixin {
             );
         }
 
-        int minimum_cost = EnchantmentsHelper.getMinimumMaximumCost(validEnchantments);
+        boolean forceMinimum = world.getGameRules().get(GameRules.MINIMUM_PRICING);
+        int minimum_cost = EnchantmentsHelper.getCost(validEnchantments, forceMinimum);
         MerchantOffer modifiedResult = new MerchantOffer(
             new ItemCost(Items.EMERALD, minimum_cost),
             Optional.of( new ItemCost(Items.BOOK) ),

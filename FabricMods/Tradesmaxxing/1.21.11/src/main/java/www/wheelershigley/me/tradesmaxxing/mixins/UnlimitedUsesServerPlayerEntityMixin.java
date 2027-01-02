@@ -25,6 +25,8 @@ public class UnlimitedUsesServerPlayerEntityMixin {
 
         MerchantOffers modifiedOffers = new MerchantOffers();
         for(MerchantOffer offer : offers) {
+            offer.resetUses();
+
             MerchantOffer copy = offer.copy();
             ( (TradeOfferAccessor)copy ).setMaxUses(Integer.MAX_VALUE);
             modifiedOffers.add(copy);

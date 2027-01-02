@@ -14,23 +14,20 @@ public class Tradesmaxxing implements ModInitializer {
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
     /* TODO
-     * Bug?: when first setting unlimited-trades, one may need to restock to be successfully trade
-     *
-     * Make minimum-cost a GameRule (default true)
-     *
      * Multi-version Code-base
-     * 1.21.11 new alpha release
      * 26.1 - 26.4, 26.4.1
      *
      * Modrinth.md
      *     overview
      *     game-rules
+     *         librarian-categorization: categories + duplicate-avoidance
+     *         minimum-pricing: enchanted tools/armor/books -> minimum cost
+     *             does not alter existing trades
+     *         shared-reputation:
+     *             explain maximum-overlap and decay
      *         unlimited-trades
      *             loop disclosure
      *             item-quantity/speed disclosure (many items, fast)
-     *         shared-reputation:
-     *             explain maximum-overlap and decay
-     *         librarian-categorization: categories + duplicate-avoidance
      *     advanced usage: enchantments-shuffle may change automatic-categorization, therefore changing the category of individual, existing librarians.
      */
 
