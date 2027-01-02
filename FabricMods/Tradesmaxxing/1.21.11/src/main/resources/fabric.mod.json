@@ -5,7 +5,7 @@
 	"name": "Tradesmaxxing",
 	"description": "All merchants have ideal enchanted-book trades; unlimited-trades and shared-reputation are configurable!",
 	"authors": ["Wheeler-Shigley"],
-	"icon": "assets/tradesmaxxing/Emeralds.png",
+	"icon": "assets/tradesmaxxing/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
@@ -20,5 +20,8 @@
 		"minecraft": ">=${minecraft_version}",
 		"java": ">=25",
 		"fabric-api": "*"
+	},
+	"suggests": {
+		"polymer-resource-pack": ">=${polymer_version}"
 	}
 }

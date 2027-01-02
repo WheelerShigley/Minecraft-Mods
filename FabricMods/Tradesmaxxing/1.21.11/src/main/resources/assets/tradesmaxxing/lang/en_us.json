@@ -1,0 +1,7 @@
+{
+  "tradesmaxxing.unlimited_uses": "Unlimited Uses",
+  "gamerule.tradesmaxxing.unlimited_uses": "Disables max-uses limit of merchant's trades.",
+
+  "tradesmaxxing.shared_reputation": "Shared Reputation",
+  "gamerule.tradesmaxxing.shared_reputation": "Villagers will combine all player's reputations."
+}
